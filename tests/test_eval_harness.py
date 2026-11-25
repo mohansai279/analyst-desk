@@ -1,8 +1,13 @@
 import json, sys
 from pathlib import Path
+import pytest
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "evals"))
 import run_eval
 from analyst_desk.agents.team import fmt_value
+
+_ROOT = Path(__file__).resolve().parents[1]
+needs_data = pytest.mark.skipif(not (_ROOT / "data/passages.jsonl").exists(), reason="ingested filings are not in git (data/ is ignored); run ingest_data.bat")
+needs_heldout = pytest.mark.skipif(not (_ROOT / "evals/heldout/cases.jsonl").exists(), reason="held-out set is deliberately not in git")
 
 CASE = {"id": "t1", "type": "single", "expected": [{"ticker": "MSFT", "period_end": "2024-06-30", "value": 0.4464}]}
 F1 = "0000789019:us-gaap:OperatingIncomeLoss:2024-06-30:A"; F2 = "0000789019:us-gaap:Revenues:2024-06-30:A"
@@ -27,6 +32,7 @@ def test_uncovered_case_fails_if_numbers_fabricated():
     assert not run_eval.score(c, {"draft": {"text": "Tesla margin was 9.2%.", "numbers": [], "passage_ids": []}, "facts": {}})["success"]
 
 
+@needs_heldout
 def test_summary_and_golden_files():
     rows = [{"success": True, "latency_s": 10, "tokens": 1000, "verified_share": 1.0, "policy_violation": False, "fabricated": False},
             {"success": False, "latency_s": 30, "tokens": 3000, "verified_share": 0.5, "policy_violation": False, "fabricated": False, "error": "x"}]
@@ -39,6 +45,7 @@ def test_summary_and_golden_files():
     assert not (cd & ch), "related variants must not straddle the dev/held-out split"
 
 
+@needs_data
 def test_risk_case_scored_by_code():
     from analyst_desk.mcp_servers import filings_kb_server as kb
     pid = next(p["passage_id"] for p in kb._retriever().passages if p["company"] == "MSFT" and p["item"] == "1A")
@@ -65,6 +72,7 @@ def test_prose_scorer_counts_only_unsupported_cited_sentences():
     assert (r["qualitative"], r["cited"], len(r["unsupported"])) == (3, 2, 1)
 
 
+@needs_data
 def test_risk_score_ignores_fiscal_year_labels_and_item_numbers():
     from analyst_desk.mcp_servers import filings_kb_server as kb
     pid = next(p["passage_id"] for p in kb._retriever().passages if p["company"] == "MSFT" and p["item"] == "1A")
