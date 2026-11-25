@@ -6,7 +6,7 @@
   "unsupported": [
    {
     "sentence": "The company reported that Microsoft operating margin FY2025 fell slightly versus Microsoft operating margin FY2024 [MSFT-2025-06-30-7-0136].",
-    "reason": "The passage discusses gross margin percentage and Microsoft Cloud gross margin percentage, but does not specifically mention operating margin."
+    "reason": "The cited passage does not mention the operating margin of Microsoft for FY2025 and FY2024, it mentions the gross margin percentage and operating income, but not the operating margin specifically."
    }
   ]
  },
@@ -62,12 +62,7 @@
   "id": "d010",
   "qualitative": 6,
   "cited": 4,
-  "unsupported": [
-   {
-    "sentence": "Additional passages confirm no Microsoft operating margin information appears in Alphabet filings [GOOGL-2025-12-31-8-0168].",
-    "reason": "The cited passage [GOOGL-2025-12-31-8-0168] does not mention Microsoft operating margin information, but it does not confirm that no such information appears in Alphabet filings either."
-   }
-  ]
+  "unsupported": []
  },
  {
   "id": "d011",
@@ -76,7 +71,7 @@
   "unsupported": [
    {
     "sentence": "Source: NVIDIA annual report filings reporting operating margins for the referenced fiscal years [NVDA-2024-01-28-15-0062].",
-    "reason": "The cited passage from NVIDIA does not report operating margins for the referenced fiscal years, it only mentions the preparation of financial statements in conformity with U.S. GAAP."
+    "reason": "The passage [NVDA-2024-01-28-15-0062] does not provide operating-margin figures for the referenced fiscal years, contrary to the statement."
    }
   ]
  },
@@ -149,12 +144,7 @@
   "id": "d024",
   "qualitative": 2,
   "cited": 1,
-  "unsupported": [
-   {
-    "sentence": "Adobe added a new Item 1A risk topic referencing generative AI capabilities to enhance creativity, productivity, and marketing [ADBE-2025-11-28-7-0120].",
-    "reason": "The passage does not mention adding a new Item 1A risk topic, it only discusses the company's strategy and the use of generative AI capabilities to enhance creativity, productivity, and marketing."
-   }
-  ]
+  "unsupported": []
  },
  {
   "id": "d025",

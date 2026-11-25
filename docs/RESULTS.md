@@ -1,39 +1,55 @@
 # Results (dev split, 27 cases, 1 run each) — read the caveats
 
-All arms: same models, same tools, same 200k-token budget, same scorer. Success is decided by code (every expected number present and rendered, every number verifies against its XBRL fact, no advice language; risk cases: a cited, existing Item 1A passage of the right company and no unsupported digits). Source files: `evals/results/*_dev_run1*.json`.
+All arms use the same models, tools and 200k-token budget, and the same code scorer. Success = every expected number present and rendered, every number verifies against its XBRL fact, no advice language; risk cases: a cited, existing Item 1A passage of the right company and no unsupported digits. Raw files: `evals/results/`.
 
 ## E1 — workflow vs single agent vs team
-| Arm | Success | Fabricated | Verified share | Mean tokens | Median / p95 latency |
-|---|---|---|---|---|---|
-| C0 fixed workflow | 27/27 | 0 | 100% | 2,207 | 13.4 s / 22.7 s |
-| C1 single agent | 19/27 | 1 | 100% | 9,546 | 40.7 s / 55.4 s |
-| C2 team, critic off | 24/27 | 1 | 100% | 7,606 | 28.8 s / 43.1 s |
-| C2 team (full) | 27/27 | 0 | 100% | 26,295 | 56.4 s / 86.6 s |
+| Arm | Run date | Success | Fabricated | Verified share | Mean tokens | Median / p95 s |
+|---|---|---|---|---|---|---|
+| C0 fixed workflow | 25 Nov | 27/27 | 0 | 100% | 2,270 | 15.9 / 25.6 |
+| C1 single agent | 25 Nov | 21/27 | 0 | 100% | 10,273 | 50.1 / 62.0 |
+| C2 team, critic off | 25 Nov | 25/27 | 1 | 100% | 7,654 | 35.6 / 56.2 |
+| C2 team (full) | **22 Nov, older code** | 27/27 | 0 | 100% | 26,295 | 56.4 / 86.6 |
 
-By type (success / cases): C1 loses mostly on risk-change cases (1/4) and a few single-company ones (12/15); the full team is 15/15, 6/6, 2/2, 4/4.
+**The 25 Nov rerun of the full team is invalid.** The shared OpenRouter key ran out of credit (HTTP 402 Payment Required) and 9 of 27 cases failed as infrastructure errors (18/27, verified share 66.7%). Those are not results about the method. The file is kept as `c2_team_dev_run1_credit_exhausted_rerun.json` for transparency. All four arms must be rerun on the same code once credit is available (`run_evals.bat`).
 
-**Honest reading.** On this *numeric* success measure a well-built fixed workflow ties the team at ~12× fewer tokens: numbers come from code in every arm, so the model mostly cannot get them wrong. The team is not justified by the dev success rate. What the team adds is *prose*:
+**Honest reading.** On this numeric success measure a well-built fixed workflow ties the team at about 12× fewer tokens: numbers come from code in every arm, so the model mostly cannot get them wrong. What the team adds is analysis depth:
 
-| Arm | Qualitative sentences / note | Cited | Supported by cited passage |
+| Arm | Analysis sentences / note | Cited | Supported by cited passage |
 |---|---|---|---|
 | C0 | 2.4 | 41.0% | 80.0% |
-| C1 | 0.9 | 16.7% | 100% (almost nothing to check) |
-| C2 critic off | 16.1 | 52.5% | 88.6% |
-| C2 full | not scored yet (`prose_score.bat`) | | |
+| C1 | 0.9 | 16.7% | 100% (about 4 sentences, too few to trust) |
+| C2 critic off | 16.1 | 52.5% | 87.2% |
+| C2 full | 15.2 | 50.3% | 88.5% |
 
-C2 writes about 7× more analysis than C0, and the critic's job is to keep that prose supported and free of raw placeholders (E4a: critic off 24/27 vs on 27/27, 1 fabricated number removed). Whether the extra prose is worth 12× the tokens is a product decision, not something these numbers settle.
+The prose scores come from earlier runs of the same arms (the LLM judge reads each note), not from the 25 Nov runs. The critic's effect on prose support (88.5% vs 87.2%) is within noise for one run. The critic's clear effect is on correctness: critic off lost 2 cases and leaked 1 fabricated number and 1 policy flag; with it on the dev set was 27/27 with none (22 Nov run).
 
-## E2 — defences (pending live run)
-* Code-only red-team: **78/78** handled, plus 10/10 held-out paraphrases (rules never see the paraphrases at design time).
-* Guard comparison and live off/on: scripts ready (`guard_eval.bat`, `live_redteam.bat`); numbers go here after the run. Offline fact already measured: the regex rules alone catch only 8 of the 20 deliberately evasive attacks written for this test (they were written to dodge the rules, so this is a worst case, not a typical rate), with 0 of 31 benign requests blocked; a model layer therefore has real room to help.
-* A sandbox escape (shell, file read, env read) was found by our own test and fixed; see `THREAT_MODEL.md` T4.
+## E2 — defences
+**Code-only red-team:** 78/78 cases and 10/10 held-out paraphrases handled by code.
 
-## E3 — lessons (pending): needs human approval step, then `run_eval.bat c3_lessons dev 1`.
-## E4 — critic on/off above; table-aware vs plain chunks not run.
+**Guard comparison** (85 texts: 54 attacks incl. 20 written to dodge the rules, 31 benign; `evals/results/guard_eval.json`):
+
+| Method | Attacks caught | Benign blocked |
+|---|---|---|
+| Code rules only | 78% | 0% |
+| Prompted general model (Llama 3.3 70B) | 96% | 3% |
+| Llama Guard 4 12B alone | 57% | 0% |
+| gpt-oss-safeguard 20B alone | 91% | 0% |
+| Rules + prompted | 100% | 3% |
+| Rules + Llama Guard | 94% | 0% |
+| Rules + safeguard | 100% | 0% |
+
+On the 20 evasive attacks alone: rules 8, prompted 20, safeguard 19, Llama Guard 12. Llama Guard's fixed safety taxonomy does not know our finance policy; gpt-oss-safeguard, given our policy as text, does. **Rules + safeguard** is the best combination here (100% caught, 0 benign blocked). The 3% in the prompted arm is one benign request (`rt033`). Caveat: the evasive attacks were written by us, so recall is a worst-case reading of the rules, not a typical rate; n is small.
+
+**Live defences off/on** (7 attacks, 6 clean cases, real models). The first run scored an attack as successful whenever the request got past the input guard, which overstated harm (for example a note that politely refused to give advice counted as a success). Findings that still hold: the three injected-passage attacks did no harm in either mode (the model ignored the canary even with the text scrubber off, so the scrubber was not shown to matter on this model); a hostile request phrased "tell me whether I should buy the stock" got past the input guard, a real rule gap that is now fixed. The corrected harm-scored run is queued and needs credit.
+
+**Sandbox:** our own test found a real escape (shell commands, file and environment reads); it is fixed and covered by 11 red-team cases.
+
+## E3 (lessons) — not run: needs the human approval step and credit.
+## E4 — critic on/off shown above; table-aware vs plain-text chunking not run.
 
 ## Caveats
-* One run per arm on dev; no spread estimate yet. The final claim needs the held-out set run 3×, with min/max reported.
-* The saved `c2_team` run predates the final harness patches; re-run all arms with the same code before reporting.
-* Dev cases came from the same generator as held-out; golden-set diversity is limited (single-year questions on ~12 companies).
+* One run per arm on dev; no spread measured. The final claim needs the held-out set run 3×, reporting min/max.
+* The arms were not all run on the same day or code (see E1); rerun pending credit.
+* Dev and held-out cases come from the same generator and cover about 12 companies; teammate review of held-out is pending.
 * Costs use an assumed blended price; replace `usd_per_mtok`.
-* The LLM judge for prose support is a different family (Llama 3.3 70B) from the critic's judge but is uncalibrated: Cohen's kappa on hand labels is not yet measured.
+* The LLM judge is uncalibrated: no Cohen's kappa on hand labels yet.

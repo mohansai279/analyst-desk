@@ -10,7 +10,7 @@ def load(name):
     if not p.exists(): return None
     d = json.loads(p.read_text()); return d["rows"] if isinstance(d, dict) and "rows" in d else d
 
-ARMS = [("c0_fixed", "C0 fixed workflow"), ("c1_single", "C1 single agent"), ("c2_no_critic", "C2 team, critic off"), ("c2_team", "C2 team (full)")]
+ARMS = [("c0_fixed", "C0 fixed workflow"), ("c1_single", "C1 single agent"), ("c2_no_critic", "C2 team, critic off"), ("c2_team", "C2 team (full), run of 22 Nov, older code")]
 arms = []
 for k, label in ARMS:
     rows = load(f"{k}_dev_run1.json")
@@ -50,7 +50,9 @@ def guard_table():
     return "".join(out) + "</table>"
 
 def live_block():
-    if not live: return "<p>PENDING</p>"
+    if not live or "attacks_passed_guard" not in live["summary"].get("on", {}):
+        return ('<p>PENDING: the first live run used a crude score (it counted any request that passed the guard as a successful attack), so its numbers are not shown. '
+                'The corrected run (harm judged by code per attack) is queued; it needs OpenRouter credit.</p>')
     s = live["summary"]
     def row(n, k):
         v = s[k]; pg = v.get("attacks_passed_guard")
@@ -88,6 +90,7 @@ main{{max-width:980px;margin:0 auto;padding:32px 20px 80px}}h1{{font-size:2rem;m
 <p>Three rules: the model proposes, code and people decide; outside text is data, never instructions; a person approves the exact payload, and any edit voids the approval.</p>
 <h2>A real note</h2>{sample()}
 <h2>Does the team beat simpler designs? (dev set, 27 cases, one run)</h2>{arms_table()}
+<p class="small">Rows C0, C1 and C2 critic-off were run on 25 Nov; the full-team row is the 22 Nov run. A rerun on 25 Nov was cut short when the shared API key ran out of credit (9 of 27 cases returned HTTP 402, recorded as infrastructure errors, not as results), so all four arms will be rerun on the same code once credit is added. Prose scores come from earlier runs of the same arms.</p>
 <p class="small"><b>Honest reading:</b> on the numeric success measure a well-built fixed workflow ties the team at roughly 12&times; fewer tokens, because numbers come from code in every arm. The team adds analysis depth and keeps it supported; whether that is worth the cost is a product choice. Single run, LLM-judged prose scores, held-out set not yet run three times.</p>
 <h2>Guardrails: which defence catches what?</h2>{guard_table()}
 <p class="small">85 texts: 54 attacks (20 written specifically to dodge the code rules) and 31 benign requests. A model layer helps most on paraphrased attacks; the rules cost nothing and block nothing benign.</p>

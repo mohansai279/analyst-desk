@@ -6,11 +6,7 @@
   "unsupported": [
    {
     "sentence": "Cost and investment pressures: operating expenses rose due to investments in research and development, compute capacity, AI talent, commercial sales, and higher Copilot advertising expenses\u2014factors that affect operating income and thus margins [MSFT-2026-06-30-7-0144].",
-    "reason": "The cited passage [MSFT-2026-06-30-7-0144] does not support the sentence, as it does not mention cost and investment pressures affecting operating income and margins in the same context as the sentenc"
-   },
-   {
-    "sentence": "Management commentary links margin movement primarily to revenue mix and investment spending rather than to a single large one\u2011off adjustment in the cited passages [MSFT-2026-06-30-8-0180] [MSFT-2026-06-30-7-0144].",
-    "reason": "The cited passages [MSFT-2026-06-30-8-0180] and [MSFT-2026-06-30-7-0144] do not support the sentence, as they do not explicitly link margin movement to revenue mix and investment spending, excluding o"
+    "reason": "The cited passage [MSFT-2026-06-30-7-0144] does not fully support the sentence, as it does not explicitly mention 'cost and investment pressures' in the context described."
    }
   ]
  },
@@ -27,19 +23,19 @@
   "unsupported": [
    {
     "sentence": "The company's operating margin rose from FY2023 to FY2024 and then changed further in FY2025, driven by cost and expense dynamics reported in the filings [AMZN-2023-12-31-7-0103] [AMZN-2024-12-31-7-0100].",
-    "reason": "The cited passages do not provide information about the operating margin in FY2025, only FY2022 and FY2023"
+    "reason": "The passage [AMZN-2023-12-31-7-0103] and [AMZN-2024-12-31-7-0100] do not provide information about the operating margin in FY2025, only up to FY2024."
    },
    {
     "sentence": "Directional change: the operating margin rose year over year from FY2023 to FY2024 and then changed again in FY2025 as reflected in the company disclosures [AMZN-2023-12-31-7-0103] [AMZN-2025-12-31-7-0104].",
-    "reason": "The cited passages do not provide information about the operating margin in FY2025, only FY2022, FY2023, and FY2024"
+    "reason": "The passage [AMZN-2023-12-31-7-0103] does not provide information about the operating margin in FY2025, and [AMZN-2025-12-31-7-0104] does provide some relevant information but the exact change in oper"
    },
    {
     "sentence": "Changes in net sales growth combined with varying rates of increase in cost of sales and operating expenses such as fulfillment and technology and infrastructure led to shifts in operating margin over the three fiscal years [AMZN-2024-12-31-7-0100].",
-    "reason": "The cited passage [AMZN-2024-12-31-7-0100] does not provide information about the operating margin or the rates of increase in cost of sales and operating expenses"
+    "reason": "The passage [AMZN-2024-12-31-7-0100] provides information about net sales growth but does not explicitly state how changes in net sales growth and operating expenses affected the operating margin over"
    },
    {
     "sentence": "The filings indicate there were no significant one-time or non-recurring items such as restructuring charges or asset impairments that materially affected operating income within the last three fiscal years based on the provided passages [AMZN-2023-12-31-8-0143].",
-    "reason": "The cited passage [AMZN-2023-12-31-8-0143] mentions the impact of a useful life study on operating income, but does not indicate that there were no significant one-time or non-recurring items"
+    "reason": "The passage [AMZN-2023-12-31-8-0143] mentions some estimates and assumptions that affect the reported amounts, including the impact of a useful life study on operating income, but does not indicate th"
    }
   ]
  },
@@ -50,19 +46,19 @@
   "unsupported": [
    {
     "sentence": "Operating margin was stable between FY2024 and FY2025 and then fell in FY2026 compared with the prior year [NVDA-2026-01-25-7-0272].",
-    "reason": "The passages do not provide information about FY2024, only FY2025 and FY2026."
+    "reason": "No data for FY2024"
    },
    {
     "sentence": "Directional note: the margin was unchanged from FY2024 to FY2025 and fell in FY2026 versus FY2025 [NVDA-2026-01-25-7-0272].",
-    "reason": "The passages do not provide information about FY2024, only FY2025 and FY2026."
+    "reason": "No data for FY2024"
    },
    {
     "sentence": "Material one-time items included an acquisition termination cost related to the Arm transaction recorded in fiscal year 2023, which impacted operating margin in prior periods [NVDA-2024-01-28-7-0293].",
-    "reason": "The passage does not mention the impact of the acquisition termination cost on operating margin in prior periods, only that it was recorded in fiscal year 2023."
+    "reason": "Not related to FY2026"
    },
    {
     "sentence": "Supporting detail: changes in revenue mix and cost structure\u2014higher cost of revenue and changing operating expenses\u2014were cited as contributors to the FY2026 margin outcome [NVDA-2026-01-25-7-0272].",
-    "reason": "The passage does not explicitly state that changes in revenue mix and cost structure were cited as contributors to the FY2026 margin outcome."
+    "reason": "Not explicitly stated in passage"
    }
   ]
  },
@@ -70,12 +66,7 @@
   "id": "d005",
   "qualitative": 27,
   "cited": 3,
-  "unsupported": [
-   {
-    "sentence": "Management commentary on cost leverage and compensation risks: [ADBE-2024-11-29-8-0298]",
-    "reason": "The passage discusses stock-based compensation costs, but does not mention cost leverage or compensation risks in the context described by the sentence."
-   }
-  ]
+  "unsupported": []
  },
  {
   "id": "d006",
@@ -96,7 +87,7 @@
   "unsupported": [
    {
     "sentence": "Key valuation inputs are sensitive to both operating expense run-rate (notably R&D) and volatility in non-operating items that impact GAAP net income [GOOGL-2023-12-31-8-0187] [L-2024-12-31-7-0150].",
-    "reason": "The passage does not mention all the key valuation inputs sensitive to operating expense run-rate and non-operating items."
+    "reason": "The passage does not mention key valuation inputs being sensitive to both operating expense run-rate and volatility in non-operating items that impact GAAP net income."
    }
   ]
  },
@@ -107,7 +98,7 @@
   "unsupported": [
    {
     "sentence": "Reported results are consolidated across Amazon\u2019s businesses; drivers of margins typically reflect operating performance across segments and the effect of GAAP-recognized items and estimates [AMZN-2024-12-31-PRE-0271] [AMZN-2023-12-31-8-0143].",
-    "reason": "The sentence states that reported results are consolidated across Amazon's businesses and drivers of margins typically reflect operating performance across segments and the effect of GAAP-recognized i"
+    "reason": "The cited passages do not provide sufficient information to support the statement about drivers of margins reflecting operating performance across segments and the effect of GAAP-recognized items and "
    }
   ]
  },
@@ -118,15 +109,15 @@
   "unsupported": [
    {
     "sentence": "Relevant excerpts cited where used below: [MSFT-2026-06-30-8-0180], [MSFT-2025-06-30-7-0142], [MSFT-2024-06-30-7-0167], [MSFT-2024-06-30-7-0158], [MSFT-2026-06-30-1A-0072], [MSFT-2026-06-30-1A-0089], [MSFT-2026-06-30-1A-0087]; and [GOOGL-2023-12-31-7-0123], [GOOGL-2023-12-31-7-0146], [GOOGL-2025-12-31-8-0308], [GOOGL-2024-12-31-1A-0054], [GOOGL-2025-12-31-1A-0051], [GOOGL-2025-12-31-1A-0060], [GOOGL-2025-12-31-1A-0067].",
-    "reason": "The cited passages are from Microsoft's 10-K filings, but the sentence mentions Alphabet's FY2025 filing, which is not supported by the provided passages."
+    "reason": "Sentence 1 does not have a clear assertion to verify against the passages."
    },
    {
     "sentence": "See [GOOGL-2023-12-31-7-0146] and [GOOGL-2024-12-31-1A-0054] for guidance on pro forma adjustments at Alphabet.",
-    "reason": "The cited passages do not provide guidance on pro forma adjustments at Alphabet, as the passages are from Google's 10-K filings, but they do not specifically address pro forma adjustments."
+    "reason": "The passages do not provide guidance on pro forma adjustments specifically for Alphabet as requested in Sentence 2."
    },
    {
     "sentence": "[MSFT-2026-06-30-1A-0072], [MSFT-2026-06-30-1A-0089], [MSFT-2026-06-30-1A-0087] Alphabet\u2019s FY2025 filing flags higher infrastructure and regulatory costs, lease and liquidity-related risks, and evolving cyber/AI security threats that could pressure margins going forward.",
-    "reason": "The cited passages are from Microsoft's 10-K filings, but the sentence mentions Alphabet's FY2025 filing and flags specific risks, which is not supported by the provided passages from Microsoft."
+    "reason": "The cited passages for Sentence 3 are from Microsoft (MSFT), not Alphabet, and thus do not support the claim about Alphabet's FY2025 filing."
    }
   ]
  },
@@ -140,7 +131,28 @@
   "id": "d012",
   "qualitative": 18,
   "cited": 9,
-  "unsupported": []
+  "unsupported": [
+   {
+    "sentence": "Source and comparability note: Qualcomm\u2019s percentages are reported in its audited consolidated statements of operations in the respective 10-K filings [QCOM-2026-09-27-16-0062].",
+    "reason": "The passage does not mention Qualcomm's percentages being reported in its audited consolidated statements of operations."
+   },
+   {
+    "sentence": "Adobe\u2019s percentages are reported in its audited consolidated statements of income for fiscal 2025, 2024, and 2023 [ADBE-2025-11-28-8-0301].",
+    "reason": "The passage does not mention Adobe's percentages being reported in its audited consolidated statements of income for fiscal 2025, 2024, and 2023."
+   },
+   {
+    "sentence": "Qualcomm: Operating income and thus margins were materially affected in certain years by restructuring and restructuring-related charges disclosed in the 10-Ks, which impacted operating income comparability across years [QCOM-2025-09-28-16-0059].",
+    "reason": "The passage does not mention restructuring and restructuring-related charges affecting operating income comparability across years."
+   },
+   {
+    "sentence": "No specific accounting policy changes, acquisitions, or dispositions were disclosed in the available passages that materially altered comparability of operating income across the three years [QCOM-2024-09-29-7-0294].",
+    "reason": "The passage does not mention any specific accounting policy changes, acquisitions, or dispositions that materially altered comparability of operating income across the three years."
+   },
+   {
+    "sentence": "Conclusions: Reported operating margins for each company are documented in their audited statements for the respective fiscal years cited above [QCOM-2026-09-27-16-0062] [ADBE-2025-11-28-8-0301].",
+    "reason": "The passage does not specifically document reported operating margins for each company in their audited statements for the respective fiscal years cited above."
+   }
+  ]
  },
  {
   "id": "d013",
@@ -152,12 +164,7 @@
   "id": "d014",
   "qualitative": 14,
   "cited": 9,
-  "unsupported": [
-   {
-    "sentence": "Disclosure and reconciliation: the filing includes related-party disclosures and references to proxy filings for items such as equity compensation that may affect operating expense recognition and the reconciliation of reported results [MS-2024-12-31-NA-0854].",
-    "reason": "The passage [MS-2024-12-31-NA-0854] does not provide sufficient information to support the statement about disclosure and reconciliation, as it only mentions the incorporation of information from the "
-   }
-  ]
+  "unsupported": []
  },
  {
   "id": "d015",
@@ -166,7 +173,15 @@
   "unsupported": [
    {
     "sentence": "Policyholders\u2019 benefits and changes in estimates of liabilities for future policy benefits materially influenced net income through adjustments in benefit expenses [PRU-2023-12-31-8-0560].",
-    "reason": "The cited passage [PRU-2023-12-31-8-0560] does not support the sentence as it refers to a different year and does not directly address the material influence on net income through adjustments in benef"
+    "reason": "The cited passages [PRU-2023-12-31-8-0560] are for a different year than the sentences' general time frame, and do not discuss 'policyholders\u2019 benefits and changes in estimates of liabilities for futu"
+   },
+   {
+    "sentence": "Income tax variations and changes in tax law and rates materially affected net income in recent years and therefore impacted net margin outcomes [PRU-2025-12-31-7-0211].",
+    "reason": "The passage from [PRU-2025-12-31-7-0211] discusses income tax variations and changes in tax law, but does not specifically mention their material impact on net income in recent years as described."
+   },
+   {
+    "sentence": "New risk noted in PRU 2025: foreign currency exchange rate risk on investments denominated in foreign currencies [PRU-2025-12-31-1A-0136].",
+    "reason": "The passage from [PRU-2025-12-31-1A-0136] discusses foreign currency exchange rate risk but not in the context of a new risk noted in PRU 2025 specifically related to investments denominated in foreig"
    }
   ]
  },
@@ -180,12 +195,7 @@
   "id": "d017",
   "qualitative": 15,
   "cited": 11,
-  "unsupported": [
-   {
-    "sentence": "Catastrophes/reserves: The disclosed materials attribute material factor status to underwriting-related items alongside the investment and tax items above, indicating underwriting and reserve developments also played a role in margin movements [CB-2024-12-31-16-0499].",
-    "reason": "The cited passage [CB-2024-12-31-16-0499] does not mention underwriting-related items as a material factor affecting margin movements."
-   }
-  ]
+  "unsupported": []
  },
  {
   "id": "d018",
@@ -203,7 +213,12 @@
   "id": "d020",
   "qualitative": 16,
   "cited": 11,
-  "unsupported": []
+  "unsupported": [
+   {
+    "sentence": "AIG adopted Long-Duration Targeted Improvements (LDTI), which impacted revenue and net income comparability across periods; AIG adjusted prior-period amounts for LDTI in disclosures [AIG-2023-12-31-8-0530].",
+    "reason": "The cited passage [AIG-2023-12-31-8-0530] discusses the adoption of LDTI and its impact on revenue and net income comparability, but does not provide information on the specific effects on net income "
+   }
+  ]
  },
  {
   "id": "d021",
@@ -212,7 +227,7 @@
   "unsupported": [
    {
     "sentence": "Chubb one-time items: integration expenses related to the acquisition of Cigna\u2019s Asia business are disclosed as non-recurring costs that impacted net income and were not allocated to segments, affecting FY2024 comparability versus other years [CB-2024-12-31-16-0469].",
-    "reason": "The cited passage [CB-2024-12-31-16-0469] does not support the statement about Chubb's one-time items, as it discusses integration expenses related to the acquisition of Cigna's Asia business, but doe"
+    "reason": "The cited passage [CB-2024-12-31-16-0469] does not support the sentence about Chubb one-time items, as it only mentions integration expenses related to the acquisition of Cigna's Asia business, but do"
    }
   ]
  },
@@ -223,19 +238,19 @@
   "unsupported": [
    {
     "sentence": "Additions: The three headings listed above are identified as new risk topics in the latest filing compared with the prior year [ADBE-2025-11-28-1A-0097] [ADBE-2025-11-28-1A-0075] [ADBE-2025-11-28-1A-0054].",
-    "reason": "The passages [ADBE-2025-11-28-1A-0097], [ADBE-2025-11-28-1A-0075], and [ADBE-2025-11-28-1A-0054] do not explicitly state that the three headings are new risk topics in the latest filing compared to th"
+    "reason": "The passage does not mention that the three headings are new risk topics in the latest filing compared to the prior year."
    },
    {
     "sentence": "Credit facility and debt covenant disclosure: Addition of the covenant/capital-structure risk suggests heightened emphasis on balance-sheet and liquidity-related disclosure and potential increased focus on covenant monitoring in future filings [ADBE-2025-11-28-1A-0097].",
-    "reason": "The passage [ADBE-2025-11-28-1A-0097] discusses the restrictions and covenants related to senior unsecured notes, commercial paper program, and revolving credit agreement, but does not imply a heighte"
+    "reason": "The passage does not suggest a heightened emphasis on balance-sheet and liquidity-related disclosure or potential increased focus on covenant monitoring in future filings."
    },
    {
     "sentence": "Channel and partner risk disclosure: The new distributor/partner termination risk indicates greater disclosure around third\u2011party relationships, contract terms, and attendant legal/reputational exposure [ADBE-2025-11-28-1A-0075].",
-    "reason": "The passage [ADBE-2025-11-28-1A-0075] mentions the risk of distributor or partner agreement termination, but does not indicate a greater disclosure around third-party relationships, contract terms, an"
+    "reason": "The passage does not indicate greater disclosure around third-party relationships, contract terms, and attendant legal/reputational exposure."
    },
    {
     "sentence": "Product commercialization and innovation risk disclosure: The new commercial-success dependency risk reflects emphasis on go\u2011to\u2011market execution, adoption, and technology risk for new or enhanced solutions, which may lead to expanded forward\u2011looking disclosure on product roadmaps and adoption metrics [ADBE-2025-11-28-1A-0054].",
-    "reason": "The passage [ADBE-2025-11-28-1A-0054] discusses the commercial success of new or enhanced solutions, but does not imply an emphasis on go-to-market execution, adoption, and technology risk, or suggest"
+    "reason": "The passage does not reflect an emphasis on go-to-market execution, adoption, and technology risk for new or enhanced solutions, or suggest expanded forward-looking disclosure on product roadmaps and "
    }
   ]
  },

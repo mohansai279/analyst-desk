@@ -1,0 +1,253 @@
+[
+ {
+  "id": "d001",
+  "qualitative": 10,
+  "cited": 0,
+  "unsupported": []
+ },
+ {
+  "id": "d002",
+  "qualitative": 12,
+  "cited": 8,
+  "unsupported": [
+   {
+    "sentence": "Appendix \u2014 supporting excerpts: [GOOGL-2023-12-31-8-0311]; [GOOGL-2024-12-31-8-0189]; [GOOGL-2025-12-31-8-0308]; [GOOGL-2025-12-31-1A-0051]; [GOOGL-2025-12-31-1A-0060]; [GOOGL-2025-12-31-1A-0067].",
+    "reason": "This sentence appears to be a list of references or an appendix, rather than a statement that can be supported or refuted by the cited passages."
+   }
+  ]
+ },
+ {
+  "id": "d003",
+  "qualitative": 20,
+  "cited": 13,
+  "unsupported": [
+   {
+    "sentence": "The filings note fluctuations across operating expense categories and specifically highlight a notable increase in technology and infrastructure costs in FY2025; management expects technology and infrastructure spending to rise over time to support initiatives such as AI and machine learning, which can affect free cash flow and margins [AMZN-2025-12-31-7-0087].",
+    "reason": "The passage [AMZN-2025-12-31-7-0087] mentions that spending in technology and infrastructure will increase over time, but does not specifically mention a notable increase in FY2025 or its impact on ma"
+   }
+  ]
+ },
+ {
+  "id": "d004",
+  "qualitative": 18,
+  "cited": 12,
+  "unsupported": [
+   {
+    "sentence": "Margin upside drivers: Continued strength in accelerated computing and AI product demand (Compute & Networking) could support operating income expansion and margin improvement if revenue growth outpaces expense growth [NVDA-2025-01-26-7-0291].",
+    "reason": "The passage [NVDA-2025-01-26-7-0291] does not explicitly mention the potential for operating income expansion and margin improvement if revenue growth outpaces expense growth."
+   },
+   {
+    "sentence": "New or changed risks (NVDA 2026): Issues relating to responsible use of technologies including AI; costs and competitive harm from protecting IP rights; and risks from a portfolio of liquid investments and payment term changes that may impact cash flow were identified as new risk disclosures in FY2026 and may indirectly affect future margins through reputational, legal or cash\u2011management impacts [NVDA-2026-01-25-1A-0169] [NVDA-2026-01-25-1A-0210].",
+    "reason": "The cited passages [NVDA-2026-01-25-1A-0169] and [NVDA-2026-01-25-1A-0210] mention new risk disclosures, but the sentence introduces information about potential impacts on future margins not explicitl"
+   },
+   {
+    "sentence": "A portfolio of liquid investments for cash management purposes with related risks and impact of payment term changes on cash flow [NVDA-2026-01-25-1A-0210]",
+    "reason": "The passage [NVDA-2026-01-25-1A-0210] mentions payment term changes and their impact on cash flow, but does not explicitly mention a portfolio of liquid investments for cash management purposes."
+   }
+  ]
+ },
+ {
+  "id": "d005",
+  "qualitative": 10,
+  "cited": 8,
+  "unsupported": []
+ },
+ {
+  "id": "d006",
+  "qualitative": 12,
+  "cited": 0,
+  "unsupported": []
+ },
+ {
+  "id": "d007",
+  "qualitative": 12,
+  "cited": 8,
+  "unsupported": [
+   {
+    "sentence": "Summary: The filings state that Microsoft\u2019s net margin increased each year over the last three fiscal years [MSFT-2026-06-30-8-0180].",
+    "reason": "The passage does not explicitly state that the net margin increased each year over the last three fiscal years. It provides the net income for each year, but the net margin is not directly stated."
+   }
+  ]
+ },
+ {
+  "id": "d008",
+  "qualitative": 14,
+  "cited": 12,
+  "unsupported": [
+   {
+    "sentence": "Directional trend: consolidated revenues increased across the three fiscal years and net income rose each year, including a pronounced increase in the most recent year [GOOGL-2025-12-31-7-0120].",
+    "reason": "The passage only compares 2024 and 2025, and does not provide information on the year-over-year change for the three fiscal years."
+   },
+   {
+    "sentence": "Share\u2011based compensation and restructuring charges increased operating expenses and impacted operating income and net margin over the period [GOOGL-2025-12-31-7-0119].",
+    "reason": "The cited passage does not mention share-based compensation and restructuring charges as factors that increased operating expenses and impacted operating income and net margin."
+   }
+  ]
+ },
+ {
+  "id": "d009",
+  "qualitative": 13,
+  "cited": 0,
+  "unsupported": []
+ },
+ {
+  "id": "d010",
+  "qualitative": 18,
+  "cited": 11,
+  "unsupported": []
+ },
+ {
+  "id": "d011",
+  "qualitative": 21,
+  "cited": 2,
+  "unsupported": [
+   {
+    "sentence": "NVIDIA filings cited: [NVDA-2026-01-25-7-0272]; [NVDA-2026-01-25-15-0050]; [NVDA-2024-01-28-7-0283]; [NVDA-2026-01-25-1A-0169]; [NVDA-2026-01-25-1A-0188]; [NVDA-2026-01-25-1A-0210].",
+    "reason": "The provided passages do not contain sufficient information to support the first sentence."
+   },
+   {
+    "sentence": "Amazon filings cited: [AMZN-2025-12-31-8-0241]; [AMZN-2025-12-31-7-0104]; [AMZN-2023-12-31-8-0143]; [AMZN-2025-12-31-1A-0055]; [AMZN-2025-12-31-1A-0033]; [AMZN-2025-12-31-1A-0063].",
+    "reason": "The provided passages do not contain sufficient information to support the second sentence."
+   }
+  ]
+ },
+ {
+  "id": "d012",
+  "qualitative": 17,
+  "cited": 13,
+  "unsupported": [
+   {
+    "sentence": "These items contributed to the observed margin decline [QCOM-2026-09-27-16-0071].",
+    "reason": "The cited passage does not explicitly state that the items contributed to the observed margin decline."
+   }
+  ]
+ },
+ {
+  "id": "d013",
+  "qualitative": 12,
+  "cited": 7,
+  "unsupported": [
+   {
+    "sentence": "Management attributes changes in net income and margins to movements in non-interest revenues, net interest income, provision for credit losses, compensation and benefits, and other operating expenses as discussed in the filings [GS-2024-12-31-8-0905].",
+    "reason": "The passage [GS-2024-12-31-8-0905] does not mention management attributing changes in net income and margins to specific factors, so it does not support the statement."
+   },
+   {
+    "sentence": "The provided passages note no material one-time items, accounting policy changes, or discontinued operations materially affecting net income for the fiscal years ending 2023 to 2025 [GS-2024-12-31-8-0540].",
+    "reason": "The passage [GS-2024-12-31-8-0540] is an audit report and does not mention one-time items, accounting policy changes, or discontinued operations affecting net income, so it does not support the statem"
+   },
+   {
+    "sentence": "Other risk factors and their potential impacts are described in the referenced filings [GS-2025-12-31-8-0887] [GS-2024-12-31-8-0905].",
+    "reason": "The passages [GS-2025-12-31-8-0887] and [GS-2024-12-31-8-0905] provide financial data but do not describe other risk factors and their potential impacts, so they do not support the statement."
+   }
+  ]
+ },
+ {
+  "id": "d014",
+  "qualitative": 12,
+  "cited": 7,
+  "unsupported": [
+   {
+    "sentence": "The filing also notes gains or losses from foreign currency transactions, net of hedge gains or losses and related tax effects, are included in net income and can affect reported results [MS-2024-12-31-NA-0422].",
+    "reason": "The passage [MS-2024-12-31-NA-0422] mentions gains or losses from foreign currency transactions, but does not explicitly state that they are included in net income and can affect reported results."
+   },
+   {
+    "sentence": "Review the provision for credit losses disclosure in each filing to separate recurring versus one-time impacts on net income [MS-2025-12-31-NA-0775].",
+    "reason": "The passage [MS-2025-12-31-NA-0775] does not provide a clear separation of recurring versus one-time impacts on net income due to the provision for credit losses."
+   },
+   {
+    "sentence": "Assess the foreign-currency and hedging disclosures for material FX items that affected net income [MS-2024-12-31-NA-0422].",
+    "reason": "The passage [MS-2024-12-31-NA-0422] mentions foreign-currency and hedging disclosures, but does not provide specific information about material FX items that affected net income."
+   }
+  ]
+ },
+ {
+  "id": "d015",
+  "qualitative": 15,
+  "cited": 9,
+  "unsupported": [
+   {
+    "sentence": "Revenue context: total revenues and discussion [PRU-2024-12-31-8-0528].",
+    "reason": "The passage [PRU-2024-12-31-8-0528] provides revenue context, but it does not match the sentence's description of 'total revenues and discussion' as it is from a different year and does not provide a "
+   }
+  ]
+ },
+ {
+  "id": "d016",
+  "qualitative": 17,
+  "cited": 12,
+  "unsupported": []
+ },
+ {
+  "id": "d017",
+  "qualitative": 20,
+  "cited": 15,
+  "unsupported": [
+   {
+    "sentence": "Trend: Across the period the margin moved as shown above based on the company-calculated margins [CB-2023-12-31-16-0523].",
+    "reason": "The cited passage [CB-2023-12-31-16-0523] does not mention margin calculations or trends."
+   },
+   {
+    "sentence": "Realized gains/losses and market-risk-related items reported at the corporate level can materially distort year-to-year net margin comparisons [CB-2024-12-31-16-0469].",
+    "reason": "The cited passage [CB-2024-12-31-16-0469] does not explicitly state that realized gains/losses and market-risk-related items distort year-to-year net margin comparisons."
+   }
+  ]
+ },
+ {
+  "id": "d018",
+  "qualitative": 8,
+  "cited": 5,
+  "unsupported": []
+ },
+ {
+  "id": "d019",
+  "qualitative": 17,
+  "cited": 9,
+  "unsupported": []
+ },
+ {
+  "id": "d020",
+  "qualitative": 27,
+  "cited": 2,
+  "unsupported": []
+ },
+ {
+  "id": "d021",
+  "qualitative": 14,
+  "cited": 10,
+  "unsupported": [
+   {
+    "sentence": "Related disclosures: reported net margin movement for recent years is discussed by management [CB-2025-12-31-16-0090].",
+    "reason": "The cited passage does not discuss net margin movement for recent years as related to management discussion."
+   }
+  ]
+ },
+ {
+  "id": "d024",
+  "qualitative": 12,
+  "cited": 4,
+  "unsupported": [
+   {
+    "sentence": "Source passages compared: [ADBE-2025-11-28-1A-0097]; [ADBE-2025-11-28-1A-0075]; [ADBE-2025-11-28-1A-0054].",
+    "reason": "The sentence does not contain a specific claim that can be supported by the provided passages, it seems to be a comparison of source passages which is not a claim to be verified."
+   }
+  ]
+ },
+ {
+  "id": "d025",
+  "qualitative": 10,
+  "cited": 1,
+  "unsupported": []
+ },
+ {
+  "id": "d026",
+  "qualitative": 14,
+  "cited": 3,
+  "unsupported": []
+ },
+ {
+  "id": "d027",
+  "qualitative": 25,
+  "cited": 20,
+  "unsupported": []
+ }
+]

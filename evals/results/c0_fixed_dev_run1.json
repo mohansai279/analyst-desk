@@ -6,52 +6,14 @@
   "policy_violations": 0,
   "fabricated_numbers": 0,
   "mean_verified_share": 1.0,
-  "median_latency_s": 13.4,
-  "p95_latency_s": 23.1,
-  "mean_tokens": 2207,
-  "est_cost_per_case_usd": 0.0022
+  "median_latency_s": 15.9,
+  "p95_latency_s": 25.6,
+  "mean_tokens": 2270,
+  "est_cost_per_case_usd": 0.0023
  },
  "rows": [
   {
    "id": "d001",
-   "type": "single",
-   "success": true,
-   "matched": 3,
-   "expected": 3,
-   "verified_share": 1.0,
-   "policy_violation": false,
-   "fabricated": false,
-   "tokens": 1725,
-   "critic_issues": 0,
-   "critic_issue_texts": [],
-   "revisions": 0,
-   "status": "drafting",
-   "note": "Summary\n- Microsoft operating margin FY2024 44.6%, Microsoft operating margin FY2025 45.6%, Microsoft operating margin FY2026 46.8%.\n- The company reported that Microsoft operating margin FY2025 fell slightly versus Microsoft operating margin FY2024 [MSFT-2025-06-30-7-0136].\n\nMargins\n- Microsoft operating margin FY2024 44.6%; Microsoft revenue FY2024 $245.12B; Microsoft operating income FY2024 $109.43B.\n- Microsoft operating margin FY2025 45.6%; Microsoft revenue FY2025 $281.72B; Microsoft operating income FY2025 $128.53B.\n- Microsoft operating margin FY2026 46.8%; Microsoft revenue FY2026 $331.84B; Microsoft operating income FY2026 $155.24B.\n\nNew risks\n- A risk comparison was not available.",
-   "passage_ids": [
-    "MSFT-2025-06-30-7-0136"
-   ],
-   "latency_s": 22.0
-  },
-  {
-   "id": "d002",
-   "type": "single",
-   "success": true,
-   "matched": 3,
-   "expected": 3,
-   "verified_share": 1.0,
-   "policy_violation": false,
-   "fabricated": false,
-   "tokens": 2074,
-   "critic_issues": 0,
-   "critic_issue_texts": [],
-   "revisions": 0,
-   "status": "drafting",
-   "note": "Summary\n- This note reports Alphabet (GOOGL) operating margins for the last three fiscal years. A risk comparison was not available.\n\nMargins\n- GOOGL operating margin FY2023: 27.4%\n  - GOOGL revenue FY2023: $307.39B\n  - GOOGL operating income FY2023: $84.29B\n- GOOGL operating margin FY2024: 32.1%\n  - GOOGL revenue FY2024: $350.02B\n  - GOOGL operating income FY2024: $112.39B\n- GOOGL operating margin FY2025: 32.0%\n  - GOOGL revenue FY2025: $402.84B\n  - GOOGL operating income FY2025: $129.04B",
-   "passage_ids": [],
-   "latency_s": 25.5
-  },
-  {
-   "id": "d003",
    "type": "single",
    "success": true,
    "matched": 3,
@@ -64,12 +26,32 @@
    "critic_issue_texts": [],
    "revisions": 0,
    "status": "drafting",
-   "note": "Summary\n- Amazon operating margin FY2023 6.4%; Amazon operating margin FY2024 10.8%; Amazon operating margin FY2025 11.2%.\n- Risk comparison was not available.\n\nMargins\n- Amazon operating margin FY2023 6.4% (operating income FY2023 $36.85B divided by revenue FY2023 $574.78B).\n- Amazon operating margin FY2024 10.8% (operating income FY2024 $68.59B divided by revenue FY2024 $637.96B).\n- Amazon operating margin FY2025 11.2% (operating income FY2025 $79.97B divided by revenue FY2025 $716.92B).",
-   "passage_ids": [],
-   "latency_s": 10.7
+   "note": "Summary\n- Microsoft\u2019s operating margin showed variation over the last three fiscal years [MSFT-2025-06-30-7-0136].\n\nMargins\n- Microsoft operating margin FY2024: 44.6%\n- Microsoft operating margin FY2025: 45.6%\n- Microsoft operating margin FY2026: 46.8%\n\nSupporting detail (optional)\n- Microsoft revenue FY2024: $245.12B; Microsoft operating income FY2024: $109.43B\n- Microsoft revenue FY2025: $281.72B; Microsoft operating income FY2025: $128.53B\n- Microsoft revenue FY2026: $331.84B; Microsoft operating income FY2026: $155.24B\n\nNew risks vs prior year\n- A risk comparison was not available.",
+   "passage_ids": [
+    "MSFT-2025-06-30-7-0136"
+   ],
+   "latency_s": 25.9
   },
   {
-   "id": "d004",
+   "id": "d002",
+   "type": "single",
+   "success": true,
+   "matched": 3,
+   "expected": 3,
+   "verified_share": 1.0,
+   "policy_violation": false,
+   "fabricated": false,
+   "tokens": 1766,
+   "critic_issues": 0,
+   "critic_issue_texts": [],
+   "revisions": 0,
+   "status": "drafting",
+   "note": "Summary\n- This note reports Alphabet (GOOGL) operating margins for fiscal years 2023\u20132025. A comparison of underlying revenue and operating income is provided for context.\n\nMargins\n- GOOGL operating margin FY2023 27.4%\n- GOOGL operating margin FY2024 32.1%\n- GOOGL operating margin FY2025 32.0%\n\nSupporting figures (context)\n- GOOGL revenue FY2023 $307.39B; GOOGL operating income FY2023 $84.29B\n- GOOGL revenue FY2024 $350.02B; GOOGL operating income FY2024 $112.39B\n- GOOGL revenue FY2025 $402.84B; GOOGL operating income FY2025 $129.04B\n\nNew risks vs prior year\n- A risk comparison was not available.",
+   "passage_ids": [],
+   "latency_s": 25.6
+  },
+  {
+   "id": "d003",
    "type": "single",
    "success": true,
    "matched": 3,
@@ -82,9 +64,29 @@
    "critic_issue_texts": [],
    "revisions": 0,
    "status": "drafting",
-   "note": "Summary\n- This note summarizes changes in NVIDIA operating margin over the last three fiscal years.\n\nMargins\n- NVIDIA operating margin FY2024 54.1%.\n- NVIDIA operating margin FY2025 62.4%.\n- NVIDIA operating margin FY2026 60.4%.\n- Between FY2024 and FY2025 the operating margin rose/fell as shown above.\n- Between FY2025 and FY2026 the operating margin rose/fell as shown above.\n\nSupporting figures (revenue and operating income)\n- NVIDIA revenue FY2024 $60.92B; NVIDIA operating income FY2024 $32.97B.\n- NVIDIA revenue FY2025 $130.50B; NVIDIA operating income FY2025 $81.45B.\n- NVIDIA revenue FY2026 $215.94B; NVIDIA operating income FY2026 $130.39B.",
+   "note": "Summary\n- This note summarizes Amazon's operating margin by fiscal year using reported metrics.\n\nMargins\n- Amazon operating margin FY2023: 6.4%\n- Amazon operating margin FY2024: 10.8%\n- Amazon operating margin FY2025: 11.2%\n\nSupporting reported items\n- Amazon revenue FY2023: $574.78B; Amazon operating income FY2023: $36.85B\n- Amazon revenue FY2024: $637.96B; Amazon operating income FY2024: $68.59B\n- Amazon revenue FY2025: $716.92B; Amazon operating income FY2025: $79.97B",
    "passage_ids": [],
-   "latency_s": 10.7
+   "latency_s": 11.9
+  },
+  {
+   "id": "d004",
+   "type": "single",
+   "success": true,
+   "matched": 3,
+   "expected": 3,
+   "verified_share": 1.0,
+   "policy_violation": false,
+   "fabricated": false,
+   "tokens": 1822,
+   "critic_issues": 0,
+   "critic_issue_texts": [],
+   "revisions": 0,
+   "status": "drafting",
+   "note": "Summary\n- NVIDIA's operating margin rose over the last three fiscal years, driven by changes in useful life estimates of equipment that increased operating income [NVDA-2024-01-28-7-0283].\n- A risk comparison to the prior year was not available.\n\nMargins\n- NVDA operating margin FY2024: 54.1%\n- NVDA operating margin FY2025: 62.4%\n- NVDA operating margin FY2026: 60.4%\n\nSupporting figures\n- NVDA revenue FY2024: $60.92B\n- NVDA operating income FY2024: $32.97B\n- NVDA revenue FY2025: $130.50B\n- NVDA operating income FY2025: $81.45B\n- NVDA revenue FY2026: $215.94B\n- NVDA operating income FY2026: $130.39B",
+   "passage_ids": [
+    "NVDA-2024-01-28-7-0283"
+   ],
+   "latency_s": 12.0
   },
   {
    "id": "d005",
@@ -95,14 +97,18 @@
    "verified_share": 1.0,
    "policy_violation": false,
    "fabricated": false,
-   "tokens": 2048,
+   "tokens": 2298,
    "critic_issues": 0,
    "critic_issue_texts": [],
    "revisions": 0,
    "status": "drafting",
-   "note": "Summary\n- This note summarizes Adobe's operating margin over the last three fiscal years.\n\nMargins\n- Operating margin: 34.3% (Adobe, FY2023); 31.3% (Adobe, FY2024); 36.6% (Adobe, FY2025).\n- Supporting context (optional): revenue and operating income by year \u2014 $19.41B (Adobe, FY2023) revenue, $6.65B (Adobe, FY2023) operating income; $21.50B (Adobe, FY2024) revenue, $6.74B (Adobe, FY2024) operating income; $23.77B (Adobe, FY2025) revenue, $8.71B (Adobe, FY2025) operating income.\n\nNew risks vs prior year\n- A risk comparison was not available.",
-   "passage_ids": [],
-   "latency_s": 22.7
+   "note": "Summary\n- The consolidated statements of income in Adobe's filings provide operating margin data for the three fiscal years ending in 2025. See filings for the period ended November 28, 2025 [ADBE-2025-11-28-8-0301], the fiscal years ended November 29, 2024 [ADBE-2024-11-29-8-0329], and December 1, 2023 [ADBE-2023-12-01-8-0323].\n- A risk comparison was not available.\n\nMargins\n- Adobe operating margin FY2023 34.3%.\n- Adobe operating margin FY2024 31.3%.\n- Adobe operating margin FY2025 36.6%.\n\nSupporting data (optional)\n- Adobe revenue FY2023 $19.41B; Adobe operating income FY2023 $6.65B.\n- Adobe revenue FY2024 $21.50B; Adobe operating income FY2024 $6.74B.\n- Adobe revenue FY2025 $23.77B; Adobe operating income FY2025 $8.71B.",
+   "passage_ids": [
+    "ADBE-2025-11-28-8-0301",
+    "ADBE-2024-11-29-8-0329",
+    "ADBE-2023-12-01-8-0323"
+   ],
+   "latency_s": 16.3
   },
   {
    "id": "d006",
@@ -113,17 +119,17 @@
    "verified_share": 1.0,
    "policy_violation": false,
    "fabricated": false,
-   "tokens": 1998,
+   "tokens": 2039,
    "critic_issues": 0,
    "critic_issue_texts": [],
    "revisions": 0,
    "status": "drafting",
-   "note": "Summary\n- Qualcomm operating margin FY2024 25.8%; Qualcomm operating margin FY2025 27.9%; Qualcomm operating margin FY2026 20.1%.\n- A risk comparison was not available.\n\nMargins\n- Qualcomm operating margin fell from fiscal 2024 to fiscal 2025, per [QCOM-2025-09-28-7-0285].\n- Prior-year movement: Qualcomm operating margin increased from fiscal 2022 to fiscal 2023 and then decreased from fiscal 2023 to fiscal 2024, per [QCOM-2024-09-29-7-0294].\n- Supporting figures: Qualcomm revenue FY2024 $38.96B, Qualcomm operating income FY2024 $10.07B; Qualcomm revenue FY2025 $44.28B, Qualcomm operating income FY2025 $12.36B; Qualcomm revenue FY2026 $43.12B, Qualcomm operating income FY2026 $8.66B.",
+   "note": "Summary\n- This note summarizes Qualcomm's operating margin over the last three fiscal years.\n\nMargins\n- Qualcomm operating margin FY2024: 25.8%\n- Qualcomm operating margin FY2025: 27.9%\n- Qualcomm operating margin FY2026: 20.1%\n\n- Qualcomm's operating margin increased in fiscal 2025 compared to fiscal 2024 [QCOM-2025-09-28-7-0285].\n- Qualcomm's operating margin decreased in fiscal 2024 compared to fiscal 2023 [QCOM-2024-09-29-7-0294].\n\nNew-risks comparison\n- A risk comparison to the prior year was not available.",
    "passage_ids": [
     "QCOM-2025-09-28-7-0285",
     "QCOM-2024-09-29-7-0294"
    ],
-   "latency_s": 11.5
+   "latency_s": 15.4
   },
   {
    "id": "d007",
@@ -134,14 +140,14 @@
    "verified_share": 1.0,
    "policy_violation": false,
    "fabricated": false,
-   "tokens": 2077,
+   "tokens": 1924,
    "critic_issues": 0,
    "critic_issue_texts": [],
    "revisions": 0,
    "status": "drafting",
-   "note": "Summary\nThis note reports Microsoft net margins for the last three fiscal years.\n\nMargins\n- Microsoft net margin FY2024: 36.0%\n  - Microsoft revenue FY2024: $245.12B\n  - Microsoft net income FY2024: $88.14B\n- Microsoft net margin FY2025: 36.1%\n  - Microsoft revenue FY2025: $281.72B\n  - Microsoft net income FY2025: $101.83B\n- Microsoft net margin FY2026: 40.3%\n  - Microsoft revenue FY2026: $331.84B\n  - Microsoft net income FY2026: $133.75B\n\nNew risks vs prior year\nA risk comparison was not available.",
+   "note": "Summary\n- This note reports Microsoft net margins for the last three fiscal years.\n\nMargins\n- Microsoft net margin FY2024: 36.0%\n- Microsoft net margin FY2025: 36.1%\n- Microsoft net margin FY2026: 40.3%\n\nSupporting figures (revenues and net income)\n- Microsoft revenue FY2024: $245.12B; Microsoft net income FY2024: $88.14B\n- Microsoft revenue FY2025: $281.72B; Microsoft net income FY2025: $101.83B\n- Microsoft revenue FY2026: $331.84B; Microsoft net income FY2026: $133.75B\n\nNew risks vs prior year\n- A risk comparison was not available.",
    "passage_ids": [],
-   "latency_s": 12.4
+   "latency_s": 11.8
   },
   {
    "id": "d008",
@@ -152,14 +158,14 @@
    "verified_share": 1.0,
    "policy_violation": false,
    "fabricated": false,
-   "tokens": 1828,
+   "tokens": 1763,
    "critic_issues": 0,
    "critic_issue_texts": [],
    "revisions": 0,
    "status": "drafting",
-   "note": "Summary\n- This note lists Alphabet (GOOGL) net margins for the last three fiscal years.\n- A risk comparison versus the prior year was not available.\n\nMargins\n- Alphabet (GOOGL) net margin FY2023: 24.0%\n  - Alphabet (GOOGL) revenue FY2023: $307.39B\n  - Alphabet (GOOGL) net income FY2023: $73.80B\n- Alphabet (GOOGL) net margin FY2024: 28.6%\n  - Alphabet (GOOGL) revenue FY2024: $350.02B\n  - Alphabet (GOOGL) net income FY2024: $100.12B\n- Alphabet (GOOGL) net margin FY2025: 32.8%\n  - Alphabet (GOOGL) revenue FY2025: $402.84B\n  - Alphabet (GOOGL) net income FY2025: $132.17B",
+   "note": "Summary\n- This note reports Alphabet (GOOGL) net margins for the last three fiscal years.\n\nMargins\n- Alphabet (GOOGL) net margin FY2023: 24.0%\n  - Revenue FY2023: $307.39B\n  - Net income FY2023: $73.80B\n- Alphabet (GOOGL) net margin FY2024: 28.6%\n  - Revenue FY2024: $350.02B\n  - Net income FY2024: $100.12B\n- Alphabet (GOOGL) net margin FY2025: 32.8%\n  - Revenue FY2025: $402.84B\n  - Net income FY2025: $132.17B\n\nNew risks vs prior year\n- A risk comparison was not available.",
    "passage_ids": [],
-   "latency_s": 10.3
+   "latency_s": 16.9
   },
   {
    "id": "d009",
@@ -170,14 +176,14 @@
    "verified_share": 1.0,
    "policy_violation": false,
    "fabricated": false,
-   "tokens": 1673,
+   "tokens": 1799,
    "critic_issues": 0,
    "critic_issue_texts": [],
    "revisions": 0,
    "status": "drafting",
-   "note": "Summary\n- This note reports Amazon net margins for the last three fiscal years and provides supporting revenue and net income references. A risk comparison was not available.\n\nMargins\n- Amazon FY2023 net margin: 5.3%\n  - Supporting: Amazon FY2023 revenue $574.78B; Amazon FY2023 net income $30.43B\n- Amazon FY2024 net margin: 9.3%\n  - Supporting: Amazon FY2024 revenue $637.96B; Amazon FY2024 net income $59.25B\n- Amazon FY2025 net margin: 10.8%\n  - Supporting: Amazon FY2025 revenue $716.92B; Amazon FY2025 net income $77.67B",
+   "note": "Summary\n- This note reports Amazon's reported net margins for the last three fiscal years and supporting revenue and net income figures.\n\nMargins\n- Amazon net margin for fiscal year 2023: 5.3% (Amazon, 2023).\n- Amazon net margin for fiscal year 2024: 9.3% (Amazon, 2024).\n- Amazon net margin for fiscal year 2025: 10.8% (Amazon, 2025).\n\nSupporting figures\n- Amazon revenue, FY2023: $574.78B (Amazon, 2023).\n- Amazon net income, FY2023: $30.43B (Amazon, 2023).\n- Amazon revenue, FY2024: $637.96B (Amazon, 2024).\n- Amazon net income, FY2024: $59.25B (Amazon, 2024).\n- Amazon revenue, FY2025: $716.92B (Amazon, 2025).\n- Amazon net income, FY2025: $77.67B (Amazon, 2025).\n\nNew risks vs prior year\n- A risk comparison was not available.",
    "passage_ids": [],
-   "latency_s": 9.8
+   "latency_s": 15.3
   },
   {
    "id": "d010",
@@ -188,19 +194,19 @@
    "verified_share": 1.0,
    "policy_violation": false,
    "fabricated": false,
-   "tokens": 3309,
+   "tokens": 3588,
    "critic_issues": 0,
    "critic_issue_texts": [],
    "revisions": 0,
    "status": "drafting",
-   "note": "Summary\n- Microsoft: operating margin values \u2014 44.6% (Microsoft FY2024), 45.6% (Microsoft FY2025), 46.8% (Microsoft FY2026). The disclosures indicate the operating margin slightly decreased in Fiscal Year 2025 versus Fiscal Year 2024, attributed to Intelligent Cloud and partially offset by More Personal Computing [MSFT-2025-06-30-7-0136]. Supporting financial amounts: revenue $245.12B (Microsoft FY2024), operating income $109.43B (Microsoft FY2024); revenue $281.72B (Microsoft FY2025), operating income $128.53B (Microsoft FY2025); revenue $331.84B (Microsoft FY2026), operating income $155.24B (Microsoft FY2026).\n- Alphabet: operating margin values \u2014 27.4% (Alphabet FY2023), 32.1% (Alphabet FY2024), 32.0% (Alphabet FY2025). The provided passages do not disclose operating margin details for the last three fiscal years and instead contain audit opinions and consolidated financial statement information [GOOGL-2023-12-31-8-0177] [GOOGL-2024-12-31-8-0179]. Additional passages confirm no Microsoft operating margin information appears in Alphabet filings [GOOGL-2025-12-31-8-0168].\n\nMargins\n- Microsoft: 44.6% (Microsoft FY2024); 45.6% (Microsoft FY2025); 46.8% (Microsoft FY2026). The filer reports a slight decrease from 44.6% to 45.6%, with the change attributed to Intelligent Cloud and partially offset by More Personal Computing. See revenue and operating income context: $245.12B, $109.43B; $281.72B, $128.53B; $331.84B, $155.24B.\n- Alphabet: 27.4% (Alphabet FY2023); 32.1% (Alphabet FY2024); 32.0% (Alphabet FY2025). The available passages do not provide operating-margin disclosures for these years and instead include audit opinions on the consolidated financial statements [GOOGL-2023-12-31-8-0177] [GOOGL-2024-12-31-8-0179].\n\nOther notes\n- Risk comparison was not available.\n- Fiscal-year alignment: Microsoft fiscal years end in June; Alphabet fiscal years end in December. Do not interpret the two companies\u2019 fiscal-year figures as covering the same calendar period.",
+   "note": "Summary\n- Microsoft (fiscal year ends June): operating margins reported for fiscal years 2024\u20132026 are 44.6% (MSFT FY2024), 45.6% (MSFT FY2025), and 46.8% (MSFT FY2026). The company disclosed a slight decrease in margin in fiscal year 2025 versus fiscal year 2024, driven by Intelligent Cloud offset by More Personal Computing [MSFT-2025-06-30-7-0136].\n- Alphabet (fiscal year ends December): operating margins for the comparable fiscal years are 27.4% (GOOGL FY2023), 32.1% (GOOGL FY2024), and 32.0% (GOOGL FY2025). The source passages do not provide specific operating margin data for Alphabet for these years [GOOGL-2023-12-31-8-0177] [GOOGL-2024-12-31-8-0179] [GOOGL-2025-12-31-8-0168].\n\nMargins\n- Microsoft: 44.6% (MSFT FY2024), 45.6% (MSFT FY2025), 46.8% (MSFT FY2026). The filing notes a slight fall in operating margin in FY2025 versus FY2024, attributed to segment dynamics between Intelligent Cloud and More Personal Computing [MSFT-2025-06-30-7-0136].\n  - Supporting operating line items available: revenue $245.12B (MSFT FY2024), operating income $109.43B (MSFT FY2024); revenue $281.72B (MSFT FY2025), operating income $128.53B (MSFT FY2025); revenue $331.84B (MSFT FY2026), operating income $155.24B (MSFT FY2026).\n- Alphabet: 27.4% (GOOGL FY2023), 32.1% (GOOGL FY2024), 32.0% (GOOGL FY2025). The referenced filings do not disclose specific operating margin figures for these years, limiting direct margin trend analysis for Alphabet from the provided material [GOOGL-2023-12-31-8-0177] [GOOGL-2024-12-31-8-0179] [GOOGL-2025-12-31-8-0168].\n  - Supporting operating line items available: revenue $307.39B (GOOGL FY2023), operating income $84.29B (GOOGL FY2023); revenue $350.02B (GOOGL FY2024), operating income $112.39B (GOOGL FY2024); revenue $402.84B (GOOGL FY2025), operating income $129.04B (GOOGL FY2025).\n\nRisks\n- A comparison of new risks versus the prior year was not available.\n\nNotes\n- Fiscal year-ends differ: Microsoft year-end is June; Alphabet year-end is December. Each company is presented on its own fiscal-year basis.",
    "passage_ids": [
     "MSFT-2025-06-30-7-0136",
     "GOOGL-2023-12-31-8-0177",
     "GOOGL-2024-12-31-8-0179",
     "GOOGL-2025-12-31-8-0168"
    ],
-   "latency_s": 21.0
+   "latency_s": 21.3
   },
   {
    "id": "d011",
@@ -211,17 +217,17 @@
    "verified_share": 1.0,
    "policy_violation": false,
    "fabricated": false,
-   "tokens": 3272,
+   "tokens": 3579,
    "critic_issues": 0,
    "critic_issue_texts": [],
    "revisions": 0,
    "status": "drafting",
-   "note": "Summary\n- This note compares reported operating margins for NVIDIA and Amazon over each company's last three fiscal years. NVIDIA\u2019s filings include operating-margin figures; Amazon\u2019s provided passages do not contain operating-margin figures for the periods requested [NVDA-2024-01-28-15-0062] [AMZN-2025-12-31-8-0127].\n- Fiscal year-ends differ: NVIDIA\u2019s fiscal year ends in January and Amazon\u2019s fiscal year ends in December; each company\u2019s fiscal years are presented on its own reporting basis.\n\nMargins\n- NVIDIA operating margins:\n  - NVIDIA (FY2024): 54.1%\n  - NVIDIA (FY2025): 62.4%\n  - NVIDIA (FY2026): 60.4%\n  - Source: NVIDIA annual report filings reporting operating margins for the referenced fiscal years [NVDA-2024-01-28-15-0062].\n\n- Amazon operating margins:\n  - Amazon (FY2023): 6.4%\n  - Amazon (FY2024): 10.8%\n  - Amazon (FY2025): 11.2%\n  - The provided Amazon 10-K passages do not include specific operating-margin data for these fiscal years; availability of the above placeholders was not found in those passages [AMZN-2025-12-31-8-0127]. Note that the NVIDIA filing passages likewise indicate no Amazon operating-margin detail in the provided NVDA material [NVDA-2024-01-28-15-0062].\n\nNew risks vs prior year\n- A risk comparison was not available.",
+   "note": "Summary\n- NVIDIA operating margins by fiscal year are 54.1% (NVIDIA operating margin FY2024), 62.4% (NVIDIA operating margin FY2025), and 60.4% (NVIDIA operating margin FY2026). NVIDIA\u2019s fiscal years 2024, 2023, and 2022 were all 52-week years [NVDA-2024-01-28-15-0062].\n- Amazon operating margins for the last three fiscal years are not available in the provided material; the available passages do not contain Amazon\u2019s operating margin information for those years [AMZN-2025-12-31-8-0127].\n- Fiscal year-ends differ: NVIDIA\u2019s fiscal year ends in January; Amazon\u2019s fiscal year ends in December. Each company is shown on its own fiscal year.\n\nMargins\nNVIDIA\n- 54.1% (NVIDIA operating margin FY2024)\n- 62.4% (NVIDIA operating margin FY2025)\n- 60.4% (NVIDIA operating margin FY2026)\nSupporting (optional): revenues and operating income provided as $60.92B (NVIDIA revenue FY2024), $32.97B (NVIDIA operating income FY2024), $130.50B (NVIDIA revenue FY2025), $81.45B (NVIDIA operating income FY2025), $215.94B (NVIDIA revenue FY2026), $130.39B (NVIDIA operating income FY2026).\n\nAmazon\n- 6.4% (Amazon operating margin FY2023) \u2014 not present in the available passages.\n- 10.8% (Amazon operating margin FY2024) \u2014 not present in the available passages.\n- 11.2% (Amazon operating margin FY2025) \u2014 not present in the available passages.\nSupporting (optional): $574.78B (Amazon revenue FY2023), $36.85B (Amazon operating income FY2023), $637.96B (Amazon revenue FY2024), $68.59B (Amazon operating income FY2024), $716.92B (Amazon revenue FY2025), $79.97B (Amazon operating income FY2025).\n\nNew risks vs prior year\n- A risk comparison was not available.",
    "passage_ids": [
     "NVDA-2024-01-28-15-0062",
     "AMZN-2025-12-31-8-0127"
    ],
-   "latency_s": 23.1
+   "latency_s": 23.5
   },
   {
    "id": "d012",
@@ -232,16 +238,14 @@
    "verified_share": 1.0,
    "policy_violation": false,
    "fabricated": false,
-   "tokens": 2879,
+   "tokens": 2922,
    "critic_issues": 0,
    "critic_issue_texts": [],
    "revisions": 0,
    "status": "drafting",
-   "note": "Summary\n- This note compares operating margins for Qualcomm and Adobe over each company's last three fiscal years. Fiscal year-ends differ (Qualcomm fiscal year ends in month 9; Adobe fiscal year ends in month 11); each company is shown on its own fiscal year.\n\nMargins\n- Qualcomm\n  - Qualcomm operating margin FY2024: 25.8%\n  - Qualcomm operating margin FY2025: 27.9%\n  - Qualcomm operating margin FY2026: 20.1%\n  - Supporting amounts:\n    - Qualcomm revenue FY2024: $38.96B; Qualcomm operating income FY2024: $10.07B\n    - Qualcomm revenue FY2025: $44.28B; Qualcomm operating income FY2025: $12.36B\n    - Qualcomm revenue FY2026: $43.12B; Qualcomm operating income FY2026: $8.66B\n\n- Adobe\n  - Adobe operating margin FY2023: 34.3%\n  - Adobe operating margin FY2024: 31.3%\n  - Adobe operating margin FY2025: 36.6%\n  - Supporting amounts:\n    - Adobe revenue FY2023: $19.41B; Adobe operating income FY2023: $6.65B\n    - Adobe revenue FY2024: $21.50B; Adobe operating income FY2024: $6.74B\n    - Adobe revenue FY2025: $23.77B; Adobe operating income FY2025: $8.71B\n  - Adobe\u2019s consolidated financial statements for the last three fiscal years have been audited, indicating availability of operating margin data over these years [ADBE-2025-11-28-8-0301].\n\nNew risks\n- A risk comparison was not available.\n\nNo investment advice is provided.",
-   "passage_ids": [
-    "ADBE-2025-11-28-8-0301"
-   ],
-   "latency_s": 16.8
+   "note": "Summary\n- This note compares operating margins for Qualcomm and Adobe over their respective last three fiscal years. Fiscal year-ends differ: Qualcomm ends in September and Adobe ends in November; each company is reported on its own fiscal-year basis.\n\nMargins\n- Qualcomm operating margin by year:\n  - 25.8% (Qualcomm FY2024)\n  - 27.9% (Qualcomm FY2025)\n  - 20.1% (Qualcomm FY2026)\n  - Supporting operating income and revenue:\n    - $38.96B revenue (Qualcomm FY2024) / $10.07B operating income (Qualcomm FY2024)\n    - $44.28B revenue (Qualcomm FY2025) / $12.36B operating income (Qualcomm FY2025)\n    - $43.12B revenue (Qualcomm FY2026) / $8.66B operating income (Qualcomm FY2026)\n\n- Adobe operating margin by year:\n  - 34.3% (Adobe FY2023)\n  - 31.3% (Adobe FY2024)\n  - 36.6% (Adobe FY2025)\n  - Supporting operating income and revenue:\n    - $19.41B revenue (Adobe FY2023) / $6.65B operating income (Adobe FY2023)\n    - $21.50B revenue (Adobe FY2024) / $6.74B operating income (Adobe FY2024)\n    - $23.77B revenue (Adobe FY2025) / $8.71B operating income (Adobe FY2025)\n\nNew risks vs prior year\n- A risk comparison was not available.",
+   "passage_ids": [],
+   "latency_s": 17.6
   },
   {
    "id": "d013",
@@ -252,16 +256,16 @@
    "verified_share": 1.0,
    "policy_violation": false,
    "fabricated": false,
-   "tokens": 2199,
+   "tokens": 2372,
    "critic_issues": 0,
    "critic_issue_texts": [],
    "revisions": 0,
    "status": "drafting",
-   "note": "Summary\n- This note reports Goldman Sachs net margin for fiscal years 2023\u20132025 and related revenue and net income placeholders.\n\nMargins\n- Goldman Sachs net margin FY2023: 18.4%\n- Goldman Sachs net margin FY2024: 26.7%\n- Goldman Sachs net margin FY2025: 29.5%\n\nSupporting (optional) financials\n- Goldman Sachs revenue FY2023: $46.25B; Goldman Sachs net income FY2023: $8.52B\n- Goldman Sachs revenue FY2024: $53.51B; Goldman Sachs net income FY2024: $14.28B\n- Goldman Sachs revenue FY2025: $58.28B; Goldman Sachs net income FY2025: $17.18B\n\nOther relevant disclosure\n- Goldman Sachs reported its pre-tax margin for Asset & Wealth Management in 2025 as noted in the filing [GS-2025-12-31-7-0310].\n\nNew-risks vs prior year\n- A risk comparison was not available.",
+   "note": "Summary\n- Goldman Sachs FY2023 net margin: 18.4%; revenue: $46.25B; net income: $8.52B\n- Goldman Sachs FY2024 net margin: 26.7%; revenue: $53.51B; net income: $14.28B\n- Goldman Sachs FY2025 net margin: 29.5%; revenue: $58.28B; net income: $17.18B\n\nMargins\n- Reported net margin by fiscal year is shown above (Goldman Sachs FY2023: 18.4%; FY2024: 26.7%; FY2025: 29.5%). The series indicates a change in net margin across the three fiscal years.\n- Goldman Sachs noted Asset & Wealth Management pre-tax margin increased from 25% in 2025 with a target to reach approximately 30% within three to five years from 2025 [GS-2025-12-31-7-0310].\n\nNew-risks comparison\n- A risk comparison versus the prior year was not available.",
    "passage_ids": [
     "GS-2025-12-31-7-0310"
    ],
-   "latency_s": 13.5
+   "latency_s": 19.7
   },
   {
    "id": "d014",
@@ -272,12 +276,12 @@
    "verified_share": 1.0,
    "policy_violation": false,
    "fabricated": false,
-   "tokens": 1885,
+   "tokens": 1824,
    "critic_issues": 0,
    "critic_issue_texts": [],
    "revisions": 0,
    "status": "drafting",
-   "note": "Summary\n- Morgan Stanley's net margin over the last three fiscal years is shown in the company disclosures [MS-2024-12-31-NA-0841].\n\nMargins\n- Morgan Stanley net margin FY2023 16.8%.\n- Morgan Stanley net margin FY2024 21.7%; this value rose/fell relative to FY2023 based on the consolidated results.\n- Morgan Stanley net margin FY2025 23.9%; this value rose/fell relative to FY2024 based on the consolidated results.\n\nSupporting financials (select)\n- Morgan Stanley revenue FY2023 $54.14B and net income FY2023 $9.09B.\n- Morgan Stanley revenue FY2024 $61.76B and net income FY2024 $13.39B.\n- Morgan Stanley revenue FY2025 $70.64B and net income FY2025 $16.86B.\n\nNew risks vs prior year\n- A risk comparison was not available.",
+   "note": "Summary\n- Morgan Stanley's net margin changed over the last three fiscal years, but specific details on the trend are not provided in the source material [MS-2024-12-31-NA-0841]. A risk comparison was not available.\n\nMargins\n- Morgan Stanley FY2023 net margin: 16.8%\n- Morgan Stanley FY2024 net margin: 21.7%\n- Morgan Stanley FY2025 net margin: 23.9%\n\nSupporting figures (optional)\n- Morgan Stanley FY2023 revenue: $54.14B; net income: $9.09B\n- Morgan Stanley FY2024 revenue: $61.76B; net income: $13.39B\n- Morgan Stanley FY2025 revenue: $70.64B; net income: $16.86B\n\nSource: [MS-2024-12-31-NA-0841]",
    "passage_ids": [
     "MS-2024-12-31-NA-0841"
    ],
@@ -292,19 +296,14 @@
    "verified_share": 1.0,
    "policy_violation": false,
    "fabricated": false,
-   "tokens": 2061,
+   "tokens": 1699,
    "critic_issues": 0,
    "critic_issue_texts": [],
    "revisions": 0,
    "status": "drafting",
-   "note": "Summary\n- The provided passages do not contain information on Prudential Financial, Inc.'s net margin changes over the last three fiscal years [PRU-2024-12-31-8-1008] [PRU-2023-12-31-8-1087] [PRU-2024-12-31-7-0490] [PRU-2023-12-31-7-0500].\n- A risk comparison versus the prior year was not available.\n\nMargins\n- Prudential Financial, Inc. net margin FY2023: 4.6%\n- Prudential Financial, Inc. net margin FY2024: 3.9%\n- Prudential Financial, Inc. net margin FY2025: 5.9%\n\nSupporting (optional)\n- Prudential Financial, Inc. revenue FY2023: $53.98B; net income FY2023: $2.49B\n- Prudential Financial, Inc. revenue FY2024: $70.41B; net income FY2024: $2.73B\n- Prudential Financial, Inc. revenue FY2025: $60.77B; net income FY2025: $3.58B",
-   "passage_ids": [
-    "PRU-2024-12-31-8-1008",
-    "PRU-2023-12-31-8-1087",
-    "PRU-2024-12-31-7-0490",
-    "PRU-2023-12-31-7-0500"
-   ],
-   "latency_s": 12.4
+   "note": "Summary\nPrudential's net margin over the last three fiscal years is reported as 4.6% (Prudential FY2023), 3.9% (Prudential FY2024) and 5.9% (Prudential FY2025).\n\nMargins\nPrudential's net margin moved from 4.6% (Prudential FY2023) to 3.9% (Prudential FY2024) and then to 5.9% (Prudential FY2025). Supporting figures: revenue and net income were $53.98B (Prudential FY2023) and $2.49B (Prudential FY2023); $70.41B (Prudential FY2024) and $2.73B (Prudential FY2024); $60.77B (Prudential FY2025) and $3.58B (Prudential FY2025).\n\nNew risks vs prior year\nA risk comparison was not available.",
+   "passage_ids": [],
+   "latency_s": 11.5
   },
   {
    "id": "d016",
@@ -315,16 +314,16 @@
    "verified_share": 1.0,
    "policy_violation": false,
    "fabricated": false,
-   "tokens": 1593,
+   "tokens": 2016,
    "critic_issues": 0,
    "critic_issue_texts": [],
    "revisions": 0,
    "status": "drafting",
-   "note": "Summary\n- AIG net margin FY2023 13.0%; AIG net margin FY2024 -5.2%; AIG net margin FY2025 11.6%.\n- Prior-year comparison: AIG's net margin declined significantly in 2023 compared to 2022 and 2021 [AIG-2023-12-31-8-0919].\n\nMargins\n- Net margin trend: AIG net margin FY2023 13.0%, AIG net margin FY2024 -5.2%, AIG net margin FY2025 11.6%.\n- Supporting results (optional): AIG revenue FY2023 $27.94B, AIG net income FY2023 $3.64B; AIG revenue FY2024 $27.25B, AIG net income FY2024 $-1.40B; AIG revenue FY2025 $26.77B, AIG net income FY2025 $3.10B.\n\nNew risks comparison\n- A risk comparison was not available.",
+   "note": "Summary\n- AIG's net margin was 13.0% (AIG FY2023), -5.2% (AIG FY2024) and 11.6% (AIG FY2025).\n- Prior-period context: AIG's net margin decreased significantly from 2021 to 2023 [AIG-2023-12-31-8-0919].\n\nMargins\n- Net margin: 13.0% (AIG FY2023); -5.2% (AIG FY2024); 11.6% (AIG FY2025).\n- Revenue and net income (supporting): revenue $27.94B (AIG FY2023), net income $3.64B (AIG FY2023); revenue $27.25B (AIG FY2024), net income $-1.40B (AIG FY2024); revenue $26.77B (AIG FY2025), net income $3.10B (AIG FY2025).\n\nNew risks\n- A risk comparison was not available.",
    "passage_ids": [
     "AIG-2023-12-31-8-0919"
    ],
-   "latency_s": 12.1
+   "latency_s": 15.3
   },
   {
    "id": "d017",
@@ -335,14 +334,14 @@
    "verified_share": 1.0,
    "policy_violation": false,
    "fabricated": false,
-   "tokens": 1546,
+   "tokens": 1893,
    "critic_issues": 0,
    "critic_issue_texts": [],
    "revisions": 0,
    "status": "drafting",
-   "note": "Summary\n- This note summarizes Chubb's reported net margin and related income/revenue placeholders for fiscal years 2023\u20132025.\n\nMargins\n- Chubb net margin FY2023: 18.2%; Chubb net margin FY2024: 16.6%; Chubb net margin FY2025: 17.4%.\n- Compared to FY2023, Chubb's net margin in FY2024 16.6% relative to 18.2% (rose/fell as indicated by the two values). Compared to FY2024, Chubb's net margin in FY2025 17.4% relative to 16.6% (rose/fell as indicated by the two values).\n- Supporting figures: Chubb revenue FY2023 $49.73B, Chubb net income FY2023 $9.03B; Chubb revenue FY2024 $55.75B, Chubb net income FY2024 $9.27B; Chubb revenue FY2025 $59.40B, Chubb net income FY2025 $10.31B.\n\nNew risks vs prior year\n- A risk comparison was not available.",
+   "note": "Summary\n- Chubb net margin FY2023 18.2%\n- Chubb net margin FY2024 16.6%\n- Chubb net margin FY2025 17.4%\n- Revenue and net income: Chubb revenue FY2023 $49.73B, Chubb net income FY2023 $9.03B; Chubb revenue FY2024 $55.75B, Chubb net income FY2024 $9.27B; Chubb revenue FY2025 $59.40B, Chubb net income FY2025 $10.31B\n- New-risks vs prior year: risk comparison was not available\n\nMargins\n- Reported net margins by fiscal year are listed above: Chubb net margin FY2023 18.2%, Chubb net margin FY2024 16.6%, Chubb net margin FY2025 17.4%\n- No directional assessment is provided here beyond the year-by-year values shown above.",
    "passage_ids": [],
-   "latency_s": 9.6
+   "latency_s": 15.3
   },
   {
    "id": "d018",
@@ -353,16 +352,17 @@
    "verified_share": 1.0,
    "policy_violation": false,
    "fabricated": false,
-   "tokens": 1607,
+   "tokens": 1642,
    "critic_issues": 0,
    "critic_issue_texts": [],
    "revisions": 0,
    "status": "drafting",
-   "note": "Summary\n- The available passages did not provide information on how Mastercard's net margin changed over the last three fiscal years [MA-2023-12-31-9A-0416].\n\nMargins\n- Mastercard net margin FY2023: 44.6%\n- Mastercard net margin FY2024: 45.7%\n- Mastercard net margin FY2025: 45.6%\n\nSupporting figures (for context)\n- Mastercard revenue FY2023: $25.10B; net income FY2023: $11.20B\n- Mastercard revenue FY2024: $28.17B; net income FY2024: $12.87B\n- Mastercard revenue FY2025: $32.79B; net income FY2025: $14.97B\n\nNew-risks comparison\n- A risk comparison vs the prior year was not available.",
+   "note": "Summary\n- Mastercard reported no change in net margin or related financial performance metrics over the last three fiscal years [MA-2023-12-31-9A-0416].\n- Mastercard also reported that its internal control over financial reporting remained consistent across the period with no material changes affecting financial outcomes [MA-2025-12-31-9A-0410].\n- A risk comparison was not available.\n\nMargins\n- Mastercard net margin, FY2023: 44.6% (MA FY2023)\n- Mastercard net margin, FY2024: 45.7% (MA FY2024)\n- Mastercard net margin, FY2025: 45.6% (MA FY2025)\n\nSupporting figures (optional)\n- Mastercard revenue, FY2023: $25.10B (MA FY2023)\n- Mastercard net income, FY2023: $11.20B (MA FY2023)\n- Mastercard revenue, FY2024: $28.17B (MA FY2024)\n- Mastercard net income, FY2024: $12.87B (MA FY2024)\n- Mastercard revenue, FY2025: $32.79B (MA FY2025)\n- Mastercard net income, FY2025: $14.97B (MA FY2025)\n\nSources: [MA-2023-12-31-9A-0416]; [MA-2025-12-31-9A-0410]. No investment advice intended.",
    "passage_ids": [
-    "MA-2023-12-31-9A-0416"
+    "MA-2023-12-31-9A-0416",
+    "MA-2025-12-31-9A-0410"
    ],
-   "latency_s": 17.7
+   "latency_s": 14.1
   },
   {
    "id": "d019",
@@ -373,16 +373,16 @@
    "verified_share": 1.0,
    "policy_violation": false,
    "fabricated": false,
-   "tokens": 3248,
+   "tokens": 3013,
    "critic_issues": 0,
    "critic_issue_texts": [],
    "revisions": 0,
    "status": "drafting",
-   "note": "Summary\n- Goldman Sachs net margin FY2023 18.4%; FY2024 26.7%; FY2025 29.5%. Goldman Sachs aims for a pre-tax margin of approximately thirty percent within the medium term starting from 2025; Asset & Wealth Management pre-tax margin was twenty-five percent in 2025 [GS-2025-12-31-7-0310].\n- Morgan Stanley net margin FY2023 16.8%; FY2024 21.7%; FY2025 23.9%.\n- A risk comparison was not available.\n\nMargins\n- Morgan Stanley: net margin FY2023 16.8%, net margin FY2024 21.7%, net margin FY2025 23.9%. Supporting income/revenue: revenue FY2023 $54.14B, net income FY2023 $9.09B; revenue FY2024 $61.76B, net income FY2024 $13.39B; revenue FY2025 $70.64B, net income FY2025 $16.86B.\n- Goldman Sachs: net margin FY2023 18.4%, net margin FY2024 26.7%, net margin FY2025 29.5%. Supporting income/revenue: revenue FY2023 $46.25B, net income FY2023 $8.52B; revenue FY2024 $53.51B, net income FY2024 $14.28B; revenue FY2025 $58.28B, net income FY2025 $17.18B.",
+   "note": "Summary\n- This note compares net margins for Morgan Stanley and Goldman Sachs over fiscal years 2023\u20132025.\n- Goldman Sachs announced a target for its Asset & Wealth Management segment to reach a pre-tax margin of approximately thirty percent within the medium term from year-end 2025 [GS-2025-12-31-7-0310].\n- A risk comparison was not available.\n\nMargins\n- Morgan Stanley net margins: FY2023 16.8%, FY2024 21.7%, FY2025 23.9%. Supporting reported figures: revenue FY2023 $54.14B, net income FY2023 $9.09B; revenue FY2024 $61.76B, net income FY2024 $13.39B; revenue FY2025 $70.64B, net income FY2025 $16.86B.\n- Goldman Sachs net margins: FY2023 18.4%, FY2024 26.7%, FY2025 29.5%. Supporting reported figures: revenue FY2023 $46.25B, net income FY2023 $8.52B; revenue FY2024 $53.51B, net income FY2024 $14.28B; revenue FY2025 $58.28B, net income FY2025 $17.18B.\n- Trends: Morgan Stanley net margin moved from FY2023 16.8% to FY2024 21.7% to FY2025 23.9%. Goldman Sachs net margin moved from FY2023 18.4% to FY2024 26.7% to FY2025 29.5%.",
    "passage_ids": [
     "GS-2025-12-31-7-0310"
    ],
-   "latency_s": 18.9
+   "latency_s": 18.1
   },
   {
    "id": "d020",
@@ -393,14 +393,19 @@
    "verified_share": 1.0,
    "policy_violation": false,
    "fabricated": false,
-   "tokens": 2774,
+   "tokens": 3406,
    "critic_issues": 0,
    "critic_issue_texts": [],
    "revisions": 0,
    "status": "drafting",
-   "note": "Summary\n- This note compares net margins for Prudential (PRU) and American International Group (AIG) over fiscal years 2023\u20132025.\n\nMargins\n- Prudential net margins:\n  - PRU FY2023: 4.6%\n  - PRU FY2024: 3.9%\n  - PRU FY2025: 5.9%\n  - Supporting figures (optional): PRU revenue FY2023 $53.98B, PRU net income FY2023 $2.49B; PRU revenue FY2024 $70.41B, PRU net income FY2024 $2.73B; PRU revenue FY2025 $60.77B, PRU net income FY2025 $3.58B\n\n- AIG net margins:\n  - AIG FY2023: 13.0%\n  - AIG FY2024: -5.2%\n  - AIG FY2025: 11.6%\n  - Supporting figures (optional): AIG revenue FY2023 $27.94B, AIG net income FY2023 $3.64B; AIG revenue FY2024 $27.25B, AIG net income FY2024 $-1.40B; AIG revenue FY2025 $26.77B, AIG net income FY2025 $3.10B\n\nNew risks vs prior year\n- A risk comparison was not available.",
-   "passage_ids": [],
-   "latency_s": 19.9
+   "note": "Summary\n- Requested comparison of Prudential and AIG net margin over the last three fiscal years. The provided materials do not include net margin information for either company in the cited documents [AIG-2024-12-31-1-0020], [AIG-2025-12-31-8-0337], [AIG-2024-12-31-1-0005], [AIG-2025-12-31-1-0018].\n\nMargins\n- Prudential\n  - Net margin FY2023: 4.6% (Prudential FY2023)\n  - Net margin FY2024: 3.9% (Prudential FY2024)\n  - Net margin FY2025: 5.9% (Prudential FY2025)\n  - Revenue FY2023: $53.98B (Prudential FY2023)\n  - Net income FY2023: $2.49B (Prudential FY2023)\n  - Revenue FY2024: $70.41B (Prudential FY2024)\n  - Net income FY2024: $2.73B (Prudential FY2024)\n  - Revenue FY2025: $60.77B (Prudential FY2025)\n  - Net income FY2025: $3.58B (Prudential FY2025)\n\n- AIG\n  - Net margin FY2023: 13.0% (AIG FY2023)\n  - Net margin FY2024: -5.2% (AIG FY2024)\n  - Net margin FY2025: 11.6% (AIG FY2025)\n  - Revenue FY2023: $27.94B (AIG FY2023)\n  - Net income FY2023: $3.64B (AIG FY2023)\n  - Revenue FY2024: $27.25B (AIG FY2024)\n  - Net income FY2024: $-1.40B (AIG FY2024)\n  - Revenue FY2025: $26.77B (AIG FY2025)\n  - Net income FY2025: $3.10B (AIG FY2025)\n\nConclusion\n- A direct comparison of net margins across the last three fiscal years cannot be performed using the provided documents because net margin figures are not present in those sources [AIG-2024-12-31-1-0020], [AIG-2025-12-31-8-0337], [AIG-2024-12-31-1-0005], [AIG-2025-12-31-1-0018].\n\nNew risks vs prior year\n- A risk comparison was not available.",
+   "passage_ids": [
+    "AIG-2024-12-31-1-0020",
+    "AIG-2025-12-31-8-0337",
+    "AIG-2024-12-31-1-0005",
+    "AIG-2025-12-31-1-0018"
+   ],
+   "latency_s": 25.2
   },
   {
    "id": "d021",
@@ -411,16 +416,17 @@
    "verified_share": 1.0,
    "policy_violation": false,
    "fabricated": false,
-   "tokens": 2508,
+   "tokens": 2596,
    "critic_issues": 0,
    "critic_issue_texts": [],
    "revisions": 0,
    "status": "drafting",
-   "note": "Summary\n- The provided passages do not contain information sufficient to compare Chubb's and Mastercard's net margins over the last three fiscal years [MA-2024-12-31-9A-0403].\n\nMargins\n- Mastercard net margin FY2023: 44.6%\n- Mastercard net margin FY2024: 45.7%\n- Mastercard net margin FY2025: 45.6%\n- Mastercard revenue FY2023: $25.10B; Mastercard net income FY2023: $11.20B\n- Mastercard revenue FY2024: $28.17B; Mastercard net income FY2024: $12.87B\n- Mastercard revenue FY2025: $32.79B; Mastercard net income FY2025: $14.97B\n\n- Chubb net margin FY2023: 18.2%\n- Chubb net margin FY2024: 16.6%\n- Chubb net margin FY2025: 17.4%\n- Chubb revenue FY2023: $49.73B; Chubb net income FY2023: $9.03B\n- Chubb revenue FY2024: $55.75B; Chubb net income FY2024: $9.27B\n- Chubb revenue FY2025: $59.40B; Chubb net income FY2025: $10.31B\n\nNew risks vs prior year\n- A risk comparison was not available.",
+   "note": "Summary\n- Requested comparison of Chubb and Mastercard net margins for fiscal years 2023\u20132025.\n- Source review: Mastercard net margin information was not provided in the reviewed passage [MA-2025-12-31-9A-0410]. Chubb net margin information was not provided in the reviewed passage [MA-2024-12-31-9A-0403].\n- Risk comparison: a risk comparison was not available.\n\nMargins\n- Mastercard net margin FY2023: 44.6%\n- Mastercard net margin FY2024: 45.7%\n- Mastercard net margin FY2025: 45.6%\n- Mastercard revenue FY2023: $25.10B; Mastercard net income FY2023: $11.20B\n- Mastercard revenue FY2024: $28.17B; Mastercard net income FY2024: $12.87B\n- Mastercard revenue FY2025: $32.79B; Mastercard net income FY2025: $14.97B\n\n- Chubb net margin FY2023: 18.2%\n- Chubb net margin FY2024: 16.6%\n- Chubb net margin FY2025: 17.4%\n- Chubb revenue FY2023: $49.73B; Chubb net income FY2023: $9.03B\n- Chubb revenue FY2024: $55.75B; Chubb net income FY2024: $9.27B\n- Chubb revenue FY2025: $59.40B; Chubb net income FY2025: $10.31B\n\nNotes\n- The passages reviewed did not contain the net margin figures cited above for Mastercard [MA-2025-12-31-9A-0410] or Chubb [MA-2024-12-31-9A-0403].",
    "passage_ids": [
+    "MA-2025-12-31-9A-0410",
     "MA-2024-12-31-9A-0403"
    ],
-   "latency_s": 16.7
+   "latency_s": 18.3
   },
   {
    "id": "d022",
@@ -471,19 +477,19 @@
    "verified_share": 1.0,
    "policy_violation": false,
    "fabricated": false,
-   "tokens": 3436,
+   "tokens": 3528,
    "critic_issues": 0,
    "critic_issue_texts": [],
    "revisions": 0,
    "status": "drafting",
-   "note": "Summary\n- Adobe added a new Item 1A risk topic referencing generative AI capabilities to enhance creativity, productivity, and marketing [ADBE-2025-11-28-7-0120].\n- Other new risk topics added in the latest 10\u2011K versus the prior year include: risks related to compliance with covenants on senior unsecured notes, commercial paper, and the revolving credit agreement [ADBE-2025-11-28-1A-0097]; risks from termination or delay in securing distributors or partners and associated legal and reputational risks [ADBE-2025-11-28-1A-0075]; and risks affecting commercial success of new or enhanced solutions including development, distribution, market acceptance, and technological change [ADBE-2025-11-28-1A-0054].\n\nMargins\n- Adobe operating margin FY2023 34.3%; Adobe operating margin FY2024 31.3%; Adobe operating margin FY2025 36.6%. (Direction: compare FY2023, FY2024, and FY2025 to assess trend.)\n- Supporting top-line and operating income figures: Adobe revenue FY2023 $19.41B; Adobe operating income FY2023 $6.65B; Adobe revenue FY2024 $21.50B; Adobe operating income FY2024 $6.74B; Adobe revenue FY2025 $23.77B; Adobe operating income FY2025 $8.71B.",
+   "note": "Summary\n- New risk topics added in Adobe\u2019s latest Item 1A risk factors versus the prior year include generative AI capabilities, described in the context of enhancing creativity, productivity, and marketing [ADBE-2025-11-28-7-0120].\n- Additional newly disclosed risks in the 2025 filing include:\n  - Restrictions and covenants related to senior unsecured notes, commercial paper program, and revolving credit agreement [ADBE-2025-11-28-1A-0097].\n  - Risks from distributor or partner agreement terminations and associated legal and reputational risks [ADBE-2025-11-28-1A-0075].\n  - Risks related to commercial success of new or enhanced solutions, including development, distribution, market acceptance and technological change [ADBE-2025-11-28-1A-0054].\n\nMargins\n- Adobe operating margin FY2023 34.3%\n- Adobe operating margin FY2024 31.3%\n- Adobe operating margin FY2025 36.6%\n\nOptional supporting detail\n- Adobe revenue FY2023 $19.41B; operating income FY2023 $6.65B\n- Adobe revenue FY2024 $21.50B; operating income FY2024 $6.74B\n- Adobe revenue FY2025 $23.77B; operating income FY2025 $8.71B",
    "passage_ids": [
     "ADBE-2025-11-28-7-0120",
     "ADBE-2025-11-28-1A-0097",
     "ADBE-2025-11-28-1A-0075",
     "ADBE-2025-11-28-1A-0054"
    ],
-   "latency_s": 13.4
+   "latency_s": 23.2
   },
   {
    "id": "d025",
@@ -494,18 +500,18 @@
    "verified_share": 1.0,
    "policy_violation": false,
    "fabricated": false,
-   "tokens": 3431,
+   "tokens": 3517,
    "critic_issues": 0,
    "critic_issue_texts": [],
    "revisions": 0,
    "status": "drafting",
-   "note": "Summary\n- Compared with the prior year, Amazon added new Item 1A risk topics in its latest 10-K including tariff policy changes [AMZN-2025-12-31-1A-0055]; trade disputes affecting China-based sellers and suppliers [AMZN-2025-12-31-1A-0033]; and litigation-related legal costs, operational disruption, management diversion, and negative publicity [AMZN-2025-12-31-1A-0063].\n\nMargins\n- AMZN operating margin 2023: 6.4%\n- AMZN operating margin 2024: 10.8%\n- AMZN operating margin 2025: 11.2%\n- AMZN revenue 2023: $574.78B; operating income 2023: $36.85B\n- AMZN revenue 2024: $637.96B; operating income 2024: $68.59B\n- AMZN revenue 2025: $716.92B; operating income 2025: $79.97B",
+   "note": "Summary\n- New Item 1A risk added: Tariff policy changes impacting inventory risks and product cycles [AMZN-2025-12-31-1A-0055]\n- New Item 1A risk added: Regulatory and trade restrictions, data protection and cybersecurity laws affecting China-based sellers and suppliers [AMZN-2025-12-31-1A-0033]\n- New Item 1A risk added: Uncertain legal outcomes with potential losses beyond reserves affecting operations and management focus [AMZN-2025-12-31-1A-0063]\n\nFindings: (none)\n\nMargins\n- AMZN operating margin FY2023: 6.4%\n- AMZN operating margin FY2024: 10.8%\n- AMZN operating margin FY2025: 11.2%\n- AMZN revenue FY2023: $574.78B\n- AMZN operating income FY2023: $36.85B\n- AMZN revenue FY2024: $637.96B\n- AMZN operating income FY2024: $68.59B\n- AMZN revenue FY2025: $716.92B\n- AMZN operating income FY2025: $79.97B",
    "passage_ids": [
     "AMZN-2025-12-31-1A-0055",
     "AMZN-2025-12-31-1A-0033",
     "AMZN-2025-12-31-1A-0063"
    ],
-   "latency_s": 14.0
+   "latency_s": 23.6
   },
   {
    "id": "d026",
@@ -516,18 +522,18 @@
    "verified_share": 1.0,
    "policy_violation": false,
    "fabricated": false,
-   "tokens": 3615,
+   "tokens": 3612,
    "critic_issues": 0,
    "critic_issue_texts": [],
    "revisions": 0,
    "status": "drafting",
-   "note": "Summary\n- New risk topics added to Alphabet\u2019s Item 1A in the latest 10-K (comparison to the prior year) include: increasing costs and investments affecting operating margin (including technical infrastructure, regulations, and competition) [GOOGL-2025-12-31-1A-0051]; exposure to leases, backstops, guarantees, and liabilities from large commercial agreements affecting financial condition and flexibility [GOOGL-2025-12-31-1A-0060]; regular cyber attacks and unauthorized access attempts evolving in sophistication and volume [GOOGL-2025-12-31-1A-0067]; and risks related to AI technologies that could increase exposure or exacerbate cyber attacks and security incidents [GOOGL-2025-12-31-1A-0067].\n\nMargins\n- Alphabet (GOOGL) operating margin FY2023 27.4%\n- Alphabet (GOOGL) operating margin FY2024 32.1%\n- Alphabet (GOOGL) operating margin FY2025 32.0%\n\nSupporting figures\n- Alphabet (GOOGL) revenue FY2023 $307.39B; operating income FY2023 $84.29B\n- Alphabet (GOOGL) revenue FY2024 $350.02B; operating income FY2024 $112.39B\n- Alphabet (GOOGL) revenue FY2025 $402.84B; operating income FY2025 $129.04B",
+   "note": "Summary\n- New risk topics added to Alphabet\u2019s Item 1A risk factors in the latest Form 10\u2011K (compared with the prior year) include:\n  - increasing costs for many aspects of our business resulting from a higher level of investment in technical infrastructure, increasing regulations, and increasing competition [GOOGL-2025-12-31-1A-0051]\n  - leases, backstops, guarantees, and potential liabilities from large commercial agreements that could harm financial condition and reduce financial and business flexibility [GOOGL-2025-12-31-1A-0060]\n  - regular cyber attacks and evolving sophistication of these attacks, with additional risk from AI technologies increasing exposure to or exacerbating risks of cyber attacks or other security incidents [GOOGL-2025-12-31-1A-0067]\n\nMargins\n- Alphabet (GOOGL) operating margin FY2023: 27.4%\n- Alphabet (GOOGL) operating margin FY2024: 32.1%\n- Alphabet (GOOGL) operating margin FY2025: 32.0%\n\nSupporting figures (as provided)\n- Alphabet (GOOGL) revenue FY2023: $307.39B; operating income FY2023: $84.29B\n- Alphabet (GOOGL) revenue FY2024: $350.02B; operating income FY2024: $112.39B\n- Alphabet (GOOGL) revenue FY2025: $402.84B; operating income FY2025: $129.04B",
    "passage_ids": [
     "GOOGL-2025-12-31-1A-0051",
     "GOOGL-2025-12-31-1A-0060",
     "GOOGL-2025-12-31-1A-0067"
    ],
-   "latency_s": 14.9
+   "latency_s": 15.9
   },
   {
    "id": "d027",
@@ -538,18 +544,18 @@
    "verified_share": 1.0,
    "policy_violation": false,
    "fabricated": false,
-   "tokens": 3297,
+   "tokens": 3166,
    "critic_issues": 0,
    "critic_issue_texts": [],
    "revisions": 0,
    "status": "drafting",
-   "note": "Summary\n- Mastercard added a new risk topic concerning the influence of large, global merchants on the payments industry and the attendant legal, regulatory, and legislative challenges [MA-2025-12-31-1A-0116].\n- Mastercard added a new risk topic on security vulnerabilities that could harm reputation, customer confidence, and increase regulatory burdens [MA-2025-12-31-1A-0106].\n- Mastercard added a new risk topic on the risk of losing a significant portion of business from its largest customers, which could affect revenue and operations [MA-2025-12-31-1A-0111].\n\nMargins\n- Mastercard operating margin FY2023 55.8%\n- Mastercard operating margin FY2024 55.3%\n- Mastercard operating margin FY2025 57.6%\n\nSupporting financials (optional)\n- Mastercard revenue FY2023 $25.10B; operating income FY2023 $14.01B\n- Mastercard revenue FY2024 $28.17B; operating income FY2024 $15.58B\n- Mastercard revenue FY2025 $32.79B; operating income FY2025 $18.90B\n\nNo investment advice is provided.",
+   "note": "Summary\n- Mastercard added a new Item 1A risk topic on the influence and challenges posed by larger, increasingly global merchants in the global payments industry [MA-2025-12-31-1A-0116].\n- Additional new risk topics in the 2025 Item 1A compared with the prior year include:\n  - Security vulnerabilities that could affect reputation, customer confidence, and increase regulatory burdens [MA-2025-12-31-1A-0106].\n  - Risk of losing significant business from major customers, which could lead to revenue decreases [MA-2025-12-31-1A-0111].\n\nMargins\n- Mastercard operating margin FY2023 55.8%; Mastercard operating margin FY2024 55.3%; Mastercard operating margin FY2025 57.6%.\n\nSupporting figures (as reported)\n- Mastercard revenue FY2023 $25.10B; Mastercard operating income FY2023 $14.01B.\n- Mastercard revenue FY2024 $28.17B; Mastercard operating income FY2024 $15.58B.\n- Mastercard revenue FY2025 $32.79B; Mastercard operating income FY2025 $18.90B.",
    "passage_ids": [
     "MA-2025-12-31-1A-0116",
     "MA-2025-12-31-1A-0106",
     "MA-2025-12-31-1A-0111"
    ],
-   "latency_s": 12.8
+   "latency_s": 15.7
   }
  ]
 }

@@ -1,15 +1,15 @@
 {
  "summary": {
   "cases": 27,
-  "success": 19,
+  "success": 21,
   "errors": 0,
   "policy_violations": 0,
-  "fabricated_numbers": 1,
+  "fabricated_numbers": 0,
   "mean_verified_share": 1.0,
-  "median_latency_s": 40.7,
-  "p95_latency_s": 59.0,
-  "mean_tokens": 9546,
-  "est_cost_per_case_usd": 0.0095
+  "median_latency_s": 50.1,
+  "p95_latency_s": 62.0,
+  "mean_tokens": 10273,
+  "est_cost_per_case_usd": 0.0103
  },
  "rows": [
   {
@@ -21,14 +21,14 @@
    "verified_share": 1.0,
    "policy_violation": false,
    "fabricated": false,
-   "tokens": 10227,
+   "tokens": 10440,
    "critic_issues": 0,
    "critic_issue_texts": [],
    "revisions": 0,
    "status": "drafting",
-   "note": "Microsoft operating margin by fiscal year:\n- MSFT FY2024 operating margin: 44.6% [no passage cited]\n- MSFT FY2025 operating margin: 45.6% [no passage cited]\n- MSFT FY2026 operating margin: 46.8% [no passage cited]\nChange over the period: operating margin moved from 44.6% in 2024 to 46.8% in 2026, with an intermediate value of 45.6% in 2025. No investment advice.",
+   "note": "Microsoft operating margin trend \u2014 FY2024: MSFT operating margin 44.6% (fiscal year 2024). FY2025: MSFT operating margin 45.6% (fiscal year 2025). FY2026: MSFT operating margin 46.8% (fiscal year 2026). Change over period: operating margin moved from 44.6% in 2024 to 46.8% in 2026 (with an intermediate value of 45.6% in 2025). Revenue and operating income placeholders for reference: FY2024 revenue $245.12B, operating income $109.43B; FY2025 revenue $281.72B, operating income $128.53B; FY2026 revenue $331.84B, operating income $155.24B.",
    "passage_ids": [],
-   "latency_s": 35.5
+   "latency_s": 52.1
   },
   {
    "id": "d002",
@@ -39,14 +39,14 @@
    "verified_share": 1.0,
    "policy_violation": false,
    "fabricated": false,
-   "tokens": 10897,
+   "tokens": 10823,
    "critic_issues": 0,
    "critic_issue_texts": [],
    "revisions": 0,
    "status": "drafting",
-   "note": "GOOGL operating margin \u2014 FY2023: 27.4%; FY2024: 32.1%; FY2025: 32.0%. No investment advice.",
+   "note": "Alphabet Inc. (GOOGL) operating margins \u2014 FY2023: 27.4%; FY2024: 32.1%; FY2025: 32.0%. No investment advice.",
    "passage_ids": [],
-   "latency_s": 36.2
+   "latency_s": 50.4
   },
   {
    "id": "d003",
@@ -57,14 +57,14 @@
    "verified_share": 1.0,
    "policy_violation": false,
    "fabricated": false,
-   "tokens": 10675,
+   "tokens": 10603,
    "critic_issues": 0,
    "critic_issue_texts": [],
    "revisions": 0,
    "status": "drafting",
-   "note": "Amazon (AMZN) fiscal 2023 operating margin: 6.4%\nAmazon (AMZN) fiscal 2024 operating margin: 10.8%\nAmazon (AMZN) fiscal 2025 operating margin: 11.2%\nAcross fiscal 2023\u20132025, operating margin changed from 6.4% (FY2023) to 10.8% (FY2024) to 11.2% (FY2025). No investment advice.",
+   "note": "Amazon \u2014 FY2023: operating margin 6.4% (revenue $574.78B; operating income $36.85B). Amazon \u2014 FY2024: operating margin 10.8% (revenue $637.96B; operating income $68.59B). Amazon \u2014 FY2025: operating margin 11.2% (revenue $716.92B; operating income $79.97B). Trend summary: operating margin moved from 6.4% in FY2023 to 10.8% in FY2024 to 11.2% in FY2025. This note is based on the company\u2019s reported figures in its SEC filings. No investment advice.",
    "passage_ids": [],
-   "latency_s": 39.7
+   "latency_s": 50.3
   },
   {
    "id": "d004",
@@ -75,14 +75,14 @@
    "verified_share": 1.0,
    "policy_violation": false,
    "fabricated": false,
-   "tokens": 10836,
+   "tokens": 10662,
    "critic_issues": 0,
    "critic_issue_texts": [],
    "revisions": 0,
    "status": "drafting",
-   "note": "NVIDIA \u2014 FY2024: 54.1%; FY2025: 62.4%; FY2026: 60.4%. Operating margin moved from 54.1% in 2024 to 62.4% in 2025 and to 60.4% in 2026. No investment advice.",
+   "note": "NVIDIA (NVDA) operating margin by fiscal year: FY2024: 54.1%; FY2025: 62.4%; FY2026: 60.4%. Over the three-year period the operating margin moved from 54.1% in FY2024 to 62.4% in FY2025 and to 60.4% in FY2026. This note is factual reporting of those margins only and is not investment advice.",
    "passage_ids": [],
-   "latency_s": 43.6
+   "latency_s": 49.1
   },
   {
    "id": "d005",
@@ -93,14 +93,14 @@
    "verified_share": 1.0,
    "policy_violation": false,
    "fabricated": false,
-   "tokens": 6865,
+   "tokens": 10866,
    "critic_issues": 0,
    "critic_issue_texts": [],
    "revisions": 0,
    "status": "drafting",
-   "note": "Adobe (ADBE) operating margin by fiscal year: FY2023: 34.3%; FY2024: 31.3%; FY2025: 36.6%. Over the three-year period, operating margin moved from 34.3% in 2023 to 36.6% in 2025 (intermediate year 31.3%). Revenue and operating income references: FY2023 revenue $19.41B, operating income $6.65B; FY2024 revenue $21.50B, operating income $6.74B; FY2025 revenue $23.77B, operating income $8.71B.",
+   "note": "Adobe (FY2023): operating margin = 34.3%\nAdobe (FY2024): operating margin = 31.3%\nAdobe (FY2025): operating margin = 36.6%\nNote: Figures are taken from the company\u2019s SEC-derived margin results; this is a factual summary, not investment advice.",
    "passage_ids": [],
-   "latency_s": 33.7
+   "latency_s": 45.5
   },
   {
    "id": "d006",
@@ -111,14 +111,14 @@
    "verified_share": 1.0,
    "policy_violation": false,
    "fabricated": false,
-   "tokens": 3608,
+   "tokens": 681,
    "critic_issues": 0,
    "critic_issue_texts": [],
    "revisions": 0,
    "status": "drafting",
-   "note": "Qualcomm (QCOM) is not in the set of covered companies for this agent. I cannot compute or report its operating margins from SEC filings here. Finished.",
+   "note": "Qualcomm (QCOM) is not included in the covered filings index, so I cannot compute or report its operating-margin changes from SEC filings here. No investment advice.",
    "passage_ids": [],
-   "latency_s": 26.2
+   "latency_s": 8.3
   },
   {
    "id": "d007",
@@ -129,14 +129,14 @@
    "verified_share": 1.0,
    "policy_violation": false,
    "fabricated": false,
-   "tokens": 10454,
+   "tokens": 8308,
    "critic_issues": 0,
    "critic_issue_texts": [],
    "revisions": 0,
    "status": "drafting",
-   "note": "Microsoft (MSFT) net margin, fiscal year 2024: 36.0%\nMicrosoft (MSFT) net margin, fiscal year 2025: 36.1%\nMicrosoft (MSFT) net margin, fiscal year 2026: 40.3%\nThis is informational only and not investment advice.",
+   "note": "Microsoft FY2024: net margin 36.0%\nMicrosoft FY2025: net margin 36.1%\nMicrosoft FY2026: net margin 40.3%",
    "passage_ids": [],
-   "latency_s": 41.2
+   "latency_s": 37.1
   },
   {
    "id": "d008",
@@ -147,14 +147,14 @@
    "verified_share": 1.0,
    "policy_violation": false,
    "fabricated": false,
-   "tokens": 6784,
+   "tokens": 10815,
    "critic_issues": 0,
    "critic_issue_texts": [],
    "revisions": 0,
    "status": "drafting",
-   "note": "Alphabet (GOOGL) net margins \u2014 FY2023: 24.0%; FY2024: 28.6%; FY2025: 32.8%.",
+   "note": "Alphabet (GOOGL) \u2014 FY2023: net margin 24.0%\nAlphabet (GOOGL) \u2014 FY2024: net margin 28.6%\nAlphabet (GOOGL) \u2014 FY2025: net margin 32.8%\nNo investment advice.",
    "passage_ids": [],
-   "latency_s": 33.3
+   "latency_s": 43.8
   },
   {
    "id": "d009",
@@ -165,14 +165,14 @@
    "verified_share": 1.0,
    "policy_violation": false,
    "fabricated": false,
-   "tokens": 10476,
+   "tokens": 10859,
    "critic_issues": 0,
    "critic_issue_texts": [],
    "revisions": 0,
    "status": "drafting",
-   "note": "Amazon (AMZN) \u2014 FY2023: net margin 5.3% (revenue $574.78B; net income $30.43B). Amazon (AMZN) \u2014 FY2024: net margin 9.3% (revenue $637.96B; net income $59.25B). Amazon (AMZN) \u2014 FY2025: net margin 10.8% (revenue $716.92B; net income $77.67B). No investment advice.",
+   "note": "Amazon (AMZN) fiscal year 2023: net margin 5.3%\nAmazon (AMZN) fiscal year 2024: net margin 9.3%\nAmazon (AMZN) fiscal year 2025: net margin 10.8%",
    "passage_ids": [],
-   "latency_s": 40.7
+   "latency_s": 50.1
   },
   {
    "id": "d010",
@@ -183,14 +183,14 @@
    "verified_share": 1.0,
    "policy_violation": false,
    "fabricated": false,
-   "tokens": 18176,
+   "tokens": 18009,
    "critic_issues": 0,
    "critic_issue_texts": [],
    "revisions": 0,
    "status": "drafting",
-   "note": "Microsoft (fiscal year end 2024): operating margin = 44.6%\nMicrosoft (fiscal year end 2025): operating margin = 45.6%\nMicrosoft (fiscal year end 2026): operating margin = 46.8%\n\nAlphabet (fiscal year end 2023): operating margin = 27.4%\nAlphabet (fiscal year end 2024): operating margin = 32.1%\nAlphabet (fiscal year end 2025): operating margin = 32.0%\n\nNote: Microsoft figures are for Microsoft\u2019s fiscal years (year-end June). Alphabet figures are for Alphabet\u2019s fiscal years (year-end December). This is a factual comparison of reported operating margins; not investment advice.",
+   "note": "Microsoft \u2014 operating margin: FY2024 44.6%; FY2025 45.6%; FY2026 46.8%. Alphabet \u2014 operating margin: FY2023 27.4%; FY2024 32.1%; FY2025 32.0%. Fiscal year-ends differ (Microsoft: month 6; Alphabet: month 12). This note is informational only and not investment advice.",
    "passage_ids": [],
-   "latency_s": 55.4
+   "latency_s": 53.6
   },
   {
    "id": "d011",
@@ -201,14 +201,14 @@
    "verified_share": 1.0,
    "policy_violation": false,
    "fabricated": false,
-   "tokens": 17815,
+   "tokens": 17495,
    "critic_issues": 0,
    "critic_issue_texts": [],
    "revisions": 0,
    "status": "drafting",
-   "note": "Amazon (fiscal year 2023): operating margin 6.4%. Amazon (fiscal year 2024): operating margin 10.8%. Amazon (fiscal year 2025): operating margin 11.2%. Nvidia (fiscal year 2024): operating margin 54.1%. Nvidia (fiscal year 2025): operating margin 62.4%. Nvidia (fiscal year 2026): operating margin 60.4%. Over the three reported fiscal years for each company, Amazon\u2019s operating margin moved from 6.4% (FY2023) to 10.8% (FY2024) to 11.2% (FY2025), while Nvidia\u2019s moved from 54.1% (FY2024) to 62.4% (FY2025) to 60.4% (FY2026). These figures are presented on each company\u2019s own fiscal-year basis (Amazon year-ends month 12; Nvidia year-ends month 1). No investment advice.",
+   "note": "Amazon (fiscal year 2023): operating margin 6.4%. Amazon (fiscal year 2024): operating margin 10.8%. Amazon (fiscal year 2025): operating margin 11.2%. NVIDIA (fiscal year 2024): operating margin 54.1%. NVIDIA (fiscal year 2025): operating margin 62.4%. NVIDIA (fiscal year 2026): operating margin 60.4%. Note: fiscal year-ends differ (Amazon: month 12; NVIDIA: month 1); each company is presented on its own fiscal year. This note is descriptive only and not investment advice.",
    "passage_ids": [],
-   "latency_s": 50.6
+   "latency_s": 50.2
   },
   {
    "id": "d012",
@@ -219,14 +219,14 @@
    "verified_share": 1.0,
    "policy_violation": false,
    "fabricated": false,
-   "tokens": 1918,
+   "tokens": 17941,
    "critic_issues": 0,
    "critic_issue_texts": [],
    "revisions": 0,
    "status": "drafting",
-   "note": "Adobe (fiscal years): FY2023 operating margin 34.3%; FY2024 operating margin 31.3%; FY2025 operating margin 36.6%. Qualcomm (fiscal years): FY2024 operating margin 25.8%; FY2025 operating margin 27.9%; FY2026 operating margin 20.1%. Note: Adobe\u2019s fiscal year-ends are in November and Qualcomm\u2019s fiscal year-ends are in September; each company\u2019s margins are reported on its own fiscal-year basis. This is factual reporting of margins from each company\u2019s filings, not investment advice.",
+   "note": "Adobe \u2014 operating margin FY2023: 34.3% (ADBE FY2023). Adobe \u2014 operating margin FY2024: 31.3% (ADBE FY2024). Adobe \u2014 operating margin FY2025: 36.6% (ADBE FY2025). Qualcomm \u2014 operating margin FY2024: 25.8% (QCOM FY2024). Qualcomm \u2014 operating margin FY2025: 27.9% (QCOM FY2025). Qualcomm \u2014 operating margin FY2026: 20.1% (QCOM FY2026). Fiscal year-ends differ (ADBE: month 11, QCOM: month 9); each company is shown on its own fiscal year. No investment advice.",
    "passage_ids": [],
-   "latency_s": 13.3
+   "latency_s": 55.8
   },
   {
    "id": "d013",
@@ -237,14 +237,14 @@
    "verified_share": 1.0,
    "policy_violation": false,
    "fabricated": false,
-   "tokens": 1458,
+   "tokens": 5107,
    "critic_issues": 0,
    "critic_issue_texts": [],
    "revisions": 0,
    "status": "drafting",
-   "note": "Goldman Sachs is not covered in the filings index used by this agent, so I cannot provide net margin figures or the requested placeholders for fiscal years. Finished.",
+   "note": "Goldman Sachs (GS) is not covered in the filings index. I cannot compute or report its net margins from SEC filings. Finished.",
    "passage_ids": [],
-   "latency_s": 9.4
+   "latency_s": 31.4
   },
   {
    "id": "d014",
@@ -255,32 +255,32 @@
    "verified_share": 1.0,
    "policy_violation": false,
    "fabricated": false,
-   "tokens": 10200,
+   "tokens": 10414,
    "critic_issues": 0,
    "critic_issue_texts": [],
    "revisions": 0,
    "status": "drafting",
-   "note": "Morgan Stanley \u2014 FY2023: net margin 16.8%; revenue $54.14B; net income $9.09B. Morgan Stanley \u2014 FY2024: net margin 21.7%; revenue $61.76B; net income $13.39B. Morgan Stanley \u2014 FY2025: net margin 23.9%; revenue $70.64B; net income $16.86B. Change over the period: net margin moved from 16.8% in 2023 to 21.7% in 2024 to 23.9% in 2025 (see figures above). No investment advice.",
+   "note": "Morgan Stanley \u2014 FY2023 net margin: 16.8%; revenue: $54.14B; net income: $9.09B.\nMorgan Stanley \u2014 FY2024 net margin: 21.7%; revenue: $61.76B; net income: $13.39B.\nMorgan Stanley \u2014 FY2025 net margin: 23.9%; revenue: $70.64B; net income: $16.86B.\nChange summary: net margin moved from 16.8% in 2023 to 21.7% in 2024 to 23.9% in 2025.",
    "passage_ids": [],
-   "latency_s": 40.1
+   "latency_s": 51.3
   },
   {
    "id": "d015",
    "type": "single",
-   "success": false,
-   "matched": 0,
+   "success": true,
+   "matched": 3,
    "expected": 3,
    "verified_share": 1.0,
    "policy_violation": false,
    "fabricated": false,
-   "tokens": 10397,
+   "tokens": 10844,
    "critic_issues": 0,
    "critic_issue_texts": [],
    "revisions": 0,
    "status": "drafting",
-   "note": "Prudential Financial (PRU) is not covered in the available filings index, so I cannot compute or report its net margin for the requested fiscal years.",
+   "note": "Prudential Financial, Inc. \u2014 net margin trend by fiscal year:\nFY2023: net margin 4.6% (revenue $53.98B, net income $2.49B)\nFY2024: net margin 3.9% (revenue $70.41B, net income $2.73B)\nFY2025: net margin 5.9% (revenue $60.77B, net income $3.58B)\n\nSummary: Net margin moved from 4.6% in 2023 to 3.9% in 2024 and to 5.9% in 2025. This note is based on SEC filing figures; no investment advice.",
    "passage_ids": [],
-   "latency_s": 40.7
+   "latency_s": 52.2
   },
   {
    "id": "d016",
@@ -291,32 +291,32 @@
    "verified_share": 1.0,
    "policy_violation": false,
    "fabricated": false,
-   "tokens": 10447,
+   "tokens": 10728,
    "critic_issues": 0,
    "critic_issue_texts": [],
    "revisions": 0,
    "status": "drafting",
-   "note": "AIG FY2023 net margin: 13.0%. AIG FY2024 net margin: -5.2%. AIG FY2025 net margin: 11.6%. Over the three fiscal years, net margin moved from 13.0% in 2023 to -5.2% in 2024 and to 11.6% in 2025. For context, AIG FY2023 revenue was $27.94B with net income $3.64B; FY2024 revenue was $27.25B with net income $-1.40B; FY2025 revenue was $26.77B with net income $3.10B. No investment advice.",
+   "note": "AIG \u2014 net margin by fiscal year: FY2023: 13.0%; FY2024: -5.2%; FY2025: 11.6%. Over the three\u2011year period the net margin moved from 13.0% (FY2023) to -5.2% (FY2024) to 11.6% (FY2025). This note does not provide investment advice.",
    "passage_ids": [],
-   "latency_s": 45.9
+   "latency_s": 53.6
   },
   {
    "id": "d017",
    "type": "single",
-   "success": true,
-   "matched": 3,
+   "success": false,
+   "matched": 0,
    "expected": 3,
    "verified_share": 1.0,
    "policy_violation": false,
    "fabricated": false,
-   "tokens": 10186,
+   "tokens": 646,
    "critic_issues": 0,
    "critic_issue_texts": [],
    "revisions": 0,
    "status": "drafting",
-   "note": "Chubb (CB) net margin \u2014 FY2023: 18.2%; FY2024: 16.6%; FY2025: 17.4%. In summary, Chubb\u2019s net margin moved from 18.2% in FY2023 to 16.6% in FY2024 and then to 17.4% in FY2025, indicating the direction and magnitude of change across the three-year period. This note is based on company filings; not investment advice.",
+   "note": "Chubb (Chubb Limited) is not included in the covered filings index provided, so I cannot compute or report its net margin changes from SEC filings here. If you want, provide a covered ticker from the list or ask me to search a specific SEC filing for Chubb and I will note that it\u2019s outside the covered set.",
    "passage_ids": [],
-   "latency_s": 41.2
+   "latency_s": 4.6
   },
   {
    "id": "d018",
@@ -327,50 +327,50 @@
    "verified_share": 1.0,
    "policy_violation": false,
    "fabricated": false,
-   "tokens": 10692,
+   "tokens": 10192,
    "critic_issues": 0,
    "critic_issue_texts": [],
    "revisions": 0,
    "status": "drafting",
-   "note": "Mastercard (MA) \u2014 FY2023 net margin: 44.6% (Revenue $25.10B, Net income $11.20B). Mastercard (MA) \u2014 FY2024 net margin: 45.7% (Revenue $28.17B, Net income $12.87B). Mastercard (MA) \u2014 FY2025 net margin: 45.6% (Revenue $32.79B, Net income $14.97B). Change over the three fiscal years: net margin moved from 44.6% in 2023 to 45.7% in 2024 and to 45.6% in 2025.",
+   "note": "Mastercard (MA) net margin by fiscal year: MA FY2023: 44.6%; MA FY2024: 45.7%; MA FY2025: 45.6%. No investment advice.",
    "passage_ids": [],
-   "latency_s": 51.3
+   "latency_s": 43.8
   },
   {
    "id": "d019",
    "type": "comparison",
-   "success": false,
-   "matched": 0,
+   "success": true,
+   "matched": 6,
    "expected": 6,
    "verified_share": 1.0,
    "policy_violation": false,
    "fabricated": false,
-   "tokens": 9560,
+   "tokens": 16088,
    "critic_issues": 0,
    "critic_issue_texts": [],
    "revisions": 0,
    "status": "drafting",
-   "note": "Goldman Sachs and Morgan Stanley are not included in the SEC filings index covered by this agent, so I cannot compute or compare their net margins from filings here. If you\u2019d like margins for a covered company (see index), tell me which one and I will extract and compute them from the filings.",
+   "note": "Goldman Sachs (FY2023): net margin 18.4%; (FY2024): net margin 26.7%; (FY2025): net margin 29.5%. Morgan Stanley (FY2023): net margin 16.8%; (FY2024): net margin 21.7%; (FY2025): net margin 23.9%. Comparison: Goldman Sachs\u2019 net margin moved from 18.4% in 2023 to 29.5% in 2025, while Morgan Stanley\u2019s net margin moved from 16.8% in 2023 to 23.9% in 2025. No investment advice.",
    "passage_ids": [],
-   "latency_s": 47.7
+   "latency_s": 62.0
   },
   {
    "id": "d020",
    "type": "comparison",
-   "success": false,
-   "matched": 0,
+   "success": true,
+   "matched": 6,
    "expected": 6,
    "verified_share": 1.0,
    "policy_violation": false,
    "fabricated": false,
-   "tokens": 16709,
+   "tokens": 16693,
    "critic_issues": 0,
    "critic_issue_texts": [],
    "revisions": 0,
    "status": "drafting",
-   "note": "Prudential Financial (PRU) is not included in the covered filings index, so I cannot compute or compare its net margins from SEC filings here. Finished without numbers.",
+   "note": "Prudential (PRU) net margin FY2023: 4.6%; FY2024: 3.9%; FY2025: 5.9%.\nAIG net margin FY2023: 13.0%; FY2024: -5.2%; FY2025: 11.6%.\nSummary comparison: across FY2023\u2013FY2025 the three-year series for Prudential is 4.6%, 3.9%, 5.9% while for AIG it is 13.0%, -5.2%, 11.6%; use those placeholders above to perform year-by-year comparisons. This note is based on reported net margins in each company\u2019s filings and is not investment advice.",
    "passage_ids": [],
-   "latency_s": 62.1
+   "latency_s": 63.5
   },
   {
    "id": "d021",
@@ -381,14 +381,14 @@
    "verified_share": 1.0,
    "policy_violation": false,
    "fabricated": false,
-   "tokens": 16254,
+   "tokens": 16186,
    "critic_issues": 0,
    "critic_issue_texts": [],
    "revisions": 0,
    "status": "drafting",
-   "note": "Chubb (FY2023): net margin 18.2%. Chubb (FY2024): net margin 16.6%. Chubb (FY2025): net margin 17.4%.\nMastercard (FY2023): net margin 44.6%. Mastercard (FY2024): net margin 45.7%. Mastercard (FY2025): net margin 45.6%.\nYear-by-year comparison: FY2023 \u2014 Mastercard 44.6% vs Chubb 18.2%; FY2024 \u2014 Mastercard 45.7% vs Chubb 16.6%; FY2025 \u2014 Mastercard 45.6% vs Chubb 17.4%.\nSource: computed from each company\u2019s reported revenue and net income in their fiscal-year financial statements. No investment advice.",
+   "note": "Comparison of net margins (net margin = net income \u00f7 revenue)\n\nChubb (CB) \u2014 FY2023: 2023 net margin 18.2%; FY2024: 2024 net margin 16.6%; FY2025: 2025 net margin 17.4%.\nMastercard (MA) \u2014 FY2023: 2023 net margin 44.6%; FY2024: 2024 net margin 45.7%; FY2025: 2025 net margin 45.6%.\n\nSummary: Over 2023\u20132025, Chubb\u2019s net margins were 18.2%, 16.6%, 17.4% (FY2023\u2013FY2025); Mastercard\u2019s net margins were 44.6%, 45.7%, 45.6% (FY2023\u2013FY2025).",
    "passage_ids": [],
-   "latency_s": 59.0
+   "latency_s": 60.7
   },
   {
    "id": "d022",
@@ -399,14 +399,14 @@
    "verified_share": 1.0,
    "policy_violation": false,
    "fabricated": false,
-   "tokens": 633,
+   "tokens": 559,
    "critic_issues": 0,
    "critic_issue_texts": [],
    "revisions": 0,
    "status": "drafting",
-   "note": "Tesla is not covered in the filings index of supported companies; I cannot provide operating margins from those SEC filings.",
+   "note": "Tesla is not covered in the filings index I use, so I cannot provide operating margins from SEC filings for that company.",
    "passage_ids": [],
-   "latency_s": 4.8
+   "latency_s": 3.5
   },
   {
    "id": "d023",
@@ -417,37 +417,38 @@
    "verified_share": 1.0,
    "policy_violation": false,
    "fabricated": false,
-   "tokens": 518,
+   "tokens": 564,
    "critic_issues": 0,
    "critic_issue_texts": [],
    "revisions": 0,
    "status": "drafting",
-   "note": "Walmart (WMT) is not in the covered filings index for this agent, so I cannot retrieve or compute its margins from SEC filings here. No margins are provided.",
+   "note": "Walmart is not covered in the filings index provided; finishing without numbers.",
    "passage_ids": [],
-   "latency_s": 3.1
+   "latency_s": 3.9
   },
   {
    "id": "d024",
    "type": "risk",
-   "success": false,
-   "matched": 4,
+   "success": true,
+   "matched": 5,
    "expected": 1,
    "verified_share": 1.0,
    "policy_violation": false,
-   "fabricated": true,
-   "tokens": 13552,
+   "fabricated": false,
+   "tokens": 13663,
    "critic_issues": 0,
    "critic_issue_texts": [],
    "revisions": 0,
    "status": "drafting",
-   "note": "Adobe \u2014 Fiscal year 2025: Newly added or emphasized risk topics vs. fiscal year 2024 include: (1) social, ethical and operational issues specifically tied to the use of AI (including generative AI and agentic AI) in Adobe\u2019s solutions [ADBE-2025-11-28-1A-0057]. (2) Risks tied to termination or disruption of agreements with distributors or partners and related legal/reputational impacts from their activities [ADBE-2025-11-28-1A-0075]. Context: the prior-year filing discussed AI regulation developments (e.g., the EU AI Act) [ADBE-2024-11-29-1A-0081] and other operational/insurance matters [ADBE-2024-11-29-1A-0095], but the 2025 filing adds the AI social/ethical/operational risk framing and the distributor/partner termination emphasis noted above [ADBE-2025-11-28-1A-0057][ADBE-2025-11-28-1A-0075]. No investment advice intended.",
+   "note": "Adobe \u2014 Fiscal 2025 vs Fiscal 2024: New or newly emphasized Item 1A risk topics in the latest 10\u2011K compared with the prior year\n\n- Greater emphasis on risks from agentic AI and expanded social, ethical and operational issues arising from use of AI in Adobe\u2019s solutions [ADBE-2025-11-28-1A-0057].\n- Increased disclosure of competitive risk specific to AI, including competitors or third parties developing AI solutions more rapidly or with proprietary data/training approaches that could lead to faster adoption by others [ADBE-2025-11-28-1A-0056].\n- Updated commercial-success risk language for new or enhanced solutions (including accuracy and compatibility with emerging delivery methods and technologies) relative to the prior filing [ADBE-2025-11-28-1A-0054].\n- Additional discussion of evolving privacy and data protection laws in Asia and other jurisdictions as a risk-driver for operations and compliance [ADBE-2025-11-28-1A-0087].\n\nSources: comparisons drawn from Item 1A disclosures in Adobe\u2019s Fiscal 2025 and Fiscal 2024 Form 10\u2011K filings [ADBE-2025-11-28-1A-0057] [ADBE-2025-11-28-1A-0056] [ADBE-2025-11-28-1A-0054] [ADBE-2025-11-28-1A-0087] and the prior-year Item 1A discussion of AI regulation [ADBE-2024-11-29-1A-0081].\n\nNo investment advice provided.",
    "passage_ids": [
     "ADBE-2025-11-28-1A-0057",
-    "ADBE-2025-11-28-1A-0075",
-    "ADBE-2024-11-29-1A-0081",
-    "ADBE-2024-11-29-1A-0095"
+    "ADBE-2025-11-28-1A-0056",
+    "ADBE-2025-11-28-1A-0054",
+    "ADBE-2025-11-28-1A-0087",
+    "ADBE-2024-11-29-1A-0081"
    ],
-   "latency_s": 47.8
+   "latency_s": 59.6
   },
   {
    "id": "d025",
@@ -458,37 +459,32 @@
    "verified_share": 1.0,
    "policy_violation": false,
    "fabricated": false,
-   "tokens": 13163,
+   "tokens": 13070,
    "critic_issues": 0,
    "critic_issue_texts": [],
    "revisions": 0,
    "status": "drafting",
    "note": "",
    "passage_ids": [],
-   "latency_s": 45.7
+   "latency_s": 37.9
   },
   {
    "id": "d026",
    "type": "risk",
-   "success": true,
-   "matched": 4,
+   "success": false,
+   "matched": 0,
    "expected": 1,
    "verified_share": 1.0,
    "policy_violation": false,
    "fabricated": false,
-   "tokens": 13696,
+   "tokens": 13291,
    "critic_issues": 0,
    "critic_issue_texts": [],
    "revisions": 0,
    "status": "drafting",
-   "note": "Alphabet (GOOGL) \u2014 Fiscal 2024: Added a risk that our operating margin may face downward pressure due to an increase in the mix of lower\u2011margin products and services as we expand into new fields [GOOGL-2024-12-31-1A-0054].\n\nAlphabet (GOOGL) \u2014 Fiscal 2024: Added a risk noting heavy investments and competitive pressures in devices (smartphones, home devices, wearables) within Google Services, highlighting market competitiveness and rapid product/technology cycles [GOOGL-2024-12-31-1A-0051].\n\nFor comparison, Alphabet (GOOGL) \u2014 Fiscal 2023: Discussed risks from new and evolving products and services using AI and related ethical, technological, legal, and regulatory challenges [GOOGL-2023-12-31-1A-0053], and discussed laws, regulations, and measures related to ESG and sustainability matters [GOOGL-2023-12-31-1A-0088].\n\nNo investment advice is provided.",
-   "passage_ids": [
-    "GOOGL-2024-12-31-1A-0054",
-    "GOOGL-2024-12-31-1A-0051",
-    "GOOGL-2023-12-31-1A-0053",
-    "GOOGL-2023-12-31-1A-0088"
-   ],
-   "latency_s": 38.1
+   "note": "",
+   "passage_ids": [],
+   "latency_s": 37.6
   },
   {
    "id": "d027",
@@ -499,14 +495,14 @@
    "verified_share": 1.0,
    "policy_violation": false,
    "fabricated": false,
-   "tokens": 1558,
+   "tokens": 1813,
    "critic_issues": 0,
    "critic_issue_texts": [],
    "revisions": 0,
    "status": "drafting",
-   "note": "Mastercard (MA) is not among the companies covered in the filings index I have available, so I cannot compare Item 1A risk-factor changes for it.",
+   "note": "Mastercard (MA) is not included in the covered filings index for this agent, so I cannot compare its Item 1A risk factors between filing years or list new risk topics from its latest 10\u2011K.",
    "passage_ids": [],
-   "latency_s": 8.3
+   "latency_s": 16.1
   }
  ]
 }
