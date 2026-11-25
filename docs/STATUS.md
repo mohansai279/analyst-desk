@@ -5,12 +5,13 @@ Everything below is run from the project folder on Windows (`cd` into it first).
 ## Done and tested offline (60 tests + 78 red-team cases pass)
 Graph with hash-bound approval, hooks, hybrid-retrieval code (BM25, RRF, reranker, query analyzer), 4 MCP servers, quant sandbox (hardened), memory subsystem + endpoints, Reflexion with human review and freeze, input guard + model-guard modes, eval harness (C0/C1/C2/C3), golden set (27 dev / 56 held-out), red-team (61 + 10 held-out paraphrases + 17 added), API wired to the real team, Prometheus alert (<98% verified), Grafana dashboard, CI workflow, docs.
 
-## Needs your key / your PC (cannot run from the build sandbox)
+## Done on the PC on 25 Nov (see docs/RESULTS.md)
+`check_models` (both new guard models work on the key), `guard_eval`, `live_redteam`, four dev arms, prose scoring. One command re-runs the arms: `.\run_evals.bat` (log in `logs\run_evals.log`).
+
+## Still needs your key / your PC (cannot run from the build sandbox)
 | Step | Command | Why it matters |
 |---|---|---|
 | 0. Which models does the key serve? | `check_models.bat` | If `guard_llama` / `guard_safeguard` FAIL, the E2 guard comparison uses only the models that work |
-| 1. E2 guard comparison | `guard_eval.bat` | rules vs prompted vs Llama Guard vs gpt-oss-safeguard on 85 texts |
-| 2. E2 defences off/on, live | `live_redteam.bat` | injected passage + hostile requests, attack success off vs on, clean-case refusals |
 | 3. Embeddings + hybrid retrieval | `build_index.bat`, then `python scripts\eval_retrieval.py` | recall@5 before/after on 30+ labelled queries |
 | 4. Re-run all arms with the final code | `run_eval.bat c0_fixed dev 1`, `c1_single`, `c2_no_critic`, `c2_team` | the saved c2_team run predates the latest harness patches; compare all arms with the same code |
 | 5. Prose quality | `prose_score.bat` on every arm's result | includes c2_team (not yet scored) |
