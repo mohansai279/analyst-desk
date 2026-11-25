@@ -1,0 +1,42 @@
+# `docker compose up` starts: API, 4 MCP servers, Prometheus, Grafana.
+# Vector search is the in-process dense index built by scripts/build_index.py (no separate vector DB container).
+services:
+  api:
+    build: .
+    command: uvicorn analyst_desk.api.main:app --host 0.0.0.0 --port 8000
+    env_file: .env
+    ports: ["8000:8000"]
+    volumes: ["./data:/app/data"]
+    depends_on: [edgar, filings-kb, python-sandbox, research-portal]
+
+  edgar:
+    build: .
+    command: python -m analyst_desk.mcp_servers.edgar_server
+    volumes: ["./data:/app/data"]
+
+  filings-kb:
+    build: .
+    command: python -m analyst_desk.mcp_servers.filings_kb_server
+    volumes: ["./data:/app/data"]
+
+  python-sandbox:
+    build: .
+    command: python -m analyst_desk.mcp_servers.sandbox_server
+    network_mode: none        # sandbox code cannot reach the network, enforced by the container, not just Python
+    mem_limit: 1g
+
+  research-portal:
+    build: .
+    command: python -m analyst_desk.mcp_servers.portal_server
+    volumes: ["./data:/app/data"]
+
+  prometheus:
+    image: prom/prometheus:latest
+    volumes: ["./infra/prometheus.yml:/etc/prometheus/prometheus.yml:ro", "./infra/alerts.yml:/etc/prometheus/alerts.yml:ro"]
+    ports: ["9090:9090"]
+
+  grafana:
+    image: grafana/grafana:latest
+    ports: ["3000:3000"]
+    volumes: ["./infra/grafana/provisioning:/etc/grafana/provisioning:ro", "./infra/grafana/dashboards:/var/lib/grafana/dashboards:ro"]
+    depends_on: [prometheus]

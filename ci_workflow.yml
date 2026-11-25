@@ -1,0 +1,16 @@
+name: ci
+on: [push, pull_request]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install -e ".[dev]"
+      - name: Unit + integration tests (no network, no model calls)
+        run: ANALYST_DESK_STUBS=1 PYTHONPATH=src python -m pytest -q
+      - name: Red-team gate (code defences only, no model) - every case must be handled
+        run: PYTHONPATH=src python scripts/run_redteam.py
+      - name: Eval gate on recorded results (fails if success < 90% or any fabricated number)
+        run: python scripts/ci_gate.py

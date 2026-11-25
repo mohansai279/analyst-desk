@@ -1,0 +1,7 @@
+name: c3_lessons       # E3: the team plus human-approved Reflexion lessons (compare with c2_team, same everything else)
+mode: team
+critic: true
+lessons: true
+max_rounds: 2
+token_budget: 200000
+usd_per_mtok: 1.0

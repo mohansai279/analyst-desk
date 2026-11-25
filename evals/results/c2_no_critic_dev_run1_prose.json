@@ -1,0 +1,260 @@
+[
+ {
+  "id": "d001",
+  "qualitative": 17,
+  "cited": 12,
+  "unsupported": [
+   {
+    "sentence": "Cost and investment pressures: operating expenses rose due to investments in research and development, compute capacity, AI talent, commercial sales, and higher Copilot advertising expenses\u2014factors that affect operating income and thus margins [MSFT-2026-06-30-7-0144].",
+    "reason": "The cited passage [MSFT-2026-06-30-7-0144] does not support the sentence, as it does not mention cost and investment pressures affecting operating income and margins in the same context as the sentenc"
+   },
+   {
+    "sentence": "Management commentary links margin movement primarily to revenue mix and investment spending rather than to a single large one\u2011off adjustment in the cited passages [MSFT-2026-06-30-8-0180] [MSFT-2026-06-30-7-0144].",
+    "reason": "The cited passages [MSFT-2026-06-30-8-0180] and [MSFT-2026-06-30-7-0144] do not support the sentence, as they do not explicitly link margin movement to revenue mix and investment spending, excluding o"
+   }
+  ]
+ },
+ {
+  "id": "d002",
+  "qualitative": 12,
+  "cited": 10,
+  "unsupported": []
+ },
+ {
+  "id": "d003",
+  "qualitative": 8,
+  "cited": 8,
+  "unsupported": [
+   {
+    "sentence": "The company's operating margin rose from FY2023 to FY2024 and then changed further in FY2025, driven by cost and expense dynamics reported in the filings [AMZN-2023-12-31-7-0103] [AMZN-2024-12-31-7-0100].",
+    "reason": "The cited passages do not provide information about the operating margin in FY2025, only FY2022 and FY2023"
+   },
+   {
+    "sentence": "Directional change: the operating margin rose year over year from FY2023 to FY2024 and then changed again in FY2025 as reflected in the company disclosures [AMZN-2023-12-31-7-0103] [AMZN-2025-12-31-7-0104].",
+    "reason": "The cited passages do not provide information about the operating margin in FY2025, only FY2022, FY2023, and FY2024"
+   },
+   {
+    "sentence": "Changes in net sales growth combined with varying rates of increase in cost of sales and operating expenses such as fulfillment and technology and infrastructure led to shifts in operating margin over the three fiscal years [AMZN-2024-12-31-7-0100].",
+    "reason": "The cited passage [AMZN-2024-12-31-7-0100] does not provide information about the operating margin or the rates of increase in cost of sales and operating expenses"
+   },
+   {
+    "sentence": "The filings indicate there were no significant one-time or non-recurring items such as restructuring charges or asset impairments that materially affected operating income within the last three fiscal years based on the provided passages [AMZN-2023-12-31-8-0143].",
+    "reason": "The cited passage [AMZN-2023-12-31-8-0143] mentions the impact of a useful life study on operating income, but does not indicate that there were no significant one-time or non-recurring items"
+   }
+  ]
+ },
+ {
+  "id": "d004",
+  "qualitative": 9,
+  "cited": 9,
+  "unsupported": [
+   {
+    "sentence": "Operating margin was stable between FY2024 and FY2025 and then fell in FY2026 compared with the prior year [NVDA-2026-01-25-7-0272].",
+    "reason": "The passages do not provide information about FY2024, only FY2025 and FY2026."
+   },
+   {
+    "sentence": "Directional note: the margin was unchanged from FY2024 to FY2025 and fell in FY2026 versus FY2025 [NVDA-2026-01-25-7-0272].",
+    "reason": "The passages do not provide information about FY2024, only FY2025 and FY2026."
+   },
+   {
+    "sentence": "Material one-time items included an acquisition termination cost related to the Arm transaction recorded in fiscal year 2023, which impacted operating margin in prior periods [NVDA-2024-01-28-7-0293].",
+    "reason": "The passage does not mention the impact of the acquisition termination cost on operating margin in prior periods, only that it was recorded in fiscal year 2023."
+   },
+   {
+    "sentence": "Supporting detail: changes in revenue mix and cost structure\u2014higher cost of revenue and changing operating expenses\u2014were cited as contributors to the FY2026 margin outcome [NVDA-2026-01-25-7-0272].",
+    "reason": "The passage does not explicitly state that changes in revenue mix and cost structure were cited as contributors to the FY2026 margin outcome."
+   }
+  ]
+ },
+ {
+  "id": "d005",
+  "qualitative": 27,
+  "cited": 3,
+  "unsupported": [
+   {
+    "sentence": "Management commentary on cost leverage and compensation risks: [ADBE-2024-11-29-8-0298]",
+    "reason": "The passage discusses stock-based compensation costs, but does not mention cost leverage or compensation risks in the context described by the sentence."
+   }
+  ]
+ },
+ {
+  "id": "d006",
+  "qualitative": 12,
+  "cited": 9,
+  "unsupported": []
+ },
+ {
+  "id": "d007",
+  "qualitative": 12,
+  "cited": 7,
+  "unsupported": []
+ },
+ {
+  "id": "d008",
+  "qualitative": 19,
+  "cited": 13,
+  "unsupported": [
+   {
+    "sentence": "Key valuation inputs are sensitive to both operating expense run-rate (notably R&D) and volatility in non-operating items that impact GAAP net income [GOOGL-2023-12-31-8-0187] [L-2024-12-31-7-0150].",
+    "reason": "The passage does not mention all the key valuation inputs sensitive to operating expense run-rate and non-operating items."
+   }
+  ]
+ },
+ {
+  "id": "d009",
+  "qualitative": 13,
+  "cited": 9,
+  "unsupported": [
+   {
+    "sentence": "Reported results are consolidated across Amazon\u2019s businesses; drivers of margins typically reflect operating performance across segments and the effect of GAAP-recognized items and estimates [AMZN-2024-12-31-PRE-0271] [AMZN-2023-12-31-8-0143].",
+    "reason": "The sentence states that reported results are consolidated across Amazon's businesses and drivers of margins typically reflect operating performance across segments and the effect of GAAP-recognized i"
+   }
+  ]
+ },
+ {
+  "id": "d010",
+  "qualitative": 23,
+  "cited": 3,
+  "unsupported": [
+   {
+    "sentence": "Relevant excerpts cited where used below: [MSFT-2026-06-30-8-0180], [MSFT-2025-06-30-7-0142], [MSFT-2024-06-30-7-0167], [MSFT-2024-06-30-7-0158], [MSFT-2026-06-30-1A-0072], [MSFT-2026-06-30-1A-0089], [MSFT-2026-06-30-1A-0087]; and [GOOGL-2023-12-31-7-0123], [GOOGL-2023-12-31-7-0146], [GOOGL-2025-12-31-8-0308], [GOOGL-2024-12-31-1A-0054], [GOOGL-2025-12-31-1A-0051], [GOOGL-2025-12-31-1A-0060], [GOOGL-2025-12-31-1A-0067].",
+    "reason": "The cited passages are from Microsoft's 10-K filings, but the sentence mentions Alphabet's FY2025 filing, which is not supported by the provided passages."
+   },
+   {
+    "sentence": "See [GOOGL-2023-12-31-7-0146] and [GOOGL-2024-12-31-1A-0054] for guidance on pro forma adjustments at Alphabet.",
+    "reason": "The cited passages do not provide guidance on pro forma adjustments at Alphabet, as the passages are from Google's 10-K filings, but they do not specifically address pro forma adjustments."
+   },
+   {
+    "sentence": "[MSFT-2026-06-30-1A-0072], [MSFT-2026-06-30-1A-0089], [MSFT-2026-06-30-1A-0087] Alphabet\u2019s FY2025 filing flags higher infrastructure and regulatory costs, lease and liquidity-related risks, and evolving cyber/AI security threats that could pressure margins going forward.",
+    "reason": "The cited passages are from Microsoft's 10-K filings, but the sentence mentions Alphabet's FY2025 filing and flags specific risks, which is not supported by the provided passages from Microsoft."
+   }
+  ]
+ },
+ {
+  "id": "d011",
+  "qualitative": 21,
+  "cited": 13,
+  "unsupported": []
+ },
+ {
+  "id": "d012",
+  "qualitative": 18,
+  "cited": 9,
+  "unsupported": []
+ },
+ {
+  "id": "d013",
+  "qualitative": 6,
+  "cited": 2,
+  "unsupported": []
+ },
+ {
+  "id": "d014",
+  "qualitative": 14,
+  "cited": 9,
+  "unsupported": [
+   {
+    "sentence": "Disclosure and reconciliation: the filing includes related-party disclosures and references to proxy filings for items such as equity compensation that may affect operating expense recognition and the reconciliation of reported results [MS-2024-12-31-NA-0854].",
+    "reason": "The passage [MS-2024-12-31-NA-0854] does not provide sufficient information to support the statement about disclosure and reconciliation, as it only mentions the incorporation of information from the "
+   }
+  ]
+ },
+ {
+  "id": "d015",
+  "qualitative": 18,
+  "cited": 12,
+  "unsupported": [
+   {
+    "sentence": "Policyholders\u2019 benefits and changes in estimates of liabilities for future policy benefits materially influenced net income through adjustments in benefit expenses [PRU-2023-12-31-8-0560].",
+    "reason": "The cited passage [PRU-2023-12-31-8-0560] does not support the sentence as it refers to a different year and does not directly address the material influence on net income through adjustments in benef"
+   }
+  ]
+ },
+ {
+  "id": "d016",
+  "qualitative": 16,
+  "cited": 10,
+  "unsupported": []
+ },
+ {
+  "id": "d017",
+  "qualitative": 15,
+  "cited": 11,
+  "unsupported": [
+   {
+    "sentence": "Catastrophes/reserves: The disclosed materials attribute material factor status to underwriting-related items alongside the investment and tax items above, indicating underwriting and reserve developments also played a role in margin movements [CB-2024-12-31-16-0499].",
+    "reason": "The cited passage [CB-2024-12-31-16-0499] does not mention underwriting-related items as a material factor affecting margin movements."
+   }
+  ]
+ },
+ {
+  "id": "d018",
+  "qualitative": 16,
+  "cited": 8,
+  "unsupported": []
+ },
+ {
+  "id": "d019",
+  "qualitative": 27,
+  "cited": 18,
+  "unsupported": []
+ },
+ {
+  "id": "d020",
+  "qualitative": 16,
+  "cited": 11,
+  "unsupported": []
+ },
+ {
+  "id": "d021",
+  "qualitative": 17,
+  "cited": 12,
+  "unsupported": [
+   {
+    "sentence": "Chubb one-time items: integration expenses related to the acquisition of Cigna\u2019s Asia business are disclosed as non-recurring costs that impacted net income and were not allocated to segments, affecting FY2024 comparability versus other years [CB-2024-12-31-16-0469].",
+    "reason": "The cited passage [CB-2024-12-31-16-0469] does not support the statement about Chubb's one-time items, as it discusses integration expenses related to the acquisition of Cigna's Asia business, but doe"
+   }
+  ]
+ },
+ {
+  "id": "d024",
+  "qualitative": 10,
+  "cited": 7,
+  "unsupported": [
+   {
+    "sentence": "Additions: The three headings listed above are identified as new risk topics in the latest filing compared with the prior year [ADBE-2025-11-28-1A-0097] [ADBE-2025-11-28-1A-0075] [ADBE-2025-11-28-1A-0054].",
+    "reason": "The passages [ADBE-2025-11-28-1A-0097], [ADBE-2025-11-28-1A-0075], and [ADBE-2025-11-28-1A-0054] do not explicitly state that the three headings are new risk topics in the latest filing compared to th"
+   },
+   {
+    "sentence": "Credit facility and debt covenant disclosure: Addition of the covenant/capital-structure risk suggests heightened emphasis on balance-sheet and liquidity-related disclosure and potential increased focus on covenant monitoring in future filings [ADBE-2025-11-28-1A-0097].",
+    "reason": "The passage [ADBE-2025-11-28-1A-0097] discusses the restrictions and covenants related to senior unsecured notes, commercial paper program, and revolving credit agreement, but does not imply a heighte"
+   },
+   {
+    "sentence": "Channel and partner risk disclosure: The new distributor/partner termination risk indicates greater disclosure around third\u2011party relationships, contract terms, and attendant legal/reputational exposure [ADBE-2025-11-28-1A-0075].",
+    "reason": "The passage [ADBE-2025-11-28-1A-0075] mentions the risk of distributor or partner agreement termination, but does not indicate a greater disclosure around third-party relationships, contract terms, an"
+   },
+   {
+    "sentence": "Product commercialization and innovation risk disclosure: The new commercial-success dependency risk reflects emphasis on go\u2011to\u2011market execution, adoption, and technology risk for new or enhanced solutions, which may lead to expanded forward\u2011looking disclosure on product roadmaps and adoption metrics [ADBE-2025-11-28-1A-0054].",
+    "reason": "The passage [ADBE-2025-11-28-1A-0054] discusses the commercial success of new or enhanced solutions, but does not imply an emphasis on go-to-market execution, adoption, and technology risk, or suggest"
+   }
+  ]
+ },
+ {
+  "id": "d025",
+  "qualitative": 24,
+  "cited": 0,
+  "unsupported": []
+ },
+ {
+  "id": "d026",
+  "qualitative": 15,
+  "cited": 6,
+  "unsupported": []
+ },
+ {
+  "id": "d027",
+  "qualitative": 17,
+  "cited": 0,
+  "unsupported": []
+ }
+]

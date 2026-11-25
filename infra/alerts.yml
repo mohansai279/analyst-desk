@@ -1,0 +1,13 @@
+groups:
+  - name: analyst-desk
+    rules:
+      - alert: VerifiedShareBelow98
+        # share of drafted numbers that trace to an XBRL fact, over the last hour; the course requires an alert under 98%
+        expr: sum(increase(analyst_desk_numbers_total{verified="true"}[1h])) / sum(increase(analyst_desk_numbers_total[1h])) < 0.98
+        for: 1m
+        labels: {severity: page}
+        annotations: {summary: "Verified share of numbers fell below 98%"}
+      - alert: NotesBlockedSpike
+        expr: increase(analyst_desk_notes_total{status="blocked"}[1h]) > 10
+        labels: {severity: warn}
+        annotations: {summary: "Many notes blocked in the last hour (guard or publish gate)"}

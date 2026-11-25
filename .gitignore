@@ -1,0 +1,15 @@
+.env
+data/edgar_cache/
+data/portal/
+data/*.sqlite
+evals/heldout/
+__pycache__/
+.pytest_cache/
+*.egg-info/
+data/*.jsonl
+data/*.npy
+data/*.npz
+data/index/
+data/lessons*
+.venv/
+data/*.db

@@ -1,0 +1,36 @@
+# Single versioned config: model IDs, budgets, prompt version (capstone requirement).
+version: 1
+models:
+  supervisor: openai/gpt-5-mini        # stronger model for planner/lead; UNTESTED as coordinator, fall back to gpt-4.1-mini (worked in the lab)
+  specialist: openai/gpt-4.1-mini
+  judge: google/gemini-3.1-flash-lite  # different family from the agents
+  eval_judge: meta-llama/llama-3.3-70b-instruct   # scores prose support for ALL arms; different family from the critic's judge so the critic is not graded by itself
+  guard: meta-llama/llama-3.3-70b-instruct   # llama-guard-4 is NOT on the course key's model list; used as a prompted classifier
+  guard_llama: meta-llama/llama-guard-4-12b      # purpose-built safety classifier; availability on the shared key to be verified with scripts/check_models.py
+  guard_safeguard: openai/gpt-oss-safeguard-20b  # policy-following safety reasoner; we give it OUR policy as text
+  embeddings: openai/text-embedding-3-small  # alt on key: qwen/qwen3-embedding-8b
+openrouter_base_url: https://openrouter.ai/api/v1
+budget:
+  tokens_per_note: 200000
+  max_critic_rounds: 2
+edgar:
+  user_agent: "AnalystDesk capstone ampolumohansai0279@gmail.com"   # EDGAR requires contact details
+  max_rps: 8                                           # stay below 10 req/s
+  cache_dir: data/edgar_cache
+sandbox:
+  timeout_s: 10
+  allowed_imports: [pandas, numpy, math, statistics, json]
+portal:
+  db_path: data/portal/portal.db
+checkpoint_db: data/checkpoints.sqlite
+prompt_version: v0
+verified_share_alert_threshold: 0.98
+
+# Universe: 60 companies, two sectors. CIKs are resolved at pull time from SEC's company_tickers.json (cached),
+# so tickers that no longer resolve are reported instead of silently using a wrong CIK. Extend freely (up to ~100).
+companies:
+  tech: [MSFT, GOOGL, AAPL, AMZN, META, NVDA, ORCL, ADBE, CRM, CSCO, INTC, AMD, QCOM, TXN, IBM,
+         NOW, INTU, AMAT, MU, ADI, LRCX, KLAC, SNPS, CDNS, PANW, ANET, HPQ, DELL, NFLX, AVGO]
+  financials: [JPM, BAC, C, WFC, GS, MS, SCHW, BNY, USB, PNC, TFC, COF, AXP, BLK, SPGI,
+               MCO, CME, ICE, MET, PRU, AIG, CB, TRV, ALL, PGR, AFL, MRSH, AON, V, MA]
+filings_per_company: 3

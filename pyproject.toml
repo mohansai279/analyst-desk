@@ -1,0 +1,32 @@
+[project]
+name = "analyst-desk"
+version = "0.1.0"
+description = "Analyst Desk: cited equity research notes where every number traces to an XBRL fact"
+requires-python = ">=3.11"
+dependencies = [
+  "fastmcp>=2.0",
+  "langgraph>=0.2",
+  "langgraph-checkpoint-sqlite",
+  "langchain-mcp-adapters",
+  "langchain-openai",
+  "fastapi",
+  "uvicorn",
+  "httpx",
+  "pydantic>=2",
+  "pandas",
+  "rank-bm25",
+  "numpy",
+  "scipy",
+  "beautifulsoup4",
+  "lxml",
+  "pyyaml",
+  "prometheus-client",
+]
+
+[project.optional-dependencies]
+dev = ["pytest", "pytest-asyncio"]
+rerank = ["fastembed"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]

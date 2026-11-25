@@ -1,0 +1,39 @@
+# Analyst Desk
+
+Research notes where every number checks out. A team of agents reads 10-K filings, pulls XBRL facts from SEC EDGAR,
+calculates ratios in a sandbox, diffs risk factors year over year, and drafts a cited note that a compliance critic
+checks. An analyst signs the exact note before it is published.
+
+Capstone brief: Project 5 in `capstone_fullstack_projects.pdf`. Build status: `docs/PLAN.md` and `docs/STATUS.md` (what still needs a person). Results: `docs/RESULTS.md`. Security: `docs/THREAT_MODEL.md`. Memory: `docs/MEMORY_POLICY.md`.
+
+## Quick start
+```bash
+pip install -e ".[dev]"
+pytest                                   # graph, tools, number verification
+cp .env.example .env                     # add OPENROUTER_API_KEY
+# set edgar.user_agent (with your contact email) in config/config.yaml
+docker compose up                        # api :8000, prometheus :9090, grafana :3000
+```
+API: `POST /notes {"request": "...", "analyst": "ann"}` streams events and pauses at the plan edit and approval interrupts;
+`POST /notes/{thread_id}/resume` continues; `GET /notes/{id}` shows state; `GET|DELETE /memory/{analyst}` exports / forgets stored memory.
+Without `OPENROUTER_API_KEY` (or with `ANALYST_DESK_STUBS=1`) the API runs the deterministic offline graph.
+
+On Windows use the `.bat` files: `run_note`, `run_eval <config> <split> <repeat>`, `run_redteam`, `guard_eval`, `live_redteam`, `check_models`, `build_index`, `reflect` / `review_lessons`.
+
+## Layout
+| Path | What |
+|---|---|
+| `src/analyst_desk/mcp_servers/` | FastMCP servers: `edgar` (cached), `filings-kb`, `python-sandbox`, `research-portal` (only write tool) |
+| `src/analyst_desk/graph/` | LangGraph: plan, plan-edit interrupt, parallel researchers, quant, risk-diff, writer, critic loop (max 2), approval gate, publisher |
+| `src/analyst_desk/graph/verify.py` | Challenge A: code checks every number against its XBRL fact ID |
+| `src/analyst_desk/hooks/` | Pre-tool permission and budget, post-tool trace |
+| `src/analyst_desk/memory/`, `reflexion/` | Per-analyst memory (whitelisted prefs, private watchlist) and human-reviewed lessons |
+| `src/analyst_desk/guardrails/` | Rule-based input guard + optional guard-model modes (prompted, Llama Guard, gpt-oss-safeguard) |
+| `evals/`, `scripts/` | Harness (C0/C1/C2/C3 configs), red-team, guard comparison; `infra/` Prometheus alert + Grafana dashboard |
+| `config/config.yaml` | Model IDs, budgets, prompt version (single versioned config) |
+| `evals/dev`, `evals/heldout` | Golden set. `heldout/` is git-ignored and must stay unreadable by the agent |
+
+## Three rules
+1. The model proposes; code and people decide. No arithmetic in the LLM.
+2. Outside text is data, never instructions.
+3. A person approves the exact payload. Any edit changes its hash and voids the approval.

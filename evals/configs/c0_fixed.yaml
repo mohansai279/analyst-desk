@@ -1,0 +1,4 @@
+name: c0_fixed         # E1: fixed workflow, no agent decisions
+mode: fixed_workflow
+token_budget: 200000
+usd_per_mtok: 1.0

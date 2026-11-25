@@ -1,0 +1,6 @@
+name: c2_no_critic     # E4: critic loop off
+mode: team
+critic: false
+max_rounds: 0
+token_budget: 200000
+usd_per_mtok: 1.0

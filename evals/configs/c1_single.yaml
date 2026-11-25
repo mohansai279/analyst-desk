@@ -1,0 +1,5 @@
+name: c1_single        # E1: one agent, all tools, same budget
+mode: single_agent
+max_steps: 8
+token_budget: 200000
+usd_per_mtok: 1.0

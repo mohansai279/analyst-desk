@@ -1,0 +1,6 @@
+name: c2_team
+mode: team            # full team: planner, parallel researchers, quant, risk-diff, writer, critic loop
+critic: true
+max_rounds: 2
+token_budget: 200000
+usd_per_mtok: 1.0     # ASSUMPTION: blended price per million tokens; replace with the real OpenRouter rates before reporting cost
