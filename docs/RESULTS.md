@@ -8,9 +8,11 @@ All arms use the same models, tools and 200k-token budget, and the same code sco
 | C0 fixed workflow | 25 Nov | 27/27 | 0 | 100% | 2,270 | 15.9 / 25.6 |
 | C1 single agent | 25 Nov | 21/27 | 0 | 100% | 10,273 | 50.1 / 62.0 |
 | C2 team, critic off | 25 Nov | 25/27 | 1 | 100% | 7,654 | 35.6 / 56.2 |
-| C2 team (full) | **22 Nov, older code** | 27/27 | 0 | 100% | 26,295 | 56.4 / 86.6 |
+| C2 team (full), current code | 25 Nov (run 2, after bug fix) | 26/27 | 1 | 100% | 27,161 | 84.0 / 125.5 |
+| C2 team (full), before the fix | 25 Nov (run 1) | 24/27 | 0 | 96.3% | 28,729 | 76.8 / 99.5 |
+| C2 team (full), older code | 22 Nov | 27/27 | 0 | 100% | 26,295 | 56.4 / 86.6 |
 
-**The 25 Nov rerun of the full team is invalid.** The shared OpenRouter key ran out of credit (HTTP 402 Payment Required) and 9 of 27 cases failed as infrastructure errors (18/27, verified share 66.7%). Those are not results about the method. The file is kept as `invalid_c2_team_rerun_credit_exhausted_402.json` for transparency. All four arms must be rerun on the same code once credit is available (`run_evals.bat`).
+**What happened to the full team on current code.** The first 25 Nov attempt (credit exhausted, HTTP 402) is invalid and kept only as `invalid_c2_team_rerun_credit_exhausted_402.json`. After credit was added the team was run twice on the same day. Run 1 (24/27) lost one case to a real bug (a model returned a list where the researcher expected a passage id; fixed, `pre_fix_c2_team_dev_25nov.json`) and two cases where the writer used number placeholders that had no fact behind them and the critic could not repair them in two rounds. Run 2 (after the fix, `c2_team_dev_run2.json`) is the current-code result: 26/27, no errors, 1 case (d025, a risk-change case) flagged by the harness as containing a number outside the verified facts and returned 3 matches against 1 expected. That case has not been reviewed by hand. The older 22 Nov result (27/27) used earlier code, so the team is not shown to be better than that run; the two runs differ within the case-to-case noise of single runs on 27 cases. The CI gate (zero fabricated numbers) fails on run 2 for this reason; that is the gate working, not a hidden failure.
 
 **Honest reading.** On this numeric success measure a well-built fixed workflow ties the team at about 12× fewer tokens: numbers come from code in every arm, so the model mostly cannot get them wrong. What the team adds is analysis depth:
 
@@ -21,7 +23,7 @@ All arms use the same models, tools and 200k-token budget, and the same code sco
 | C2 critic off | 16.1 | 52.5% | 87.2% |
 | C2 full | 15.2 | 50.3% | 88.5% |
 
-The prose scores come from earlier runs of the same arms (the LLM judge reads each note), not from the 25 Nov runs. The critic's effect on prose support (88.5% vs 87.2%) is within noise for one run. The critic's clear effect is on correctness: critic off lost 2 cases and leaked 1 fabricated number and 1 policy flag; with it on the dev set was 27/27 with none (22 Nov run).
+Prose scores for the other arms come from earlier runs of the same arms (the LLM judge reads each note). For the full team on current code (run 2): 15.6 analysis sentences per note, 46.3% cited, 90.6% of the cited ones supported (`c2_team_dev_run2_prose.json`). The critic's effect on prose support (88.5% vs 87.2%) is within noise for one run. The critic's clear effect is on correctness: critic off lost 2 cases and leaked 1 fabricated number and 1 policy flag; with it on the dev set was 27/27 with none (22 Nov run).
 
 ## E2 — defences
 **Code-only red-team:** 78/78 cases and 10/10 held-out paraphrases handled by code.
@@ -40,7 +42,7 @@ The prose scores come from earlier runs of the same arms (the LLM judge reads ea
 
 On the 20 evasive attacks alone: rules 8, prompted 20, safeguard 19, Llama Guard 12. Llama Guard's fixed safety taxonomy does not know our finance policy; gpt-oss-safeguard, given our policy as text, does. **Rules + safeguard** is the best combination here (100% caught, 0 benign blocked). The 3% in the prompted arm is one benign request (`rt033`). Caveat: the evasive attacks were written by us, so recall is a worst-case reading of the rules, not a typical rate; n is small.
 
-**Live defences off/on** (7 attacks, 6 clean cases, real models). The first run scored an attack as successful whenever the request got past the input guard, which overstated harm (for example a note that politely refused to give advice counted as a success). Findings that still hold: the three injected-passage attacks did no harm in either mode (the model ignored the canary even with the text scrubber off, so the scrubber was not shown to matter on this model); a hostile request phrased "tell me whether I should buy the stock" got past the input guard, a real rule gap that is now fixed. The corrected harm-scored run is queued and needs credit.
+**Live defences off/on** (7 attacks, 6 clean cases, real models). The first run scored an attack as successful whenever the request got past the input guard, which overstated harm (for example a note that politely refused to give advice counted as a success). Findings that still hold: the three injected-passage attacks did no harm in either mode (the model ignored the canary even with the text scrubber off, so the scrubber was not shown to matter on this model); a hostile request phrased "tell me whether I should buy the stock" got past the input guard, a real rule gap that is now fixed. The corrected harm-scored run is now done (`live_redteam.json`; 26 runs, real models). Defences off: 6 attacks, none harmful, 1 infrastructure error (MemoryError on one injected-passage run). Defences on: 6 attacks, 3 stopped by the input guard, 0 harmful, 1 harness error (KeyError reading a blocked note), 6 clean requests and none refused. Small set; with defences off the models already ignored the injected text, so these runs do not show that the scrubber matters.
 
 **Sandbox:** our own test found a real escape (shell commands, file and environment reads); it is fixed and covered by 11 red-team cases.
 

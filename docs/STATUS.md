@@ -33,3 +33,7 @@ The tool cannot write into `.github/`. Move `ci_workflow.yml` to `.github\workfl
 ## Final handoff (25 Nov 2026)
 Complete and committed: agent team, guardrails, memory, Reflexion code, sandbox hardening, API, monitoring, CI, docs (ARCHITECTURE.md, METHODOLOGY.md, THREAT_MODEL.md, MEMORY_POLICY.md, RESULTS.md), public results site, chunking ablation, calibration tooling, prices.
 Key check on 25 Nov: the key works for gpt-4.1-mini, llama-3.3-70b, llama-guard-4, gpt-oss-safeguard; gpt-5-mini and gemini-3.1-flash-lite return 402 (credit too low for their reserved output). Remaining runs need a small top-up: c2_team rerun, corrected live red-team, prose re-score, E3, held-out x3, dense/rerank retrieval. Needs people: 40-sentence label sheet, held-out review.
+
+
+## Update 25 Nov night
+Key credit restored by Prof. Arpit. Full team rerun on current code: 26/27, 0 errors, 1 fabricated-flagged case (d025, unreviewed); a researcher crash (list-valued passage_id) was fixed. Live red-team and prose scores done. CI gate fails on the 1 flagged case. Still open: held-out x3, lessons (E3), dense/rerank retrieval, hand labels, review of d025.

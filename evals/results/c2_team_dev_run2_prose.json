@@ -1,0 +1,228 @@
+[
+ {
+  "id": "d001",
+  "qualitative": 14,
+  "cited": 9,
+  "unsupported": []
+ },
+ {
+  "id": "d002",
+  "qualitative": 12,
+  "cited": 9,
+  "unsupported": []
+ },
+ {
+  "id": "d003",
+  "qualitative": 12,
+  "cited": 10,
+  "unsupported": [
+   {
+    "sentence": "AWS and other segments: Technology and infrastructure expenses are reported as impacting the business and influence consolidated operating margin dynamics; the passages do not specify allocation mechanics across segments [AMZN-2023-12-31-7-0102].",
+    "reason": "The cited passage does not specifically discuss the allocation mechanics of technology and infrastructure expenses across segments."
+   }
+  ]
+ },
+ {
+  "id": "d004",
+  "qualitative": 7,
+  "cited": 0,
+  "unsupported": []
+ },
+ {
+  "id": "d005",
+  "qualitative": 15,
+  "cited": 10,
+  "unsupported": [
+   {
+    "sentence": "Directional pattern: operating margin fell from FY2023 to FY2024, then rose to FY2025 (see detailed data below) [ADBE-2023-12-01-8-0193] [ADBE-2025-11-28-8-0202].",
+    "reason": "The passage does not provide a comparison of operating margins for FY2023, FY2024, and FY2025."
+   },
+   {
+    "sentence": "Reported margins correspond to the above data and show the decline from FY2023 to FY2024 and the subsequent increase into FY2025 [ADBE-2023-12-01-8-0193] [ADBE-2025-11-28-8-0202].",
+    "reason": "The passage does not provide data for FY2024, and the decline and subsequent increase in reported margins cannot be confirmed."
+   },
+   {
+    "sentence": "Management attributes revenue and margin contribution to growth in the Subscription segment, which primarily supported revenue and operating margin expansion into FY2025 [ADBE-2025-11-28-8-0202].",
+    "reason": "The passage does not provide information about revenue and margin contribution or the impact of the Subscription segment on operating margin expansion in FY2025."
+   },
+   {
+    "sentence": "The reported data show a decline in operating margin from FY2023 to FY2024 followed by an increase into FY2025 based on the margins and supporting income/revenue figures above [ADBE-2023-12-01-8-0193] [ADBE-2025-11-28-8-0202].",
+    "reason": "The passage does not provide data for FY2024, making it impossible to confirm the decline and subsequent increase in operating margin."
+   }
+  ]
+ },
+ {
+  "id": "d006",
+  "qualitative": 13,
+  "cited": 9,
+  "unsupported": [
+   {
+    "sentence": "Stock-based compensation was identified as a material adjustment affecting operating margins in the financial reconciliation [QCOM-2025-09-28-16-0072].",
+    "reason": "The cited passage [QCOM-2025-09-28-16-0072] does not support the statement about stock-based compensation being identified as a material adjustment affecting operating margins in the financial reconci"
+   }
+  ]
+ },
+ {
+  "id": "d007",
+  "qualitative": 15,
+  "cited": 7,
+  "unsupported": []
+ },
+ {
+  "id": "d008",
+  "qualitative": 12,
+  "cited": 0,
+  "unsupported": []
+ },
+ {
+  "id": "d009",
+  "qualitative": 18,
+  "cited": 10,
+  "unsupported": [
+   {
+    "sentence": "Total revenues increased year-over-year across the three fiscal years [AMZN-2023-12-31-7-0103].",
+    "reason": "The cited passage does not provide information about total revenues."
+   },
+   {
+    "sentence": "Revenue growth was sustained year-over-year, supporting scale benefits, while margin outcomes were influenced by mix shifts and expense phasing as noted above [AMZN-2023-12-31-7-0103] [AMZN-2024-12-31-7-0102] [AMZN-2025-12-31-7-0104].",
+    "reason": "The cited passages do not provide information about revenue growth or margin outcomes."
+   }
+  ]
+ },
+ {
+  "id": "d010",
+  "qualitative": 17,
+  "cited": 14,
+  "unsupported": [
+   {
+    "sentence": "Microsoft discusses increased investments in sales and marketing, research and development, product support infrastructure, and advanced technology areas including cloud and AI training infrastructure as business\u2011segment trends that affect operating margin [MSFT-2026-06-30-7-0166].",
+    "reason": "The cited passage [MSFT-2026-06-30-7-0166] does not mention operating margin or business-segment trends that affect operating margin, which does not support the statement."
+   },
+   {
+    "sentence": "Microsoft prior\u2011period recast / comparability note: [MSFT-2024-06-30-8-0207]",
+    "reason": "The cited passage [MSFT-2024-06-30-8-0207] does not provide a prior-period recast or comparability note, which does not support the statement."
+   }
+  ]
+ },
+ {
+  "id": "d011",
+  "qualitative": 25,
+  "cited": 16,
+  "unsupported": [
+   {
+    "sentence": "Primary sources: company filings and the passages cited below: [NVDA-2026-01-25-15-0050], [NVDA-2024-01-28-15-0160], [NVDA-2024-01-28-7-0283], [NVDA-2025-01-26-7-0270], [AMZN-2025-12-31-8-0134], [AMZN-2024-12-31-8-0136], [AMZN-2023-12-31-8-0144], [AMZN-2024-12-31-8-0145].",
+    "reason": "The sentence does not provide a clear statement that can be verified by the cited passages."
+   },
+   {
+    "sentence": "The cited passages did not disclose changes in accounting policies or presentation that materially affect year-over-year comparability [AMZN-2024-12-31-8-0145].",
+    "reason": "The cited passage [AMZN-2024-12-31-8-0145] does disclose changes in accounting policies or presentation that could affect year-over-year comparability, specifically the change in useful life of certai"
+   },
+   {
+    "sentence": "NVIDIA note on accounting policies and comparability: [NVDA-2025-01-26-7-0270].",
+    "reason": "The cited passage [NVDA-2025-01-26-7-0270] does not provide information on accounting policies and comparability."
+   }
+  ]
+ },
+ {
+  "id": "d012",
+  "qualitative": 20,
+  "cited": 12,
+  "unsupported": []
+ },
+ {
+  "id": "d013",
+  "qualitative": 11,
+  "cited": 0,
+  "unsupported": []
+ },
+ {
+  "id": "d014",
+  "qualitative": 11,
+  "cited": 1,
+  "unsupported": []
+ },
+ {
+  "id": "d015",
+  "qualitative": 14,
+  "cited": 8,
+  "unsupported": []
+ },
+ {
+  "id": "d016",
+  "qualitative": 21,
+  "cited": 0,
+  "unsupported": []
+ },
+ {
+  "id": "d017",
+  "qualitative": 10,
+  "cited": 6,
+  "unsupported": []
+ },
+ {
+  "id": "d018",
+  "qualitative": 14,
+  "cited": 2,
+  "unsupported": []
+ },
+ {
+  "id": "d019",
+  "qualitative": 14,
+  "cited": 10,
+  "unsupported": []
+ },
+ {
+  "id": "d020",
+  "qualitative": 18,
+  "cited": 10,
+  "unsupported": []
+ },
+ {
+  "id": "d021",
+  "qualitative": 20,
+  "cited": 9,
+  "unsupported": [
+   {
+    "sentence": "The fiscal year end date used in Chubb filings is December year\u2011end for each year, relevant for period comparability [CB-2025-12-31-16-0137].",
+    "reason": "The passage [CB-2025-12-31-16-0137] only provides financial data for the year 2023 and does not mention the fiscal year end date or its relevance for period comparability."
+   },
+   {
+    "sentence": "Chubb\u2019s fiscal year alignment is consistent (December year\u2011end) across the period, as noted in filings [CB-2025-12-31-16-0137].",
+    "reason": "The passage [CB-2025-12-31-16-0137] does not discuss Chubb's fiscal year alignment or its consistency across the period."
+   }
+  ]
+ },
+ {
+  "id": "d024",
+  "qualitative": 21,
+  "cited": 3,
+  "unsupported": []
+ },
+ {
+  "id": "d025",
+  "qualitative": 12,
+  "cited": 6,
+  "unsupported": []
+ },
+ {
+  "id": "d026",
+  "qualitative": 18,
+  "cited": 4,
+  "unsupported": []
+ },
+ {
+  "id": "d027",
+  "qualitative": 25,
+  "cited": 15,
+  "unsupported": [
+   {
+    "sentence": "Related committee oversight updates from prior filings are referenced [MA-2023-12-31-1C-0133].",
+    "reason": "The passage [MA-2023-12-31-1C-0133] is not provided in the context, but it seems to be about committee oversight updates, which is not directly related to the sentence."
+   },
+   {
+    "sentence": "Reordering/severity: the provided passages indicate added topics but do not provide clear evidence of systematic reordering or explicit changes in assessed severity or likelihood beyond the inclusion of the new topics [MA-2024-12-31-1A-0126].",
+    "reason": "The passage [MA-2024-12-31-1A-0126] does not provide clear evidence of systematic reordering or explicit changes in assessed severity or likelihood."
+   }
+  ]
+ }
+]
