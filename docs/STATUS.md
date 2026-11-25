@@ -28,3 +28,8 @@ The tool cannot write into `.github/`. Move `ci_workflow.yml` to `.github\workfl
 * Risk-change cases are scored by code on structure and citation, not against hand-labelled "true new risks" (needs ~10 labelled company-years).
 * The E4 chunking ablation (table-aware vs plain text) is not run.
 * Sandbox memory cap is Unix-only; on Windows only the time limit and blocked network apply (the container in compose enforces `mem_limit: 1g`).
+
+
+## Final handoff (25 Nov 2026)
+Complete and committed: agent team, guardrails, memory, Reflexion code, sandbox hardening, API, monitoring, CI, docs (ARCHITECTURE.md, METHODOLOGY.md, THREAT_MODEL.md, MEMORY_POLICY.md, RESULTS.md), public results site, chunking ablation, calibration tooling, prices.
+Key check on 25 Nov: the key works for gpt-4.1-mini, llama-3.3-70b, llama-guard-4, gpt-oss-safeguard; gpt-5-mini and gemini-3.1-flash-lite return 402 (credit too low for their reserved output). Remaining runs need a small top-up: c2_team rerun, corrected live red-team, prose re-score, E3, held-out x3, dense/rerank retrieval. Needs people: 40-sentence label sheet, held-out review.

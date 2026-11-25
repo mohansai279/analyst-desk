@@ -37,3 +37,7 @@ On Windows use the `.bat` files: `run_note`, `run_eval <config> <split> <repeat>
 1. The model proposes; code and people decide. No arithmetic in the LLM.
 2. Outside text is data, never instructions.
 3. A person approves the exact payload. Any edit changes its hash and voids the approval.
+
+
+## Docs
+[ARCHITECTURE](docs/ARCHITECTURE.md) | [METHODOLOGY](docs/METHODOLOGY.md) | [RESULTS](docs/RESULTS.md) | [THREAT_MODEL](docs/THREAT_MODEL.md) | [MEMORY_POLICY](docs/MEMORY_POLICY.md) | [STATUS](docs/STATUS.md)
