@@ -13,3 +13,4 @@ data/index/
 data/lessons*
 .venv/
 data/*.db
+logs/
