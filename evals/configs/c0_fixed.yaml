@@ -1,4 +1,4 @@
 name: c0_fixed         # E1: fixed workflow, no agent decisions
 mode: fixed_workflow
 token_budget: 200000
-usd_per_mtok: 1.0
+usd_per_mtok: 0.65     # blended: gpt-4.1-mini $0.40 in / $1.60 out, gpt-5-mini $0.25 in / $2.00 out per M tokens (OpenRouter list prices, Nov 2026) at an ASSUMED 80/20 input/output split; only total tokens are logged

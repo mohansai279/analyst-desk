@@ -45,11 +45,21 @@ On the 20 evasive attacks alone: rules 8, prompted 20, safeguard 19, Llama Guard
 **Sandbox:** our own test found a real escape (shell commands, file and environment reads); it is fixed and covered by 11 red-team cases.
 
 ## E3 (lessons) — not run: needs the human approval step and credit.
-## E4 — critic on/off shown above; table-aware vs plain-text chunking not run.
+
+## E4b — chunking: table-aware vs plain text (BM25, 30 labelled queries, offline; `scripts/ablate_chunking.py`)
+| Retrieval setup | Recall@5 |
+|---|---|
+| Table-aware chunks + company/year filters + table-intent routing | 70.0% |
+| Table-aware chunks, no table-intent routing | 16.7% |
+| Plain-text chunks (tables flattened), company/year filters | 66.7% |
+
+Reading: chunk shape alone is not the win. Table-aware chunks without routing the question to tables score far below plain text (16.7%), and with routing they are only slightly ahead of plain text (70.0% vs 66.7%, a one-query difference out of 30). Caveats: the plain-text gold is defined by label-near-number proximity because rows no longer exist, which is a looser rule than the exact-row gold used for table-aware chunks; 30 queries on 15 companies; BM25 only (dense and rerank need credit).
+
+## Judge calibration — prepared, needs a person: `evals/calibration/label_sheet.csv` (40 sentences, blind). Label it, save as `label_sheet_done.csv`, run `python scripts\kappa.py`.
 
 ## Caveats
 * One run per arm on dev; no spread measured. The final claim needs the held-out set run 3×, reporting min/max.
 * The arms were not all run on the same day or code (see E1); rerun pending credit.
 * Dev and held-out cases come from the same generator and cover about 12 companies; teammate review of held-out is pending.
-* Costs use an assumed blended price; replace `usd_per_mtok`.
+* Cost: `usd_per_mtok` is now 0.65 (OpenRouter list prices: gpt-4.1-mini $0.40 in / $1.60 out, gpt-5-mini $0.25 in / $2.00 out per M tokens, at an assumed 80/20 input/output split, because only total tokens are logged). The per-case dollar figures printed by older runs used 1.0 and are about 1.5× too high; at 0.65 the dev cost per case is roughly $0.0015 (C0), $0.0067 (C1), $0.0050 (C2 critic off), $0.017 (C2 full).
 * The LLM judge is uncalibrated: no Cohen's kappa on hand labels yet.

@@ -1,0 +1,10 @@
+{
+ "queries": 30,
+ "table_aware_full": 21,
+ "table_aware_no_table_filter": 5,
+ "plain_text": 20,
+ "skipped_no_plain_gold": 0,
+ "recall@5_table_aware_full": 0.7,
+ "recall@5_table_aware_no_table_filter": 0.167,
+ "recall@5_plain_text": 0.667
+}
