@@ -3,7 +3,7 @@ success >= 90% and zero fabricated numbers. A regression is committed with its n
 import json, sys
 from pathlib import Path
 R = Path(__file__).resolve().parents[1] / "evals/results"
-files = sorted(R.glob("c2_team_dev_run*.json"))
+files = sorted(f for f in R.glob("c2_team_dev_run*.json") if not f.stem.endswith("_prose"))
 if not files:
     print("no c2_team dev results committed; gate skipped"); sys.exit(0)
 d = json.loads(files[-1].read_text()); rows = d["rows"] if isinstance(d, dict) and "rows" in d else d

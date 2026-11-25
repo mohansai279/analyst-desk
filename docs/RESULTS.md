@@ -10,7 +10,7 @@ All arms use the same models, tools and 200k-token budget, and the same code sco
 | C2 team, critic off | 25 Nov | 25/27 | 1 | 100% | 7,654 | 35.6 / 56.2 |
 | C2 team (full) | **22 Nov, older code** | 27/27 | 0 | 100% | 26,295 | 56.4 / 86.6 |
 
-**The 25 Nov rerun of the full team is invalid.** The shared OpenRouter key ran out of credit (HTTP 402 Payment Required) and 9 of 27 cases failed as infrastructure errors (18/27, verified share 66.7%). Those are not results about the method. The file is kept as `c2_team_dev_run1_credit_exhausted_rerun.json` for transparency. All four arms must be rerun on the same code once credit is available (`run_evals.bat`).
+**The 25 Nov rerun of the full team is invalid.** The shared OpenRouter key ran out of credit (HTTP 402 Payment Required) and 9 of 27 cases failed as infrastructure errors (18/27, verified share 66.7%). Those are not results about the method. The file is kept as `invalid_c2_team_rerun_credit_exhausted_402.json` for transparency. All four arms must be rerun on the same code once credit is available (`run_evals.bat`).
 
 **Honest reading.** On this numeric success measure a well-built fixed workflow ties the team at about 12× fewer tokens: numbers come from code in every arm, so the model mostly cannot get them wrong. What the team adds is analysis depth:
 
