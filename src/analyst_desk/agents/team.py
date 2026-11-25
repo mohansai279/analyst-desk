@@ -98,7 +98,8 @@ class Team:
         except BudgetExceeded:
             r = {}
         items = [{"claim": str(f["claim"]), "passage_id": f["passage_id"]} for f in r.get("findings", [])
-                 if isinstance(f, dict) and f.get("passage_id") in seen and f.get("claim")]      # drop invented IDs
+                 # if isinstance(f, dict) and f.get("passage_id") in seen and f.get("claim")]      # drop invented IDs (legacy: a list-valued passage_id crashed here, d004)
+                 if isinstance(f, dict) and isinstance(f.get("passage_id"), str) and f.get("passage_id") in seen and f.get("claim")]      # drop invented IDs
         return {"findings": [{"company": c, "items": items}]}
 
     # ---------- risk diff ----------

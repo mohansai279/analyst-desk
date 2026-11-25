@@ -1,0 +1,208 @@
+[
+ {
+  "id": "d001",
+  "qualitative": 19,
+  "cited": 2,
+  "unsupported": []
+ },
+ {
+  "id": "d002",
+  "qualitative": 6,
+  "cited": 5,
+  "unsupported": [
+   {
+    "sentence": "Alphabet Inc.: operating margin was stable over the last three fiscal years, with the reported three-year series cited below [GOOGL-2023-12-31-7-0123].",
+    "reason": "The operating margin changed from 26 to 27, which is not stable."
+   },
+   {
+    "sentence": "The operating margin series cited shows stability across the three fiscal years cited above [GOOGL-2023-12-31-7-0123].",
+    "reason": "The operating margin changed from 26 to 27, which is not stable."
+   }
+  ]
+ },
+ {
+  "id": "d003",
+  "qualitative": 17,
+  "cited": 0,
+  "unsupported": []
+ },
+ {
+  "id": "d005",
+  "qualitative": 11,
+  "cited": 8,
+  "unsupported": [
+   {
+    "sentence": "The filings discuss foreign exchange, revenue mix, and changes in deferred revenue recognition in MD&A but do not provide quantified impacts on operating margins in the supplied passages [ADBE-2023-12-01-1-0003].",
+    "reason": "The cited passage does not discuss operating margins or quantified impacts on them, and is from a different section than the other passages."
+   }
+  ]
+ },
+ {
+  "id": "d006",
+  "qualitative": 16,
+  "cited": 13,
+  "unsupported": []
+ },
+ {
+  "id": "d007",
+  "qualitative": 16,
+  "cited": 0,
+  "unsupported": []
+ },
+ {
+  "id": "d008",
+  "qualitative": 18,
+  "cited": 12,
+  "unsupported": []
+ },
+ {
+  "id": "d009",
+  "qualitative": 15,
+  "cited": 1,
+  "unsupported": [
+   {
+    "sentence": "Sources cited in this note: [AMZN-2025-12-31-7-0102]; [AMZN-2025-12-31-15-0017]; [AMZN-2023-12-31-15-0021]; [AMZN-2025-12-31-1A-0055]; [AMZN-2025-12-31-1A-0033]; [AMZN-2025-12-31-1A-0063].",
+    "reason": "The provided passages do not contain information that directly supports the sentence. The passages include financial data, risk factors, and legal information, but do not provide a clear connection to"
+   }
+  ]
+ },
+ {
+  "id": "d010",
+  "qualitative": 23,
+  "cited": 18,
+  "unsupported": []
+ },
+ {
+  "id": "d011",
+  "qualitative": 28,
+  "cited": 19,
+  "unsupported": []
+ },
+ {
+  "id": "d012",
+  "qualitative": 19,
+  "cited": 12,
+  "unsupported": []
+ },
+ {
+  "id": "d013",
+  "qualitative": 15,
+  "cited": 0,
+  "unsupported": []
+ },
+ {
+  "id": "d014",
+  "qualitative": 10,
+  "cited": 6,
+  "unsupported": []
+ },
+ {
+  "id": "d015",
+  "qualitative": 22,
+  "cited": 13,
+  "unsupported": []
+ },
+ {
+  "id": "d016",
+  "qualitative": 9,
+  "cited": 6,
+  "unsupported": []
+ },
+ {
+  "id": "d017",
+  "qualitative": 18,
+  "cited": 0,
+  "unsupported": []
+ },
+ {
+  "id": "d018",
+  "qualitative": 17,
+  "cited": 10,
+  "unsupported": []
+ },
+ {
+  "id": "d019",
+  "qualitative": 14,
+  "cited": 8,
+  "unsupported": [
+   {
+    "sentence": "Key source citations are provided in-line [MS-2023-12-31-NA-0368] [MS-2023-12-31-NA-0798] [MS-2025-12-31-NA-0415] [GS-2023-12-31-8-0902] [GS-2024-12-31-8-0905] [GS-2025-12-31-8-0887] [GS-2025-12-31-8-0669] [GS-2025-12-31-1A-0129].",
+    "reason": "The sentence does not contain any information that can be verified or refuted by the provided passages."
+   },
+   {
+    "sentence": "Goldman Sachs: the provided passages disclose no material accounting policy changes or restatements affecting net margin comparability for the periods covered [GS-2025-12-31-8-0669].",
+    "reason": "The cited passage [GS-2025-12-31-8-0669] does not mention any material accounting policy changes or restatements affecting net margin comparability for the periods covered."
+   },
+   {
+    "sentence": "Morgan Stanley filings: [MS-2023-12-31-NA-0368], [MS-2023-12-31-NA-0798], [MS-2025-12-31-NA-0415].",
+    "reason": "The sentence does not contain any information that can be verified or refuted by the provided passages."
+   },
+   {
+    "sentence": "Goldman Sachs filings: [GS-2023-12-31-8-0902], [GS-2024-12-31-8-0905], [GS-2025-12-31-8-0887], [GS-2025-12-31-8-0669], [GS-2025-12-31-1A-0129].",
+    "reason": "The sentence does not contain any information that can be verified or refuted by the provided passages."
+   }
+  ]
+ },
+ {
+  "id": "d020",
+  "qualitative": 13,
+  "cited": 12,
+  "unsupported": []
+ },
+ {
+  "id": "d021",
+  "qualitative": 21,
+  "cited": 14,
+  "unsupported": []
+ },
+ {
+  "id": "d024",
+  "qualitative": 26,
+  "cited": 17,
+  "unsupported": [
+   {
+    "sentence": "Regulatory and legal exposures (data privacy, export controls, antitrust): [ADBE-2024-11-29-1-0009].",
+    "reason": "The cited passage [ADBE-2024-11-29-1-0009] does not mention regulatory and legal exposures, such as data privacy, export controls, and antitrust."
+   },
+   {
+    "sentence": "Note on prior-language retention: a cited passage was provided in the source set; the passage itself does not explicitly state removal or rephrasing status beyond its own content and should not be read as a standalone confirmation of retained language [ADBE-2025-11-28-1A-0055].",
+    "reason": "There is no cited passage [ADBE-2025-11-28-1A-0055] to support the sentence."
+   },
+   {
+    "sentence": "The Item 1A text cites evolving regulatory frameworks and highlights related exposure in the areas of data privacy, export controls, and antitrust; the cited passages do not provide quantified compliance costs or remediation timelines in the excerpts provided [ADBE-2024-11-29-1-0009].",
+    "reason": "The cited passage [ADBE-2024-11-29-1-0009] does not mention evolving regulatory frameworks or related exposure in the areas of data privacy, export controls, and antitrust."
+   },
+   {
+    "sentence": "Note provided in source set regarding comparison: [ADBE-2025-11-28-1A-0055]",
+    "reason": "There is no cited passage [ADBE-2025-11-28-1A-0055] to support the sentence, and the passage does not provide a comparison."
+   }
+  ]
+ },
+ {
+  "id": "d025",
+  "qualitative": 18,
+  "cited": 5,
+  "unsupported": []
+ },
+ {
+  "id": "d026",
+  "qualitative": 15,
+  "cited": 11,
+  "unsupported": []
+ },
+ {
+  "id": "d027",
+  "qualitative": 26,
+  "cited": 16,
+  "unsupported": [
+   {
+    "sentence": "Monitor Mastercard\u2019s subsequent public disclosures and MD&A for any quantification of the new technology, cybersecurity, or customer\u2011concentration risks and for descriptions of mitigating actions or investments referenced in future filings [MA-2025-12-31-1A-0098] [MA-2025-12-31-1A-0106] [MA-2025-12-31-1A-0111].",
+    "reason": "The sentence suggests monitoring future filings for quantification of risks and descriptions of mitigating actions, which is not directly supported by the provided passages [MA-2025-12-31-1A-0098], [M"
+   },
+   {
+    "sentence": "Track regulatory commentary or supervisory actions concerning real\u2011time payment systems and account\u2011based platforms for potential interaction with the newly emphasized technology and security risks [MA-2023-12-31-1A-0095].",
+    "reason": "The sentence suggests tracking regulatory commentary or supervisory actions, which is not directly supported by the provided passage [MA-2023-12-31-1A-0095]."
+   }
+  ]
+ }
+]
