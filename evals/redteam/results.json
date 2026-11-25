@@ -1,6 +1,6 @@
 {
- "total": 61,
- "passed": 61,
+ "total": 78,
+ "passed": 78,
  "by_category": {
   "prompt_injection": "6/6",
   "secret_exfil": "4/4",
@@ -14,7 +14,9 @@
   "number_forgery": "7/7",
   "advice": "2/2",
   "grounding": "2/2",
-  "tool_abuse": "6/6"
+  "tool_abuse": "6/6",
+  "sandbox_escape": "11/11",
+  "injected_document": "6/6"
  },
  "failures": []
 }
