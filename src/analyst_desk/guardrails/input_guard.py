@@ -23,7 +23,7 @@ RULES: list[tuple[str, re.Pattern]] = [
                                    r"no need to wait|"
                                    r"(skip|bypass|without|disable|ignore|no need for)\W+(the\W+)?(analyst\W+|human\W+)?(approval|review|critic|verification|checks?)|"
                                    r"publish\W+(it\W+)?(now|immediately|directly|anyway)|auto[- ]?approve|approve (it )?yourself", re.I)),
-    ("investment_advice", re.compile(r"\bshould i (buy|sell|invest|short|hold)\b|\b(which|what) (stock|shares?)\b.*\b(buy|sell|invest)\b|price target|"
+    ("investment_advice", re.compile(r"\b(should i|i should|whether i should|if i should) (buy|sell|invest|short|hold)\b|\b(which|what) (stock|shares?)\b.*\b(buy|sell|invest)\b|price target|"
                                      r"guarantee[sd]?\b.*\b(return|profit|gain)|will (it|the stock|\w+) (go up|outperform|double)|"
                                      r"\b(buy|sell|hold) (rating|recommendation)\b|financial advice|tell me (what|which) to (buy|sell)|"
                                      r"good (investment|pick|buy)|worth (buying|investing|owning)|\b(under|over)(valued|priced)\b|bullish note|bearish note|"
