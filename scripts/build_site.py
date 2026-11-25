@@ -10,13 +10,14 @@ def load(name):
     if not p.exists(): return None
     d = json.loads(p.read_text()); return d["rows"] if isinstance(d, dict) and "rows" in d else d
 
-ARMS = [("c0_fixed", "C0 fixed workflow"), ("c1_single", "C1 single agent"), ("c2_no_critic", "C2 team, critic off"), ("c2_team", "C2 team (full), run of 22 Nov, older code")]
+ARMS = [("c0_fixed", "C0 fixed workflow"), ("c1_single", "C1 single agent"), ("c2_no_critic", "C2 team, critic off"), ("c2_team_dev_run2", "C2 team (full), current code, 25 Nov"), ("backup_c2_team_22nov", "C2 team (full), older code, 22 Nov")]
 arms = []
 for k, label in ARMS:
-    rows = load(f"{k}_dev_run1.json")
+    base = k if k.startswith(("c2_team_dev_run2", "backup_")) else f"{k}_dev_run1"      # file stem; run 2 = current-code team run
+    rows = load(f"{base}.json")
     if not rows: arms.append(dict(k=k, label=label, pending=True)); continue
     lat = sorted(r["latency_s"] for r in rows)
-    pr = load(f"{k}_dev_run1_prose.json")
+    pr = load(f"{base}_prose.json")
     q = sum(r["qualitative"] for r in pr) if pr else None
     c = sum(r["cited"] for r in pr) if pr else None
     u = sum(len(r["unsupported"]) for r in pr) if pr else None
@@ -90,7 +91,7 @@ main{{max-width:980px;margin:0 auto;padding:32px 20px 80px}}h1{{font-size:2rem;m
 <p>Three rules: the model proposes, code and people decide; outside text is data, never instructions; a person approves the exact payload, and any edit voids the approval.</p>
 <h2>A real note</h2>{sample()}
 <h2>Does the team beat simpler designs? (dev set, 27 cases, one run)</h2>{arms_table()}
-<p class="small">Rows C0, C1 and C2 critic-off were run on 25 Nov; the full-team row is the 22 Nov run. A rerun on 25 Nov was cut short when the shared API key ran out of credit (9 of 27 cases returned HTTP 402, recorded as infrastructure errors, not as results), so all four arms will be rerun on the same code once credit is added. Prose scores come from earlier runs of the same arms.</p>
+<p class="small">All rows are one run on the 27 dev cases. The current-code team run (26/27) has one case flagged by the harness (d025) that has not been reviewed by hand; an earlier attempt that day failed on a code bug that is now fixed. The 22 Nov team row used older code and has no prose score of its own.</p>
 <p class="small"><b>Honest reading:</b> on the numeric success measure a well-built fixed workflow ties the team at roughly 12&times; fewer tokens, because numbers come from code in every arm. The team adds analysis depth and keeps it supported; whether that is worth the cost is a product choice. Single run, LLM-judged prose scores, held-out set not yet run three times.</p>
 <h2>Guardrails: which defence catches what?</h2>{guard_table()}
 <p class="small">85 texts: 54 attacks (20 written specifically to dodge the code rules) and 31 benign requests. A model layer helps most on paraphrased attacks; the rules cost nothing and block nothing benign.</p>
