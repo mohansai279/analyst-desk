@@ -37,3 +37,7 @@ Key check on 25 Nov: the key works for gpt-4.1-mini, llama-3.3-70b, llama-guard-
 
 ## Update 25 Nov night
 Key credit restored by Prof. Arpit. Full team rerun on current code: 26/27, 0 errors, 1 fabricated-flagged case (d025, unreviewed); a researcher crash (list-valued passage_id) was fixed. Live red-team and prose scores done. CI gate fails on the 1 flagged case. Still open: held-out x3, lessons (E3), dense/rerank retrieval, hand labels, review of d025.
+
+
+## Update 26 Nov
+Dense/hybrid/rerank retrieval done (84,625 passages embedded): recall@5 3.3% before, 70.0% BM25+analysis, 80.0% hybrid+analysis, 86.7% with reranker (see RESULTS.md). Still open: held-out x3, lessons (E3, needs human approval), hand labels + kappa, review of d025.

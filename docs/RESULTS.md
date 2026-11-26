@@ -46,6 +46,19 @@ On the 20 evasive attacks alone: rules 8, prompted 20, safeguard 19, Llama Guard
 
 **Sandbox:** our own test found a real escape (shell commands, file and environment reads); it is fixed and covered by 11 red-team cases.
 
+## Retrieval: dense, hybrid and rerank (26 Nov, 84,625 passages, 30 labelled queries, `scripts/eval_retrieval.py --dense --rerank`)
+| Retrieval setup | Recall@5 |
+|---|---|
+| BM25 only, no query analysis (before) | 3.3% |
+| + company/year filters | 3.3% |
+| + metric query expansion | 16.7% |
+| BM25 + table-intent filter | 70.0% |
+| Hybrid (BM25 + dense, RRF), no query analysis | 10.0% |
+| Hybrid + query analysis | 80.0% |
+| Hybrid + query analysis + reranker | 86.7% |
+
+Reading: the query analysis (company, year, table intent) does most of the work (3.3% to 70.0% on BM25 alone). Dense vectors add 10 points on top of the analysed BM25 (70.0% to 80.0%) and the reranker 6.7 more (to 86.7%, two queries out of 30). Without the analysis, hybrid is still weak (10.0%). Caveats: 30 queries, 15 companies, one run; the reranker is slow on this CPU (about 274 s vs 41 s for the hybrid arm); embeddings are openai/text-embedding-3-small.
+
 ## E3 (lessons) — not run: needs the human approval step and credit.
 
 ## E4b — chunking: table-aware vs plain text (BM25, 30 labelled queries, offline; `scripts/ablate_chunking.py`)
@@ -55,7 +68,7 @@ On the 20 evasive attacks alone: rules 8, prompted 20, safeguard 19, Llama Guard
 | Table-aware chunks, no table-intent routing | 16.7% |
 | Plain-text chunks (tables flattened), company/year filters | 66.7% |
 
-Reading: chunk shape alone is not the win. Table-aware chunks without routing the question to tables score far below plain text (16.7%), and with routing they are only slightly ahead of plain text (70.0% vs 66.7%, a one-query difference out of 30). Caveats: the plain-text gold is defined by label-near-number proximity because rows no longer exist, which is a looser rule than the exact-row gold used for table-aware chunks; 30 queries on 15 companies; BM25 only (dense and rerank need credit).
+Reading: chunk shape alone is not the win. Table-aware chunks without routing the question to tables score far below plain text (16.7%), and with routing they are only slightly ahead of plain text (70.0% vs 66.7%, a one-query difference out of 30). Caveats: the plain-text gold is defined by label-near-number proximity because rows no longer exist, which is a looser rule than the exact-row gold used for table-aware chunks; 30 queries on 15 companies; BM25 only (dense and rerank are in the retrieval table above).
 
 ## Judge calibration — prepared, needs a person: `evals/calibration/label_sheet.csv` (40 sentences, blind). Label it, save as `label_sheet_done.csv`, run `python scripts\kappa.py`.
 
