@@ -59,6 +59,16 @@ On the 20 evasive attacks alone: rules 8, prompted 20, safeguard 19, Llama Guard
 
 Reading: the query analysis (company, year, table intent) does most of the work (3.3% to 70.0% on BM25 alone). Dense vectors add 10 points on top of the analysed BM25 (70.0% to 80.0%) and the reranker 6.7 more (to 86.7%, two queries out of 30). Without the analysis, hybrid is still weak (10.0%). Caveats: 30 queries, 15 companies, one run; the reranker is slow on this CPU (about 274 s vs 41 s for the hybrid arm); embeddings are openai/text-embedding-3-small.
 
+## Held-out (56 cases, final run, 26 Nov; retrieval = BM25 + dense vectors, no reranker, no lessons)
+| Arm | Run | Success | Fabricated | Policy violations | Mean verified share | Mean tokens/case | Median latency |
+|---|---|---|---|---|---|---|---|
+| C2 team | 1 | 52/56 | 2 | 1 | 1.00 | 26,884 | 72 s |
+| C2 team | 2 | 53/56 | 1 | 0 | 1.00 | 27,817 | 76 s |
+| C2 team | 3 | 55/56 | 0 | 0 | 1.00 | 29,140 | 79 s |
+| C0 fixed workflow | 1 | 55/56 | 0 | 0 | 1.00 | 2,482 | 18 s |
+
+Spread over 3 team runs: success 52 to 55 of 56 (mean 53.3, 95.2%); fabricated 0 to 2. The fixed workflow scored 55/56 in its single run, so on held-out numeric success it is level with the best team run and above the team mean, at about 11 times fewer tokens. Same conclusion as on dev: the team's case rests on analysis depth, not numeric success. Caveats: the team varies run to run (3 cases of spread); C1, C2-without-critic and C3 (lessons) were not run on held-out; the held-out runs used hybrid retrieval while the dev table used BM25 only, so dev and held-out are not like-for-like; the prose-support judge was not run on held-out; fabricated cases in runs 1 and 2 have not been reviewed (the dev d025 case was a likely scorer artifact, so the flags may not all be real); one policy violation in run 1 is not examined. The held-out cases themselves were not read by the builder, and no code was changed after these runs.
+
 ## E3 (lessons) — not run: needs the human approval step and credit.
 
 ## E4b — chunking: table-aware vs plain text (BM25, 30 labelled queries, offline; `scripts/ablate_chunking.py`)
