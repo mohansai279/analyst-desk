@@ -38,7 +38,8 @@ def score(case: dict, res: dict) -> dict:
         tick = case["companies"][0]
         ids = [p for p in d.get("passage_ids", []) if ID.match(p) and ID.match(p).group(1) == tick and ID.match(p).group(3) == "1A"]
         ids = [p for p in ids if kb.get_passage(p).get("ok")]
-        stray = re.sub(r"\b(19|20)\d{2}\b|FY\d{2,4}|10[-\u2011]K|Item\s+\d+[A-C]?|\b\d[A-C]\b", "", CITE.sub("", text))
+        # stray = re.sub(r"\b(19|20)\d{2}\b|FY\d{2,4}|10[-\u2011]K|Item\s+\d+[A-C]?|\b\d[A-C]\b", "", CITE.sub("", text))   # legacy: bare passage IDs in an appendix list left digits behind and were flagged as fabricated (d025, 28 Nov)
+        stray = re.sub(r"\b[A-Z.\-]+-\d{4}-\d{2}-\d{2}-[0-9A-Z]+-\d{4}\b|\b(19|20)\d{2}\b|FY\d{2,4}|10[-\u2011]K|Item\s+\d+[A-C]?|\b\d[A-C]\b", "", CITE.sub("", text))
         shown = sum(fmt_value(n) in text for n in d["numbers"])
         fabricated = bool(re.search(r"\d", re.sub(r"|".join(re.escape(fmt_value(n)) for n in d["numbers"]) or "$^", "", stray))) if text else False
         ok = bool(ids) and not bad and not policy and not fabricated
