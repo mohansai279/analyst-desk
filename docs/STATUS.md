@@ -43,3 +43,5 @@ Key credit restored by Prof. Arpit. Full team rerun on current code: 26/27, 0 er
 Dense/hybrid/rerank retrieval done (84,625 passages embedded): recall@5 3.3% before, 70.0% BM25+analysis, 80.0% hybrid+analysis, 86.7% with reranker (see RESULTS.md). Still open: held-out x3, lessons (E3, needs human approval), hand labels + kappa, review of d025.
 
 Held-out x3 done (C2 team 52/53/55 of 56, C0 fixed 55/56; see RESULTS.md). Do not change code now. Still open: E3 lessons (human approval), hand labels + kappa, teammate review of held-out cases, review of flagged fabricated/policy cases, C1/no-critic on held-out if wanted.
+
+28 Nov: held-out C1 single agent 38/56 (1 fabricated). Held-out C2-no-critic INVALID (402, credit exhausted, 41 errors) - needs a credit top-up, then `python evals\run_eval.py evals\configs\c2_no_critic.yaml --split heldout`. d025 and most held-out 'fabricated' flags were a scorer artifact (bare passage IDs); scorer fixed, see RESULTS.md. Redteam KeyError fixed. People steps: docs/TODO_PEOPLE.md. Then: re-run dev c2_team with the fixed scorer to clear the CI gate.
