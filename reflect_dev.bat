@@ -1,0 +1,11 @@
+@echo off
+rem Proposes lessons from DEV results only (nothing is used until you approve with review_lessons.bat). Output also saved to logs\reflect.log
+cd /d "%~dp0"
+call .venv\Scripts\activate.bat
+set PYTHONPATH=src
+if not exist logs mkdir logs
+python scripts\reflect.py evals\results\c2_team_dev_run1.json > logs\reflect.log 2>&1
+python scripts\review_lessons.py --list >> logs\reflect.log 2>&1
+echo ===== done ===== >> logs\reflect.log
+type logs\reflect.log
+pause
