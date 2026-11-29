@@ -111,7 +111,10 @@ def propose_lessons(rows: list[dict], llm, store: LessonStore, max_cases: int = 
         issues = "; ".join(str(i)[:200] for i in r.get("critic_issue_texts", [])[:4]) or "case failed the success check"
         try:
             out = llm.json("supervisor", PROMPT, f"Case {r['id']} ({r['type']}). Complaints: {issues}\nNote excerpt: {(r.get('note') or '')[:600]}")
-        except Exception:
+        # except Exception:
+        #     continue                       # legacy: swallowed API errors (402) silently, so '0 proposals' looked like 'nothing to learn' (29 Nov)
+        except Exception as e:  # noqa: BLE001
+            print(f"  [reflect] {r['id']}: model call failed: {type(e).__name__}: {str(e)[:120]}", file=__import__('sys').stderr)
             continue
         for t in out.get("lessons", [])[:3]:
             if isinstance(t, str) and (les := store.propose(t, r["id"])):
