@@ -148,3 +148,36 @@ def company_facts(ticker: str):
     if s is None:
         raise HTTPException(404, f"{ticker.upper()} is not one of the covered companies (or its SEC facts are not cached)")
     return s
+
+
+_explain_cache: dict[str, dict] = {}
+
+
+@app.get("/explain/{ticker}")
+def explain(ticker: str):
+    """A short plain-English reading of the growth numbers. With a working key a model writes it using only placeholders;
+    code fills every number and rejects any text that contains a digit of its own. Otherwise (or on any error) a fixed template is used."""
+    s = facts.series(ticker)
+    if s is None:
+        raise HTTPException(404, f"{ticker.upper()} is not one of the covered companies")
+    key = ticker.upper()
+    if key in _explain_cache:
+        return _explain_cache[key]
+    v = facts.values(s)
+    out = {"text": facts.fill(facts.template(v), v), "source": "template"}
+    if _llm is not None:
+        try:
+            names = ", ".join("{" + k + "}" for k in v)
+            reply = _llm.chat("specialist",
+                              "You write a 3-sentence plain-English reading of a company's growth for a non-expert. "
+                              "Write every number ONLY as one of the placeholders in curly braces, exactly as given. "
+                              "Never write any digit yourself. Do not give causes, forecasts or advice. Use only these placeholders: " + names,
+                              "Write the reading now. Facts available: " + ", ".join(f"{{{k}}}={val}" for k, val in v.items()))
+            text = facts.fill(reply.strip(), v)
+            if text:
+                out = {"text": text, "source": "model"}
+        except Exception:
+            pass                                                 # budget, network or key problems: keep the template
+    out["values"] = v
+    _explain_cache[key] = out
+    return out
