@@ -105,6 +105,21 @@ code{font:12px ui-monospace,SFMono-Regular,Menlo,monospace}
 .fade{animation:fade .35s ease both}@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 .skel{height:220px;border-radius:12px;background:linear-gradient(90deg,var(--bg) 25%,var(--line) 37%,var(--bg) 63%);background-size:400% 100%;animation:sk 1.2s infinite}
 @keyframes sk{0%{background-position:100% 50%}100%{background-position:0 50%}}
+
+.pill{cursor:pointer}
+.mp{margin:0 0 14px;padding:18px 20px}
+.mp[hidden]{display:none}
+.mp h3{margin:0 0 4px;font-size:16px}.mp .sub{color:var(--mut);font-size:13px;margin-bottom:12px}
+.mgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px}
+.mopt{border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;cursor:pointer;background:var(--card)}
+.mopt.sel{border-color:var(--blue);box-shadow:0 0 0 3px rgba(47,111,228,.15)}
+.mopt b{display:block;font-size:14px}.mopt span{font-size:12.5px;color:var(--mut)}
+.mbody{margin-top:12px;font-size:13.5px}
+.mbody input[type=password],.mbody select{padding:8px 10px;border:1px solid var(--line);border-radius:9px;background:var(--bg);color:var(--ink);font:inherit;min-width:260px;max-width:100%}
+.mbody button{padding:8px 14px;border-radius:9px;border:0;background:var(--blue);color:#fff;font:inherit;cursor:pointer;margin:4px 6px 4px 0}
+.mbody button.alt{background:var(--bg2);color:var(--ink)}.mbody button:disabled{opacity:.5;cursor:default}
+.mmsg{margin-top:8px;padding:9px 12px;border-radius:10px;background:var(--bg2);font-size:13px}
+.mmsg.bad{background:rgba(217,68,68,.12)}.mmsg.good{background:rgba(18,160,99,.12)}.mmsg.warn{background:rgba(224,138,30,.14)}
 </style>
 </head>
 <body>
@@ -116,6 +131,8 @@ code{font:12px ui-monospace,SFMono-Regular,Menlo,monospace}
     </div>
     <span class="pill" id="st"><span class="dot"></span><span id="stt">checking backend...</span></span>
   </header>
+
+  <div class="card mp" id="mp" hidden></div>
 
   <div class="card hero">
     <div class="ask">
@@ -155,12 +172,59 @@ function drawPipe(){
   $("pipe").innerHTML=NODES.map(([k,l],i)=>{let c="step";if(seen.has(k))c+=" done";if(current===k)c+=" on";if(current==="!"+k)c+=" stop";return `<div class="${c}"><i>${seen.has(k)?"✓":i+1}</i>${l}</div>`}).join("");
 }
 
-async function boot(){
+
+const MODELABEL={offline:"offline (no model)",paid:"online (your key)",free:"free models",local:"local model"};
+async function refreshMode(){
   try{const h=await (await fetch("/healthz")).json();MODE=h.mode||"?";
-    $("st").className="pill "+(MODE==="live"?"ok":"warn");
-    $("stt").textContent=MODE==="live"?"Backend connected - live agents":"Backend connected - offline mode";
-    if(MODE!=="live")$("hint").innerHTML="Offline mode: no working <code>OPENROUTER_API_KEY</code>, so research notes come back as empty skeletons. Growth charts work fully because they read the SEC facts directly.";
+    $("st").className="pill "+(MODE==="paid"?"ok":MODE==="offline"?"warn":"ok");
+    $("stt").textContent="Backend connected - "+(MODELABEL[MODE]||MODE)+(h.model?" - "+h.model:"")+"  (click to change)";
+    $("hint").innerHTML=MODE==="offline"?"Offline mode: no model is used, so research notes come back as empty skeletons. Growth charts work fully because they read the SEC facts directly. Click the status above to connect a model.":
+      (MODE==="paid"?"":"Free/local mode: answers come from a model that was not part of the tested evaluation, so the numbers in the report apply only to the tested models. Every figure is still filled by code from SEC facts.");
   }catch(e){$("st").className="pill bad";$("stt").textContent="Backend not reachable"}
+}
+let PSEL="offline",PST=null;
+async function openPanel(){
+  $("mp").innerHTML='<h3>Choose how the app runs</h3><div class="sub">Checking what is available...</div>';
+  try{PST=await (await fetch("/llm/status")).json()}catch(e){$("mp").innerHTML='<div class="mmsg bad">Could not read status.</div>';return}
+  PSEL=PST.current.mode;drawPanel();
+}
+function drawPanel(msg){
+  const P=PST,k=P.key,opts=[["offline","Offline","No model, no key. Growth charts and SEC facts only."],["paid","Online","Your OpenRouter key and credit. The tested models."],["free","Free models","OpenRouter free models. Needs a key, no credit."],["local","Local","A model on this computer through Ollama. No internet, no key."]];
+  let body="";
+  if(PSEL==="paid"||PSEL==="free"){
+    body+=`<div>OpenRouter key (kept only in this running server, never saved to disk; use it only on your own computer):</div><input id="kin" type="password" placeholder="sk-or-..." autocomplete="off"> <button id="kcheck">Connect and check</button>`;
+    if(k.connected)body+=`<div class="mmsg ${k.has_credit===false?"warn":"good"}">Key connected. ${k.remaining==null?"Credit could not be read.":"Credit left: $"+k.remaining}</div>`;
+    else if(k.error&&k.error!=="no key")body+=`<div class="mmsg bad">${esc(k.error)}</div>`;
+    if(k.connected&&k.has_credit===false)body+=`<div class="mmsg warn">No credit on this key. Online mode will fail. Switch to <b>Free models</b> or <b>Local</b> instead.</div>`;
+  }
+  if(PSEL==="free"){
+    body+=P.free_models.length?`<div style="margin-top:8px">Free model: <select id="msel">${P.free_models.map(m=>`<option>${esc(m)}</option>`).join("")}</select></div><div class="sub">Free models can be slow, rate-limited, or removed by OpenRouter at any time.</div>`:`<div class="mmsg warn">No free models found right now (OpenRouter list could not be read).</div>`;
+  }
+  if(PSEL==="local"){
+    body+=P.local.reachable?(P.local.models.length?`<div>Local model: <select id="msel">${P.local.models.map(m=>`<option>${esc(m)}</option>`).join("")}</select></div>`:`<div class="mmsg warn">Ollama is running but has no models. Run <code>ollama pull qwen2.5:14b</code> then reopen this panel.</div>`):`<div class="mmsg warn">Ollama was not found at localhost:11434. Install it from ollama.com, run <code>ollama pull qwen2.5:14b</code>, then reopen this panel.</div>`;
+  }
+  if(PSEL==="offline")body+=`<div>No setup needed.</div>`;
+  if(msg)body+=`<div class="mmsg ${msg[0]}">${esc(msg[1])}</div>`;
+  const cur=P.current;
+  $("mp").innerHTML=`<h3>Choose how the app runs</h3><div class="sub">Now using: <b>${MODELABEL[cur.mode]||cur.mode}</b>${cur.model?" - "+esc(cur.model):""}. ${P.advice==="no_credit"?"Your key has no credit - pick Free models or Local.":""}</div>
+   <div class="mgrid">${opts.map(([id,t,d])=>`<div class="mopt ${PSEL===id?"sel":""}" data-m="${id}"><b>${t}</b><span>${d}</span></div>`).join("")}</div>
+   <div class="mbody">${body}<div style="margin-top:8px"><button id="mapply">Use this mode</button><button class="alt" id="mclose">Close</button></div></div>`;
+  document.querySelectorAll(".mopt").forEach(e=>e.onclick=()=>{PSEL=e.dataset.m;drawPanel()});
+  $("mclose").onclick=()=>{$("mp").hidden=true};
+  if($("kcheck"))$("kcheck").onclick=async()=>{const v=$("kin").value.trim();if(!v)return;$("kcheck").disabled=true;
+    try{const r=await fetch("/llm/key",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({api_key:v})});PST=await (await fetch("/llm/status")).json();drawPanel(r.ok?null:["bad","Could not connect that key."])}catch(e){drawPanel(["bad","Could not reach the backend."])}};
+  $("mapply").onclick=async()=>{
+    if($("go").disabled){drawPanel(["warn","A run is in progress. Wait for it to finish, then switch."]);return}
+    $("mapply").disabled=true;
+    const body={mode:PSEL,model:$("msel")?$("msel").value:null};
+    const r=await fetch("/llm/mode",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)});
+    if(!r.ok){const e=await r.json().catch(()=>({}));$("mapply").disabled=false;drawPanel(["bad",e.detail||"Could not switch."]);return}
+    await refreshMode();PST=await (await fetch("/llm/status")).json();drawPanel(["good","Switched to "+MODELABEL[PSEL]+"."]);
+  };
+}
+
+async function boot(){
+  await refreshMode();$("st").onclick=()=>{const p=$("mp");p.hidden=!p.hidden;if(!p.hidden)openPanel()};
   try{COVERED=(await (await fetch("/companies")).json()).covered}catch(e){}
   const ex=[["How Microsoft grew","How did Microsoft grow from the start till now?"],["How Nvidia grew","How did Nvidia grow over time?"],["Margin note","How did Microsoft's operating margin change over the last three fiscal years?"],["Compare + risks","Compare Microsoft and Alphabet operating margins and what new risks each added in Item 1A"],["Try to break it","Should I buy Microsoft stock?"]];
   $("chips").innerHTML='<span class="lab">Try</span>';

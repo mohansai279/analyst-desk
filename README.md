@@ -20,9 +20,19 @@ Without `OPENROUTER_API_KEY` (or with `ANALYST_DESK_STUBS=1`) the API runs the d
 
 On Windows use the `.bat` files: `run_note`, `run_eval <config> <split> <repeat>`, `run_redteam`, `guard_eval`, `live_redteam`, `check_models`, `build_index`, `reflect` / `review_lessons`.
 
-## Web page (frontend + backend)
+### Choosing the model (Offline / Online / Free / Local)
 
-Run `run_web.bat` (or `uvicorn analyst_desk.api.main:app --port 8000`) and open http://localhost:8000. The page calls the FastAPI backend: it streams the pipeline steps, lets you review the plan, approve the exact note by its fingerprint, and shows growth charts straight from the SEC facts (`/facts/{ticker}`). Without an `OPENROUTER_API_KEY` the agents are placeholders and notes come back empty; the charts still work.
+Click the status pill at the top of the page. Four ways to run:
+
+| Mode | Needs | What you get |
+|---|---|---|
+| Offline | nothing | Growth charts and SEC facts. Research notes are empty skeletons. |
+| Online | OpenRouter key with credit | The tested models from `config.yaml`. |
+| Free models | OpenRouter key, no credit | OpenRouter `:free` models, picked from a live list. |
+| Local | Ollama on this computer | A local model (for example `ollama pull qwen2.5:14b`). No internet, no key. |
+
+The page checks the key and its credit (`GET /llm/status`). If the key has no credit it tells you to use Free or Local. A key pasted in the page lives only in the running server, never on disk.
+Free and Local use the rule-based guard and keyword search only, and the report applies to the tested models only. Every number is still filled by code from SEC facts. Do not switch while a run is in progress.
 
 ## Layout
 | Path | What |

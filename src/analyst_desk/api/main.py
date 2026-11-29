@@ -13,7 +13,7 @@ from prometheus_client import Counter, Gauge, Histogram, make_asgi_app
 from pydantic import BaseModel
 
 from analyst_desk import config
-from analyst_desk.api import facts
+from analyst_desk.api import facts, modes
 from analyst_desk.graph.build import build_graph
 from analyst_desk.graph.verify import verify_numbers
 
@@ -31,19 +31,34 @@ _db.parent.mkdir(parents=True, exist_ok=True)
 _saver = SqliteSaver(sqlite3.connect(_db, check_same_thread=False))                  # persistent: survives restarts
 
 
-def _make_graph():
-    """Real agents when an OpenRouter key is configured; deterministic stubs otherwise (CI, offline demos)."""
+_state = {"mode": "offline", "model": None}                      # what the page is currently using
+_key: dict = {}                                                  # a key pasted in the page: kept in this process only, never written to disk
+
+
+def _make_graph(mode: str | None = None, model: str | None = None):
+    """Real agents when a model is available; deterministic stubs otherwise (CI, offline demos).
+    mode: None = decide like before (key in the environment -> paid, otherwise offline) | offline | paid | free | local."""
     import os
     from analyst_desk.memory import MemoryStore
-    if os.getenv("ANALYST_DESK_STUBS") == "1" or not os.getenv("OPENROUTER_API_KEY"):   # STUBS=1 forces the offline graph (tests, CI)
+    from analyst_desk.mcp_servers import filings_kb_server as kb
+    if mode is None:
+        mode = "offline" if (os.getenv("ANALYST_DESK_STUBS") == "1" or not os.getenv("OPENROUTER_API_KEY")) else "paid"   # STUBS=1 forces the offline graph (tests, CI)
+    _state.update(mode=mode, model=model if mode in ("free", "local") else None)
+    if mode == "offline":
         return build_graph(_saver), None, MemoryStore()
     from analyst_desk.agents.team import Team
     from analyst_desk.llm import LLM
-    from analyst_desk.mcp_servers import filings_kb_server as kb
-    llm = LLM(budget_tokens=_cfg["budget"]["tokens_per_note"] * 20)                       # per-process ceiling; per-note budget is enforced by the graph
+    budget = _cfg["budget"]["tokens_per_note"] * 20                                     # per-process ceiling; per-note budget is enforced by the graph
+    if mode == "paid":
+        llm = LLM(budget_tokens=budget)
+    else:
+        roles = {r: model for r in _cfg["models"]}                                      # one model plays every role (agents, critic, guard)
+        llm = (LLM(budget_tokens=budget, models=roles, api_key=os.environ.get("OPENROUTER_API_KEY"), json_mode=False) if mode == "free"
+               else LLM(budget_tokens=budget, models=roles, base_url=modes.OLLAMA + "/v1", api_key="ollama", json_mode=False))
+    kb.DENSE = mode == "paid"                                                           # query embeddings are a paid call
     team = Team(llm, kb.search, kb.get_passage)
     mem = MemoryStore()
-    team.guard_llm = True
+    team.guard_llm = mode == "paid"                                                     # llama-guard is a paid model; free/local use the rule-based guard only
     return build_graph(_saver, team=team, memory=mem, token_budget=_cfg["budget"]["tokens_per_note"]), llm, mem
 
 
@@ -119,9 +134,7 @@ def resume(thread_id: str, req: ResumeReq):
 
 @app.get("/healthz")
 def health():
-    import os
-    live = os.getenv("ANALYST_DESK_STUBS") != "1" and bool(os.getenv("OPENROUTER_API_KEY"))   # same rule _make_graph uses
-    return {"ok": True, "mode": "live" if live else "offline"}
+    return {"ok": True, "mode": _state["mode"], "live": _llm is not None, "model": _state["model"]}
 
 
 @app.get("/notes/{thread_id}")
@@ -199,3 +212,61 @@ def explain(ticker: str):
     out["values"] = v
     _explain_cache[key] = out
     return out
+
+
+class KeyReq(BaseModel):
+    api_key: str
+
+
+class ModeReq(BaseModel):
+    mode: str                     # offline | paid | free | local
+    model: str | None = None      # for free / local
+
+
+@app.get("/llm/status")
+def llm_status():
+    """Everything the page needs to offer the right choice: key + credit, free models, local models, current mode."""
+    import os
+    key = os.getenv("OPENROUTER_API_KEY")
+    ks = modes.key_status(key)
+    free = modes.free_models()
+    local = modes.local_models()
+    if not ks["connected"]:
+        advice = "no_key" if not key else "key_problem"
+    elif ks["has_credit"] is False:
+        advice = "no_credit"
+    else:
+        advice = "ok"
+    return {"current": dict(_state), "key": ks, "advice": advice, "free_models": free, "local": local}
+
+
+@app.post("/llm/key")
+def llm_key(req: KeyReq):
+    """Connect a key for this session only (kept in memory, not saved). Returns the same check as /llm/status."""
+    import os
+    k = req.api_key.strip()
+    if not k:
+        raise HTTPException(400, "empty key")
+    os.environ["OPENROUTER_API_KEY"] = k
+    return modes.key_status(k)
+
+
+@app.post("/llm/mode")
+def llm_mode(req: ModeReq):
+    """Switch the model the app uses. Do not switch in the middle of a run."""
+    import os
+    global graph, _llm, memory
+    if req.mode not in ("offline", "paid", "free", "local"):
+        raise HTTPException(400, "mode must be offline, paid, free or local")
+    if req.mode in ("paid", "free") and not os.getenv("OPENROUTER_API_KEY"):
+        raise HTTPException(400, "connect an OpenRouter key first")
+    if req.mode in ("free", "local") and not req.model:
+        raise HTTPException(400, "pick a model")
+    if req.mode == "local" and not modes.local_models()["reachable"]:
+        raise HTTPException(400, "Ollama is not running on this computer (http://localhost:11434)")
+    graph, _llm, memory = _make_graph(req.mode, req.model)
+    _explain_cache.clear()
+    if _llm is not None and req.mode == "paid":
+        import threading
+        threading.Thread(target=_warm_index, daemon=True).start()
+    return {"ok": True, "current": dict(_state)}

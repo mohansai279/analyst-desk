@@ -21,6 +21,9 @@ _R: Retriever | None = None
 _LOCK = threading.Lock()      # parallel researchers/eval workers must share ONE index, not build one each
 
 
+DENSE = True      # the web app sets this False in free/local modes: query embeddings are a paid call (BM25 + query analysis still work)
+
+
 def _retriever() -> Retriever | None:
     global _R
     with _LOCK:
@@ -60,7 +63,7 @@ def search(query: str, company: str | None = None, year: int | None = None, item
     R = _retriever()
     if R is None:
         return {"ok": False, "error": "EmptyIndex", "message": "no passages ingested yet"}
-    hits = R.search(query, k=k, dense=R.emb is not None, rerank=R.reranker is not None, company=company, year=year, item=item)
+    hits = R.search(query, k=k, dense=R.emb is not None and DENSE, rerank=R.reranker is not None, company=company, year=year, item=item)
     return {"ok": True, "hits": hits}
 
 

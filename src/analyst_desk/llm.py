@@ -17,18 +17,21 @@ class BudgetExceeded(Exception):
 
 
 class LLM:
-    def __init__(self, post=None, budget_tokens: int | None = None, verbose: bool = False):
+    def __init__(self, post=None, budget_tokens: int | None = None, verbose: bool = False,
+                 models: dict | None = None, base_url: str | None = None, api_key: str | None = None, json_mode: bool = True):
         self.verbose = verbose
         cfg = config.load()
-        self.models = cfg["models"]
-        self.url = cfg["openrouter_base_url"].rstrip("/") + "/chat/completions"
+        self.models = models or cfg["models"]                       # web app: one free/local model can stand in for every role
+        self.url = (base_url or cfg["openrouter_base_url"]).rstrip("/") + "/chat/completions"
+        self._api_key = api_key                                      # None = read OPENROUTER_API_KEY as before
+        self.json_mode = json_mode                                   # some free/local models reject response_format; llm.json() still parses the reply
         self.budget = budget_tokens if budget_tokens is not None else cfg["budget"]["tokens_per_note"]
         self.tokens = 0
         self.calls = 0
         self._post = post or self._http_post
 
     def _http_post(self, payload: dict) -> dict:
-        key = os.environ["OPENROUTER_API_KEY"]
+        key = self._api_key or os.environ["OPENROUTER_API_KEY"]
         for attempt in range(5):
             try:
                 r = httpx.post(self.url, json=payload, headers={"Authorization": f"Bearer {key}"}, timeout=httpx.Timeout(120, connect=15))
@@ -48,7 +51,7 @@ class LLM:
             raise BudgetExceeded(f"token budget exhausted ({self.tokens}/{self.budget})")
         payload = {"model": self.models[role],
                    "messages": ([{"role": "system", "content": system}] if system else []) + [{"role": "user", "content": user}]}   # empty system allowed (Llama Guard)
-        if as_json:
+        if as_json and self.json_mode:
             payload["response_format"] = {"type": "json_object"}
         if "gpt-5" in payload["model"]:
             payload["reasoning"] = {"effort": "low"}          # reasoning models are slow; low effort is enough here
