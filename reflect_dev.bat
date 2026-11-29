@@ -4,7 +4,7 @@ cd /d "%~dp0"
 call .venv\Scripts\activate.bat
 set PYTHONPATH=src
 if not exist logs mkdir logs
-python scripts\reflect.py evals\results\c2_team_dev_run1.json > logs\reflect.log 2>&1
+python scripts\reflect.py evals\results\pre_fix_c2_team_dev_25nov.json > logs\reflect.log 2>&1
 python scripts\review_lessons.py --list >> logs\reflect.log 2>&1
 echo ===== done ===== >> logs\reflect.log
 type logs\reflect.log
