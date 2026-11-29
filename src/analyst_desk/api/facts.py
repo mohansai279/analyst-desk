@@ -111,6 +111,7 @@ def template(v: dict[str, str]) -> str:
 def fill(text: str, v: dict[str, str]) -> str | None:
     """Accept a model-written reading only if it has no digits of its own and uses nothing but known placeholders."""
     import re
+    text = re.sub(r"(\{\w+_mult\})\s+times\b", r"\1", text)      # the multiple already ends in "x": "5.5x times" is wrong
     names = re.findall(r"\{(\w+)\}", text)
     if len(names) < 2 or any(n not in v for n in names) or re.search(r"\d", re.sub(r"\{\w+\}", "", text)):
         return None

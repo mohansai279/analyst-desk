@@ -171,7 +171,10 @@ def explain(ticker: str):
             reply = _llm.chat("specialist",
                               "You write a 3-sentence plain-English reading of a company's growth for a non-expert. "
                               "Write every number ONLY as one of the placeholders in curly braces, exactly as given. "
-                              "Never write any digit yourself. Do not give causes, forecasts or advice. Use only these placeholders: " + names,
+                              "Never write any digit yourself. Do not give causes, forecasts or advice. "
+                              "Meanings: *_mult is a multiple that already ends in x (never add the word 'times'); *_cagr is a yearly growth rate; "
+                              "worst_pct is the biggest one-year drop in REVENUE (not margin) and happened in FY{worst_year}; margin_* compare first and last year. "
+                              "Use only these placeholders: " + names,
                               "Write the reading now. Facts available: " + ", ".join(f"{{{k}}}={val}" for k, val in v.items()))
             text = facts.fill(reply.strip(), v)
             if text:

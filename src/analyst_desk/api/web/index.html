@@ -56,6 +56,9 @@ button.chip:hover{border-color:var(--blue);color:var(--blue)}
 .step.stop{border-color:var(--red);background:rgba(217,68,68,.08);color:var(--red)}
 .step.stop i{background:var(--red);color:#fff}
 @keyframes pulse{50%{box-shadow:0 0 0 6px rgba(47,111,228,.18)}}
+.busy{display:flex;align-items:center;gap:10px;font-size:13.5px;color:var(--mut);margin:-4px 2px 14px}
+.spin{width:16px;height:16px;border-radius:50%;border:2px solid var(--line);border-top-color:var(--blue);animation:rot .8s linear infinite}
+@keyframes rot{to{transform:rotate(360deg)}}
 /* KPI tiles */
 .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:14px}
 @media(max-width:860px){.kpis{grid-template-columns:repeat(2,1fr)}}
@@ -124,6 +127,7 @@ code{font:12px ui-monospace,SFMono-Regular,Menlo,monospace}
   </div>
 
   <div class="pipe" id="pipe"></div>
+  <div id="busy" class="busy" hidden><span class="spin"></span><span id="busyt"></span></div>
   <div id="gate"></div>
   <div id="out"></div>
 </div>
@@ -168,15 +172,17 @@ async function run(){
   if(GROWTH.test(q)){const t=findCo(q);if(t)return growth(t)}
   $("go").disabled=true;await stream("/notes",{request:q,analyst:$("an").value||"default",companies:[]});$("go").disabled=false;
 }
+function busy(on,t){$("busy").hidden=!on;if(on)$("busyt").textContent=t||"Working..."}
 async function stream(url,body){
+  busy(true,"Working: live runs take about a minute. The steps above tick off as each one finishes.");
   let resp;
   try{resp=await fetch(url,{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify(body)})}
-  catch(e){$("out").innerHTML=`<div class="blocked fade"><h3>Backend not reachable</h3>Start it with <code>uvicorn analyst_desk.api.main:app --port 8000</code></div>`;return}
+  catch(e){busy(false);$("out").innerHTML=`<div class="blocked fade"><h3>Backend not reachable</h3>Start it with <code>uvicorn analyst_desk.api.main:app --port 8000</code></div>`;return}
   if(!resp.ok){$("out").innerHTML=`<div class="blocked fade"><h3>Backend error ${resp.status}</h3>${esc(await resp.text())}</div>`;return}
   const rd=resp.body.getReader(),dec=new TextDecoder();let buf="";
   while(true){const {value,done}=await rd.read();if(done)break;buf+=dec.decode(value,{stream:true});
     let i;while((i=buf.indexOf("\n\n"))>=0){const ev=buf.slice(0,i);buf=buf.slice(i+2);if(ev.startsWith("data: "))handle(JSON.parse(ev.slice(6)))}}
-  await finish();
+  busy(false);await finish();
 }
 function handle(c){
   if(c.thread_id){thread=c.thread_id;return}
