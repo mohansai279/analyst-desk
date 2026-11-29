@@ -56,6 +56,7 @@ button.chip:hover{border-color:var(--blue);color:var(--blue)}
 .step.stop{border-color:var(--red);background:rgba(217,68,68,.08);color:var(--red)}
 .step.stop i{background:var(--red);color:#fff}
 @keyframes pulse{50%{box-shadow:0 0 0 6px rgba(47,111,228,.18)}}
+.busy[hidden]{display:none}
 .busy{display:flex;align-items:center;gap:10px;font-size:13.5px;color:var(--mut);margin:-4px 2px 14px}
 .spin{width:16px;height:16px;border-radius:50%;border:2px solid var(--line);border-top-color:var(--blue);animation:rot .8s linear infinite}
 @keyframes rot{to{transform:rotate(360deg)}}
@@ -128,6 +129,7 @@ code{font:12px ui-monospace,SFMono-Regular,Menlo,monospace}
 
   <div class="pipe" id="pipe"></div>
   <div id="busy" class="busy" hidden><span class="spin"></span><span id="busyt"></span></div>
+  <div id="warn"></div>
   <div id="gate"></div>
   <div id="out"></div>
 </div>
@@ -168,7 +170,7 @@ async function boot(){
 
 async function run(){
   const q=$("q").value.trim();if(!q)return;
-  $("out").innerHTML="";$("gate").innerHTML="";seen=new Set();current=null;thread=null;PLANCOS=[];drawPipe();
+  $("out").innerHTML="";$("gate").innerHTML="";$("warn").innerHTML="";seen=new Set();current=null;thread=null;PLANCOS=[];drawPipe();
   if(GROWTH.test(q)){const t=findCo(q);if(t)return growth(t)}
   $("go").disabled=true;await stream("/notes",{request:q,analyst:$("an").value||"default",companies:[]});$("go").disabled=false;
 }
@@ -188,6 +190,7 @@ function handle(c){
   if(c.thread_id){thread=c.thread_id;return}
   if(c.__interrupt__){const v=c.__interrupt__[0];if(v.type==="plan")planGate(v);else if(v.type==="approval")approvalGate(v);return}
   for(const k in c){seen.add(k);current=k;const u=c[k]||{};
+    if(k==="quant"&&(u.critic_issues||[]).length)$("warn").innerHTML=`<div class="blocked fade" style="margin-bottom:14px"><h3>The calculate step failed</h3><code>${(u.critic_issues||[]).map(esc).join("<br>")}</code><div class="mut small" style="margin-top:6px">Without it the note has no verified numbers, so expect unfilled placeholders below.</div></div>`;
     if(u.status==="blocked"){current="!"+k;blocked(u)}
     if(u.plan&&u.plan.companies)PLANCOS=u.plan.companies;
     drawPipe()}

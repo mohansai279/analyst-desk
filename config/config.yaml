@@ -18,7 +18,7 @@ edgar:
   max_rps: 8                                           # stay below 10 req/s
   cache_dir: data/edgar_cache
 sandbox:
-  timeout_s: 10
+  timeout_s: 30                                       # was 10: too tight on a Windows laptop with the project inside OneDrive (calculate step timed out)
   allowed_imports: [pandas, numpy, math, statistics, json]
 portal:
   db_path: data/portal/portal.db
