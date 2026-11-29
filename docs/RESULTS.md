@@ -88,6 +88,6 @@ Reading: chunk shape alone is not the win. Table-aware chunks without routing th
 ## Caveats
 * One run per arm on dev; no spread measured. The final claim needs the held-out set run 3×, reporting min/max.
 * The arms were not all run on the same day or code (see E1); rerun pending credit.
-* Dev and held-out cases come from the same generator and cover about 12 companies; teammate review of held-out is pending.
+* Dev and held-out cases come from the same generator and cover a subset of the 60 companies (held-out: 28); teammate review of held-out is pending.
 * Cost: `usd_per_mtok` is now 0.65 (OpenRouter list prices: gpt-4.1-mini $0.40 in / $1.60 out, gpt-5-mini $0.25 in / $2.00 out per M tokens, at an assumed 80/20 input/output split, because only total tokens are logged). The per-case dollar figures printed by older runs used 1.0 and are about 1.5× too high; at 0.65 the dev cost per case is roughly $0.0015 (C0), $0.0067 (C1), $0.0050 (C2 critic off), $0.017 (C2 full).
 * The LLM judge is uncalibrated: no Cohen's kappa on hand labels yet.
