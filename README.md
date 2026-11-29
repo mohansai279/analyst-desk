@@ -20,6 +20,10 @@ Without `OPENROUTER_API_KEY` (or with `ANALYST_DESK_STUBS=1`) the API runs the d
 
 On Windows use the `.bat` files: `run_note`, `run_eval <config> <split> <repeat>`, `run_redteam`, `guard_eval`, `live_redteam`, `check_models`, `build_index`, `reflect` / `review_lessons`.
 
+## Web page (frontend + backend)
+
+Run `run_web.bat` (or `uvicorn analyst_desk.api.main:app --port 8000`) and open http://localhost:8000. The page calls the FastAPI backend: it streams the pipeline steps, lets you review the plan, approve the exact note by its fingerprint, and shows growth charts straight from the SEC facts (`/facts/{ticker}`). Without an `OPENROUTER_API_KEY` the agents are placeholders and notes come back empty; the charts still work.
+
 ## Layout
 | Path | What |
 |---|---|

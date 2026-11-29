@@ -3,14 +3,17 @@ import json
 import sqlite3
 import uuid
 
-from fastapi import FastAPI
-from fastapi.responses import StreamingResponse
+from pathlib import Path
+
+from fastapi import FastAPI, HTTPException
+from fastapi.responses import FileResponse, StreamingResponse
 from langgraph.checkpoint.sqlite import SqliteSaver
 from langgraph.types import Command
 from prometheus_client import Counter, Gauge, Histogram, make_asgi_app
 from pydantic import BaseModel
 
 from analyst_desk import config
+from analyst_desk.api import facts
 from analyst_desk.graph.build import build_graph
 from analyst_desk.graph.verify import verify_numbers
 
@@ -61,6 +64,8 @@ def _stream(inp, thread_id: str):
     cfg = {"configurable": {"thread_id": thread_id}}
     yield f"data: {json.dumps({'thread_id': thread_id})}\n\n"
     for chunk in graph.stream(inp, cfg, stream_mode="updates"):
+        if "__interrupt__" in chunk:                             # send the pause as data the web page can read (plan to edit / note to approve)
+            chunk = {"__interrupt__": [getattr(i, "value", str(i)) for i in chunk["__interrupt__"]]}
         yield f"data: {json.dumps(chunk, default=str)}\n\n"
     _record(cfg)
 
@@ -99,7 +104,9 @@ def resume(thread_id: str, req: ResumeReq):
 
 @app.get("/healthz")
 def health():
-    return {"ok": True}
+    import os
+    live = os.getenv("ANALYST_DESK_STUBS") != "1" and bool(os.getenv("OPENROUTER_API_KEY"))   # same rule _make_graph uses
+    return {"ok": True, "mode": "live" if live else "offline"}
 
 
 @app.get("/notes/{thread_id}")
@@ -118,3 +125,26 @@ def memory_export(analyst: str):
 @app.delete("/memory/{analyst}")
 def memory_forget(analyst: str):
     return memory.forget(analyst)
+
+
+WEB = Path(__file__).with_name("web")
+
+
+@app.get("/")
+def home():
+    """The web page (frontend). Everything on it calls the endpoints in this file."""
+    return FileResponse(WEB / "index.html")
+
+
+@app.get("/companies")
+def companies():
+    return {"covered": facts.covered()}
+
+
+@app.get("/facts/{ticker}")
+def company_facts(ticker: str):
+    """Annual revenue / operating income / net income from the cached SEC facts (no model, no key needed)."""
+    s = facts.series(ticker)
+    if s is None:
+        raise HTTPException(404, f"{ticker.upper()} is not one of the covered companies (or its SEC facts are not cached)")
+    return s
