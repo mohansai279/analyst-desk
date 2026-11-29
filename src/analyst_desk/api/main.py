@@ -50,6 +50,21 @@ def _make_graph():
 graph, _llm, memory = _make_graph()
 
 
+def _warm_index() -> None:
+    """Build the search index once at start-up (about a minute) instead of during the first request, where it
+    competes with the calculate step for CPU and made that step time out on a slow laptop."""
+    try:
+        from analyst_desk.mcp_servers import filings_kb_server as kb
+        kb._retriever()
+    except Exception:
+        pass                                                     # no index yet: the first search reports it, as before
+
+
+if _llm is not None:                                             # live mode only: offline mode never searches
+    import threading
+    threading.Thread(target=_warm_index, daemon=True).start()
+
+
 class StartReq(BaseModel):
     request: str
     companies: list[str] = []
