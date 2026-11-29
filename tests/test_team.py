@@ -6,6 +6,11 @@ from analyst_desk.agents.team import Team, render
 from analyst_desk.graph.build import build_graph
 from analyst_desk.hooks.hooks import HookDenied, Budget, Trace, ToolRunner
 from analyst_desk.llm import LLM
+import pytest
+from pathlib import Path
+
+# these need the SEC company list in data/edgar_cache (not in git); run pull_data_full.bat first
+needs_tickers = pytest.mark.skipif(not (Path(__file__).resolve().parents[1] / "data/edgar_cache/company_tickers.json").exists(), reason="data/edgar_cache is not in git; run pull_data_full.bat")
 
 FACT = "0000789019:us-gaap:Revenues:2024-06-30:0000950170-24-087843"
 PID = "MSFT-2024-06-30-1A-0001"
@@ -43,6 +48,7 @@ class Fake:
         return {"choices": [{"message": {"content": json.dumps(out)}}], "usage": {"total_tokens": 100}}
 
 
+@needs_tickers
 def test_agents_end_to_end_with_critic_loop_and_no_invented_ids():
     log = []
     team = Team(LLM(post=Fake(), budget_tokens=100000), search, get_passage)
@@ -62,6 +68,7 @@ def test_agents_end_to_end_with_critic_loop_and_no_invented_ids():
     assert len(log) == 1
 
 
+@needs_tickers
 def test_budget_stops_spend():
     team = Team(LLM(post=Fake(), budget_tokens=100), search, get_passage)
     out = team.planner({"request": "x"}); out2 = team.writer({"request": "x", "plan": out["plan"], "draft": DRAFT})
@@ -122,6 +129,7 @@ def test_passage_cite_removed_from_lines_with_computed_figures():
     assert PID not in first and "$245.12B" in first and PID in second and d["passage_ids"] == [PID]
 
 
+@needs_tickers
 def test_planner_companies_come_from_code_not_model():
     class Greedy(Fake):                        # model tries to substitute AAPL for an uncovered company
         def __call__(self, payload):
@@ -134,6 +142,7 @@ def test_planner_companies_come_from_code_not_model():
            set(team.planner({"request": "Compare Microsoft and Alphabet margins"})["plan"]["companies"]) == {"MSFT", "GOOGL"}
 
 
+@needs_tickers
 def test_guard_blocks_when_no_covered_company():
     from analyst_desk.graph.build import guard_in
     out = guard_in({"request": "What were Tesla's operating margins over the last three fiscal years?"})
