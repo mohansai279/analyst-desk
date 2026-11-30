@@ -12,22 +12,26 @@ services:
 
   edgar:
     image: analyst-desk:latest
+    stdin_open: true          # stdio MCP server: keep stdin open so the container stays up
     command: python -m analyst_desk.mcp_servers.edgar_server
     volumes: ["./data:/app/data"]
 
   filings-kb:
     image: analyst-desk:latest
+    stdin_open: true          # stdio MCP server: keep stdin open so the container stays up
     command: python -m analyst_desk.mcp_servers.filings_kb_server
     volumes: ["./data:/app/data"]
 
   python-sandbox:
     image: analyst-desk:latest
+    stdin_open: true          # stdio MCP server: keep stdin open so the container stays up
     command: python -m analyst_desk.mcp_servers.sandbox_server
     network_mode: none        # sandbox code cannot reach the network, enforced by the container, not just Python
     mem_limit: 1g
 
   research-portal:
     image: analyst-desk:latest
+    stdin_open: true          # stdio MCP server: keep stdin open so the container stays up
     command: python -m analyst_desk.mcp_servers.portal_server
     volumes: ["./data:/app/data"]
 
