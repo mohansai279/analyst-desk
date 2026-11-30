@@ -90,7 +90,7 @@ The compliance critic and the prose scorer use an LLM judge to decide whether a 
 
 # 8. Risk-change check
 
-The risk-diff agent was never given the prior-year Item 1A text, so it lists risks present in the newer year as new. An AI-labelled check of 109 candidate sentences from 10 company-years (36 new, 63 not new, 10 unsure; the labels are AI-made, not human ground truth) found false positives such as an Amazon tariff risk that already existed the year before. This is a known limit of the shipped system, documented in `docs/RISK_LABELS.md`; we did not change the code after the held-out runs.
+The risk-diff agent was never given the prior-year Item 1A text, so it lists risks present in the newer year as new. An AI-labelled check of 109 candidate sentences from 10 company-years (42 new, 67 not new after settling 10 unsure rows; the labels were proposed by the AI and the 10 hard rows were confirmed by one team member, so this is not independent human ground truth) found false positives such as an Amazon tariff risk that already existed the year before. This is a known limit of the shipped system, documented in `docs/RISK_LABELS.md`; we did not change the code after the held-out runs.
 
 # 9. Deployment check
 
@@ -102,5 +102,5 @@ On 30 Nov the stack was started on a clean Windows machine with `docker compose 
 * Several arms have a single run, so their spread is unknown. The team's spread is 3 cases of 56.
 * Success is a numeric and structural measure; it does not measure whether the analysis is insightful.
 * Costs rest on assumed list prices and an assumed token split.
-* The judge is weakly calibrated (kappa 0.14), and the risk labels are AI-made.
+* The judge is weakly calibrated (kappa 0.14), and the risk labels were proposed by the AI (the 10 hard rows confirmed by one team member).
 * Not run: FinanceBench external check.
