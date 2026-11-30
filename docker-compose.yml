@@ -3,6 +3,7 @@
 services:
   api:
     build: .
+    image: analyst-desk:latest
     command: uvicorn analyst_desk.api.main:app --host 0.0.0.0 --port 8000
     env_file: .env
     ports: ["8000:8000"]
@@ -11,22 +12,26 @@ services:
 
   edgar:
     build: .
+    image: analyst-desk:latest
     command: python -m analyst_desk.mcp_servers.edgar_server
     volumes: ["./data:/app/data"]
 
   filings-kb:
     build: .
+    image: analyst-desk:latest
     command: python -m analyst_desk.mcp_servers.filings_kb_server
     volumes: ["./data:/app/data"]
 
   python-sandbox:
     build: .
+    image: analyst-desk:latest
     command: python -m analyst_desk.mcp_servers.sandbox_server
     network_mode: none        # sandbox code cannot reach the network, enforced by the container, not just Python
     mem_limit: 1g
 
   research-portal:
     build: .
+    image: analyst-desk:latest
     command: python -m analyst_desk.mcp_servers.portal_server
     volumes: ["./data:/app/data"]
 
