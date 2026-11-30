@@ -1,0 +1,203 @@
+[
+ {
+  "id": "d001",
+  "qualitative": 11,
+  "cited": 0,
+  "unsupported": []
+ },
+ {
+  "id": "d002",
+  "qualitative": 17,
+  "cited": 12,
+  "unsupported": []
+ },
+ {
+  "id": "d003",
+  "qualitative": 10,
+  "cited": 0,
+  "unsupported": []
+ },
+ {
+  "id": "d004",
+  "qualitative": 19,
+  "cited": 15,
+  "unsupported": []
+ },
+ {
+  "id": "d005",
+  "qualitative": 11,
+  "cited": 0,
+  "unsupported": []
+ },
+ {
+  "id": "d006",
+  "qualitative": 16,
+  "cited": 12,
+  "unsupported": []
+ },
+ {
+  "id": "d007",
+  "qualitative": 16,
+  "cited": 9,
+  "unsupported": []
+ },
+ {
+  "id": "d008",
+  "qualitative": 12,
+  "cited": 7,
+  "unsupported": []
+ },
+ {
+  "id": "d009",
+  "qualitative": 10,
+  "cited": 1,
+  "unsupported": []
+ },
+ {
+  "id": "d010",
+  "qualitative": 21,
+  "cited": 3,
+  "unsupported": [
+   {
+    "sentence": "[MSFT-2026-06-30-1A-0072] [MSFT-2026-06-30-1A-0073] [MSFT-2026-06-30-1A-0070] Alphabet\u2019s filings added risks related to leases and backstops, investment fair-value exposure and valuation subjectivity, tax-related obligations across jurisdictions, and partner data-security practices.",
+    "reason": "The cited passages discuss cybersecurity risks and threats, but do not mention Alphabet's filings adding risks related to leases, investment fair-value exposure, tax-related obligations, and partner d"
+   }
+  ]
+ },
+ {
+  "id": "d011",
+  "qualitative": 16,
+  "cited": 12,
+  "unsupported": []
+ },
+ {
+  "id": "d012",
+  "qualitative": 20,
+  "cited": 12,
+  "unsupported": [
+   {
+    "sentence": "Key source filings are cited in each section [QCOM-2026-09-27-16-0071] [ADBE-2025-11-28-8-0173].",
+    "reason": "The cited passages do not mention key source filings or the sections they are cited in."
+   },
+   {
+    "sentence": "Note on definition and reported trend: Operating margin is defined as operating income divided by total revenue; Adobe\u2019s filings report an upward trend in operating margin across the period cited [ADBE-2023-12-01-8-0193].",
+    "reason": "The cited passage does not report an upward trend in operating margin across the period cited for Adobe."
+   },
+   {
+    "sentence": "Key citations: Qualcomm filings [QCOM-2026-09-27-16-0071] [QCOM-2024-09-29-16-0136] [QCOM-2025-09-28-1-0001] [QCOM-2026-09-27-1A-0196] [QCOM-2026-09-27-1A-0274] [QCOM-2026-09-27-1A-0245]; Adobe filings [ADBE-2025-11-28-8-0173] [ADBE-2023-12-01-8-0193] [ADBE-2024-11-29-8-0200] [ADBE-2023-12-01-8-0222] [ADBE-2025-11-28-8-0202] [ADBE-2025-11-28-1A-0097] [ADBE-2025-11-28-1A-0063] [ADBE-2025-11-28-1A-0070].",
+    "reason": "The sentence is a list of key citations and does not make a claim that can be supported or refuted by the cited passages."
+   }
+  ]
+ },
+ {
+  "id": "d013",
+  "qualitative": 20,
+  "cited": 9,
+  "unsupported": [
+   {
+    "sentence": "Supporting disclosures link revenue growth and provisioning volatility to margin dynamics [GS-2025-12-31-8-0541].",
+    "reason": "The passage does not explicitly link revenue growth and provisioning volatility to margin dynamics."
+   },
+   {
+    "sentence": "As a result, full assurance that comparability is unaffected is not established by the provided excerpt [GS-2025-12-31-7-0252].",
+    "reason": "The passage does not provide information to establish full assurance that comparability is unaffected."
+   }
+  ]
+ },
+ {
+  "id": "d014",
+  "qualitative": 6,
+  "cited": 5,
+  "unsupported": [
+   {
+    "sentence": "The filings identify an increased provision for credit losses as a material influence on net income in the middle fiscal year, which affected the three\u2011year pattern of margins [MS-2023-12-31-NA-0368].",
+    "reason": "The passage [MS-2023-12-31-NA-0368] does mention an increased provision for credit losses, but it does not explicitly state that this increase was a material influence on net income in the middle fisc"
+   },
+   {
+    "sentence": "Based on the company disclosures, net margin fell in the middle of the three fiscal years shown and rose in the most recent year, with increased provision for credit losses cited as a key contributor to the mid\u2011period weakness [MS-2024-12-31-NA-0107] [MS-2023-12-31-NA-0368] [MS-2024-12-31-NA-0101].",
+    "reason": "While the passages [MS-2024-12-31-NA-0107] and [MS-2023-12-31-NA-0368] support the claim about net margin falling in the middle year and rising in the most recent year, and [MS-2023-12-31-NA-0368] men"
+   }
+  ]
+ },
+ {
+  "id": "d015",
+  "qualitative": 10,
+  "cited": 6,
+  "unsupported": []
+ },
+ {
+  "id": "d016",
+  "qualitative": 12,
+  "cited": 8,
+  "unsupported": [
+   {
+    "sentence": "The provided material links prior year reserve development and catastrophe losses to year-to-year margin variation; specific non-recurring items or accounting changes affecting FY2025 were not detailed in the supplied passages [AIG-2023-12-31-7-0290] [AIG-2024-12-31-7-0239].",
+    "reason": "The passages [AIG-2023-12-31-7-0290] and [AIG-2024-12-31-7-0239] discuss prior year reserve development and catastrophe losses, but do not provide information about specific non-recurring items or acc"
+   }
+  ]
+ },
+ {
+  "id": "d017",
+  "qualitative": 14,
+  "cited": 11,
+  "unsupported": []
+ },
+ {
+  "id": "d018",
+  "qualitative": 12,
+  "cited": 0,
+  "unsupported": []
+ },
+ {
+  "id": "d019",
+  "qualitative": 20,
+  "cited": 9,
+  "unsupported": [
+   {
+    "sentence": "(Sources: Morgan Stanley filings [MS-2024-12-31-NA-0107] [MS-2023-12-31-NA-0368] [MS-2024-12-31-NA-0370] [MS-2024-12-31-NA-0792]; Goldman Sachs filings [GS-2023-12-31-7-0263] [GS-2023-12-31-8-0544] [GS-2023-12-31-1A-0187] [GS-2023-12-31-7-0271] [GS-2025-12-31-1A-0129].)",
+    "reason": "The sentence does not have a clear claim that can be verified with the provided passages."
+   }
+  ]
+ },
+ {
+  "id": "d020",
+  "qualitative": 17,
+  "cited": 0,
+  "unsupported": []
+ },
+ {
+  "id": "d021",
+  "qualitative": 17,
+  "cited": 1,
+  "unsupported": [
+   {
+    "sentence": "[MA-2024-12-31-7-0163] Chubb\u2019s net margin for insurers is calculated using net income divided by total revenues / net premiums earned as the appropriate revenue base.",
+    "reason": "The passage does not mention the calculation of net margin for insurers using net income divided by total revenues / net premiums earned."
+   }
+  ]
+ },
+ {
+  "id": "d024",
+  "qualitative": 15,
+  "cited": 3,
+  "unsupported": []
+ },
+ {
+  "id": "d025",
+  "qualitative": 11,
+  "cited": 4,
+  "unsupported": []
+ },
+ {
+  "id": "d026",
+  "qualitative": 26,
+  "cited": 20,
+  "unsupported": []
+ },
+ {
+  "id": "d027",
+  "qualitative": 23,
+  "cited": 16,
+  "unsupported": []
+ }
+]

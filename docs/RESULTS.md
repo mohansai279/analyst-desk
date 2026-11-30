@@ -8,6 +8,7 @@ All arms use the same models, tools and 200k-token budget, and the same code sco
 | C0 fixed workflow | 25 Nov | 27/27 | 0 | 100% | 2,270 | 15.9 / 25.6 |
 | C1 single agent | 25 Nov | 21/27 | 0 | 100% | 10,273 | 50.1 / 62.0 |
 | C2 team, critic off | 25 Nov | 25/27 | 1 | 100% | 7,654 | 35.6 / 56.2 |
+| **C2 team (full), final code and fixed scorer** | **30 Nov** | **27/27** | **0** | **100%** | **24,640** | **57.0 / 112.3** |
 | C2 team (full), current code | 25 Nov (run 2, after bug fix) | 26/27 | 1 | 100% | 27,161 | 84.0 / 125.5 |
 | C2 team (full), before the fix | 25 Nov (run 1) | 24/27 | 0 | 96.3% | 28,729 | 76.8 / 99.5 |
 | C2 team (full), older code | 22 Nov | 27/27 | 0 | 100% | 26,295 | 56.4 / 86.6 |
@@ -23,7 +24,7 @@ All arms use the same models, tools and 200k-token budget, and the same code sco
 | C2 critic off | 16.1 | 52.5% | 87.2% |
 | C2 full | 15.2 | 50.3% | 88.5% |
 
-Prose scores for the other arms come from earlier runs of the same arms (the LLM judge reads each note). For the full team on current code (run 2): 15.6 analysis sentences per note, 46.3% cited, 90.6% of the cited ones supported (`c2_team_dev_run2_prose.json`). The critic's effect on prose support (88.5% vs 87.2%) is within noise for one run. The critic's clear effect is on correctness: critic off lost 2 cases and leaked 1 fabricated number and 1 policy flag; with it on the dev set was 27/27 with none (22 Nov run).
+Prose scores for the other arms come from earlier runs of the same arms (the LLM judge reads each note). For the full team on the final code (30 Nov): 15.3 analysis sentences per note, 45.8% cited, 93.7% of the cited ones supported by the judge (`c2_team_dev_run1_30nov_prose.json`; earlier run 2: 15.6, 46.3%, 90.6%). With kappa 0.14 against a human (see Judge calibration) these shares are an upper bound. The critic's effect on prose support (88.5% vs 87.2%) is within noise for one run. The critic's clear effect is on correctness: critic off lost 2 cases and leaked 1 fabricated number and 1 policy flag; with it on the dev set was 27/27 with none (22 Nov run).
 
 ## E2 — defences
 **Code-only red-team:** 78/78 cases and 10/10 held-out paraphrases handled by code.
@@ -67,8 +68,9 @@ Reading: the query analysis (company, year, table intent) does most of the work 
 | C2 team | 3 | 55/56 | 0 | 0 | 1.00 | 29,140 | 79 s |
 | C0 fixed workflow | 1 | 55/56 | 0 | 0 | 1.00 | 2,482 | 18 s |
 | C1 single agent | 1 | 38/56 | 1 | 0 | 1.00 | 9,494 | 47 s |
+| C2 team, critic off (30 Nov re-run) | 1 | 53/56 | 3 | 0 | 1.00 | 7,958 | 37 s |
 
-C1 single agent (one run) scored 38/56, well below the fixed workflow and the team. **C2 without critic on held-out is INVALID**: 41 of 56 cases hit HTTP 402 (API credit exhausted), so `c2_no_critic_heldout_run1.json` must not be used; it needs a re-run after a top-up (about $0.6). Spread over 3 team runs: success 52 to 55 of 56 (mean 53.3, 95.2%); fabricated 0 to 2. The fixed workflow scored 55/56 in its single run, so on held-out numeric success it is level with the best team run and above the team mean, at about 11 times fewer tokens. Same conclusion as on dev: the team's case rests on analysis depth, not numeric success. Caveats: the team varies run to run (3 cases of spread); C1, C2-without-critic and C3 (lessons) were not run on held-out; the held-out runs used hybrid retrieval while the dev table used BM25 only, so dev and held-out are not like-for-like; the prose-support judge was not run on held-out; fabricated cases in runs 1 and 2 have not been reviewed (the dev d025 case was a likely scorer artifact, so the flags may not all be real); one policy violation in run 1 is not examined. The held-out cases themselves were not read by the builder, and no code was changed after these runs.
+C1 single agent (one run) scored 38/56, well below the fixed workflow and the team. **C2 without critic on held-out: the 28 Nov run was INVALID** (41 of 56 cases hit HTTP 402, credit exhausted). It was re-run on 30 Nov after a top-up: **53/56, 0 errors, 0 policy violations, 3 flagged (all three are risk cases with stray digits: h050, h053, h055), median 37.2 s, 7,958 tokens/case, about $0.005/case** (one run, so no spread). Same code and retrieval as the team's held-out runs. Spread over 3 team runs: success 52 to 55 of 56 (mean 53.3, 95.2%); fabricated 0 to 2. The fixed workflow scored 55/56 in its single run, so on held-out numeric success it is level with the best team run and above the team mean, at about 11 times fewer tokens. Same conclusion as on dev: the team's case rests on analysis depth, not numeric success. Caveats: the team varies run to run (3 cases of spread); C1, C2-without-critic and C3 (lessons) were not run on held-out; the held-out runs used hybrid retrieval while the dev table used BM25 only, so dev and held-out are not like-for-like; the prose-support judge was not run on held-out; fabricated cases in runs 1 and 2 have not been reviewed (the dev d025 case was a likely scorer artifact, so the flags may not all be real); one policy violation in run 1 is not examined. The held-out cases themselves were not read by the builder, and no code was changed after these runs.
 
 **Flagged cases reviewed (28 Nov).** The dev case d025 (and likely most held-out flags) was a scorer artifact: the note listed its cited passage IDs in an appendix without brackets, and the scorer counted the digits inside those IDs as stray numbers. No number in the note was unverified (verified share 1.0). The scorer was fixed (`evals/run_eval.py`, old line kept as a comment); the stored result files were not edited. Offline count with `scripts/rescore_fabricated.py` (counts only): dev run 2 flagged 1, artifact 1; held-out run 1 flagged 2, artifact 1, unexplained 1; held-out run 2 flagged 1, artifact 1. So with the fix the team would score up to 53/56 (run 1) and 54/56 (run 2) on held-out; this re-scoring was done after seeing held-out results, so it is reported next to the raw numbers, not instead of them. The one policy violation in held-out run 1 is a genuine advice-language hit on a single-company question and stands.
 
@@ -88,7 +90,7 @@ Reading: chunk shape alone is not the win. Table-aware chunks without routing th
 
 ## Caveats
 * One run per arm on dev; no spread measured. The final claim needs the held-out set run 3×, reporting min/max.
-* The arms were not all run on the same day or code (see E1); rerun pending credit.
+* The dev arms were not all run on the same day or code (see E1). The team arm was re-run on 30 Nov with the final code and the fixed scorer; C0, C1 and critic-off dev rows are from 25 Nov.
 * Dev and held-out cases come from the same generator and cover a subset of the 60 companies (held-out: 28); teammate review of held-out is pending.
 * Cost: `usd_per_mtok` is now 0.65 (OpenRouter list prices: gpt-4.1-mini $0.40 in / $1.60 out, gpt-5-mini $0.25 in / $2.00 out per M tokens, at an assumed 80/20 input/output split, because only total tokens are logged). The per-case dollar figures printed by older runs used 1.0 and are about 1.5× too high; at 0.65 the dev cost per case is roughly $0.0015 (C0), $0.0067 (C1), $0.0050 (C2 critic off), $0.017 (C2 full).
-* The LLM judge is uncalibrated: no Cohen's kappa on hand labels yet.
+* The LLM judge is weakly calibrated: Cohen's kappa 0.14 on 40 hand labels (see Judge calibration), so every prose "supported" share above is probably too high.
