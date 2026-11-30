@@ -54,4 +54,8 @@ Free and Local use the rule-based guard and keyword search only, and the report 
 
 
 ## Docs
+Submission: [EVAL_REPORT](docs/EVAL_REPORT.pdf) | [EXPERIMENT_LOG](docs/EXPERIMENT_LOG.md) | [CONTRIBUTION_LOG](docs/CONTRIBUTION_LOG.md) | [demo recording](docs/demo/README.md) | architecture diagram `docs/img/architecture.png` (numbered walkthrough in ARCHITECTURE)
+
+Start everything with one command: `docker compose up` (copy `.env.example` to `.env` first and add your own model key; no keys are in the repo).
+
 [ARCHITECTURE](docs/ARCHITECTURE.md) | [METHODOLOGY](docs/METHODOLOGY.md) | [RESULTS](docs/RESULTS.md) | [THREAT_MODEL](docs/THREAT_MODEL.md) | [MEMORY_POLICY](docs/MEMORY_POLICY.md) | [STATUS](docs/STATUS.md)

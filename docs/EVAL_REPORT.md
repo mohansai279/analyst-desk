@@ -9,10 +9,11 @@ Analyst Desk reads 10-K filings, pulls reported numbers from SEC XBRL facts, com
 
 What the experiments show, in plain words:
 
-* The numbers are reliable in every arm. Verified share of numbers is 100% in all runs, because numbers come from code.
+* The numbers are reliable in every arm. Verified share of numbers is 100% in all runs, because numbers come from code. A few risk-case notes are flagged for stray digits (0 to 2 per run); these are flags, not unverified numbers, and are discussed in section 3.
 * On numeric success a fixed workflow (C0) ties the agent team (C2): held-out 55/56 vs a team mean of 53.3/56 (three runs), at about 11 times fewer tokens. The team's case rests on analysis depth (about 15 analysis sentences per note vs 2.4), not on numbers.
 * A single agent with all tools (C1) is clearly worse: 38/56 on held-out.
 * The critic loop did not measurably help numeric success: held-out critic-off 53/56 vs team runs 52, 53, 55.
+* Eight human-approved lessons (E3) gave no measurable gain: held-out 53/56 vs team 52, 53, 55, at about 15% more tokens. Reported as a null result.
 * The LLM judge that scores analysis prose is poorly calibrated against a human: Cohen's kappa 0.14 on 40 hand labels. Prose "supported" shares are therefore upper bounds.
 * Retrieval Recall@5 rose from 3.3% to 86.7% mostly through query analysis (company, year, table intent), then dense vectors and a reranker.
 * The system was brought up on a clean machine with `docker compose up` (7 services healthy).
@@ -53,7 +54,18 @@ What the experiments show, in plain words:
 
 # 5. E3: did the lessons help?
 
-{{E3}}
+**Setup.** Lessons were proposed from dev failures (36 proposed). A person approved 8 and rejected 28; the set was frozen on dev before any held-out run (`scripts/approve_lessons.py`, `scripts/review_lessons.py --freeze`). The selection of the 8 was proposed by the assistant and approved by the owner. The rejected ones included lessons that fight the placeholder design or ask for verdicts, which would break the no-advice rule.
+
+| Arm | Split | Success | Fabricated flags | Policy violations | Tokens / case | Median latency | Approx. cost / case |
+|---|---|---|---|---|---|---|---|
+| C2 team | dev | 27/27 | 0 | 0 | n/a | n/a | n/a |
+| C3 team + lessons | dev | 27/27 | 0 | 0 | 29,748 | 73 s | $0.019 |
+| C2 team (3 runs) | held-out | 52, 53, 55 of 56 | 0 to 2 | 1 in run 1 | 26.9k to 29.1k | 72 to 79 s | about $0.018 |
+| C3 team + lessons (1 run) | held-out | 53/56 | 2 | 0 | 30,869 | 75 s | $0.020 |
+
+**Result: no measurable gain.** Dev was already 27/27 without lessons, so it cannot show an improvement. On held-out the lessons arm scored 53/56, inside the 52 to 55 spread of the team without lessons, so the difference is within run-to-run noise. It used about 15% more tokens per case than the team's first run. It failed three risk cases (h051, h053, h055); two of those were flagged for stray digits, the same kind of flag seen in the team runs. One run only, so there is no spread for C3. We did not measure the cost of generating the lessons.
+
+**What this means.** With these 8 lessons and this test set, human-approved Reflexion lessons did not improve the result and added some cost. We report it as a null result. The lessons mostly restate rules the design already enforces (cite the exact passage, no unsupported causes), which is a likely reason for no gain, but we did not test that explanation.
 
 # 6. E4: signature ablations
 
