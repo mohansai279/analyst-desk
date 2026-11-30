@@ -8,11 +8,11 @@ set OPENBLAS_NUM_THREADS=1
 set OMP_NUM_THREADS=1
 if not exist logs mkdir logs
 echo ===== %date% %time% start ===== > logs\run_remaining.log
-python evals\run_eval.py evals\configs\c2_no_critic.yaml --split heldout >> logs\run_remaining.log 2>&1
+python -u evals\run_eval.py evals\configs\c2_no_critic.yaml --split heldout >> logs\run_remaining.log 2>&1
 echo ===== %date% %time% no-critic heldout done ===== >> logs\run_remaining.log
-python evals\run_eval.py evals\configs\c2_team.yaml --split dev >> logs\run_remaining.log 2>&1
+python -u evals\run_eval.py evals\configs\c2_team.yaml --split dev >> logs\run_remaining.log 2>&1
 echo ===== %date% %time% team dev done ===== >> logs\run_remaining.log
-python evals\prose_score.py evals\results\c2_team_dev_run1.json >> logs\run_remaining.log 2>&1
-python scripts\reflect.py evals\results\pre_fix_c2_team_dev_25nov.json >> logs\run_remaining.log 2>&1
-python scripts\review_lessons.py --list >> logs\run_remaining.log 2>&1
+python -u evals\prose_score.py evals\results\c2_team_dev_run1.json >> logs\run_remaining.log 2>&1
+python -u scripts\reflect.py evals\results\pre_fix_c2_team_dev_25nov.json >> logs\run_remaining.log 2>&1
+python -u scripts\review_lessons.py --list >> logs\run_remaining.log 2>&1
 echo ===== %date% %time% done ===== >> logs\run_remaining.log
