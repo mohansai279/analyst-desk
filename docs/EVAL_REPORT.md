@@ -98,7 +98,7 @@ On 30 Nov the stack was started on a clean Windows machine with `docker compose 
 
 # 10. Limits, stated plainly
 
-* Dev and held-out cases come from one generator and cover a subset of the companies. A teammate has not yet reviewed the held-out questions.
+* Dev and held-out cases come from one generator and cover a subset of the companies. Pranav reviewed all 56 held-out questions and marked 23 OK and 33 Fix, without written reasons (see `HELDOUT_REVIEW.md`). No question was changed, so the held-out results are for the questions as they were run.
 * Several arms have a single run, so their spread is unknown. The team's spread is 3 cases of 56.
 * Success is a numeric and structural measure; it does not measure whether the analysis is insightful.
 * Costs rest on assumed list prices and an assumed token split.
